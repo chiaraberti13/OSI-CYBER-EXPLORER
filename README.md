@@ -32,6 +32,28 @@ Ports, platform commands, deprecated protocols, cryptographic guidance, CCNA, an
 
 Initial and lazy-route JavaScript are protected by versioned [performance budgets](docs/PERFORMANCE_BUDGETS.md#english). Size Limit and the Vite manifest block bundle regressions locally, while Lighthouse CI checks the real OSI and Ports routes; the bundle treemap keeps future optimisation evidence-based. The [list-performance profile](docs/LIST_PERFORMANCE_PROFILE.md#english) records the measured glossary improvement and why virtualisation was not introduced.
 
+## 🗺️ Architecture Diagram
+
+```mermaid
+flowchart TD
+    accTitle: Architecture of OSI-CYBER-EXPLORER
+    accDescr: A lab link and a sidebar selection both resolve to a view in the same registry. The React app loads that view on demand, so the manual, certification map and simulations can link directly to one another.
+    link["Direct lab URL"] --> route["Hash routing"]
+    nav["Sidebar navigation"] --> view["Active view · Zustand"]
+    route --> view
+    view --> reg["React app · VIEW_REGISTRY"]
+    reg --> guide["Bilingual study manual"]
+    reg --> map["Certification map"]
+    reg --> labs["Interactive labs"]
+
+    classDef core fill:#23313a,stroke:#7193a7,color:#f4f7f8;
+    classDef output fill:#2b3035,stroke:#8b959e,color:#f4f7f8;
+    class view,reg core;
+    class guide,map,labs output;
+```
+
+A lab link and a sidebar selection both resolve to a view in the same registry. The React app loads that view on demand, so the manual, certification map and simulations can link directly to one another.
+
 ## Features
 
 - **Study manual** — A bilingual handbook of the topics to study, aligned to CCNA 200-301 and CompTIA Security+ SY0-701. Each topic gives learning objectives, prerequisites, a step-by-step explanation, a worked example, the mistakes learners actually make, and references; it then hands off to **guided labs** — exercises with a concrete task, guided steps, an autonomous challenge, a revealable commented solution and self-check criteria — that open the matching interactive lab. Its chapters span the full **CCNA 200-301** backbone (OSI and encapsulation, Ethernet/switching, IPv4 subnetting/VLSM, VLANs/802.1Q/Spanning Tree, routing with OSPF, IP services, security fundamentals, attacks and the kill chain, network defenses, components and architectures, IPv6, access/EtherChannel/wireless, extended IP services, CCNA security, automation), a **Security+/advanced extension** (cryptography/VPN/PKI/TLS, identity and AAA, hardening/detection/incident response, segmentation, routing and control-plane security, availability and DoS, management-plane and telemetry security, resilience and recovery, access-layer Layer 2 security), and a dedicated **eJPT penetration-testing track** (methodology, web application testing, exploitation and post-exploitation) taught authorization-first and paired with the defense that stops each technique. Its offline pivoting lab contrasts an authorized `/32` route with single-port forwarding; its password and hash workbench compares online rate limiting, account lockout and spray detection against synthetic offline KDF cost and unique salts. Neither lab uses external targets or real credentials. A bilingual [study path](docs/STUDY_PATH.md#english) sequences the two certification tracks.

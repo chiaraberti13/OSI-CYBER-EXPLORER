@@ -28,6 +28,28 @@ Porte, comandi di piattaforma, protocolli deprecati, raccomandazioni crittografi
 
 Il JavaScript iniziale e delle route lazy è protetto da [budget prestazionali versionati](docs/PERFORMANCE_BUDGETS.md#italiano). Size Limit e il manifest Vite bloccano localmente le regressioni del bundle, Lighthouse CI controlla le route reali OSI e Porte e il treemap rende ogni futura ottimizzazione basata su evidenze. Il [profilo prestazionale delle liste](docs/LIST_PERFORMANCE_PROFILE.md#italiano) registra il miglioramento misurato del glossario e perché non è stata introdotta la virtualizzazione.
 
+## 🗺️ Diagramma dell’architettura
+
+```mermaid
+flowchart TD
+    accTitle: Architettura di OSI-CYBER-EXPLORER
+    accDescr: Un link a un laboratorio e una scelta nella barra laterale portano allo stesso registro delle viste. L’app React carica su richiesta la vista selezionata, così manuale, mappa delle certificazioni e simulazioni possono rimandare direttamente gli uni agli altri.
+    link["URL diretto al laboratorio"] --> route["Navigazione tramite hash"]
+    nav["Navigazione laterale"] --> view["Vista attiva · Zustand"]
+    route --> view
+    view --> reg["App React · VIEW_REGISTRY"]
+    reg --> guide["Manuale di studio bilingue"]
+    reg --> map["Mappa delle certificazioni"]
+    reg --> labs["Laboratori interattivi"]
+
+    classDef core fill:#23313a,stroke:#7193a7,color:#f4f7f8;
+    classDef output fill:#2b3035,stroke:#8b959e,color:#f4f7f8;
+    class view,reg core;
+    class guide,map,labs output;
+```
+
+Un link a un laboratorio e una scelta nella barra laterale portano allo stesso registro delle viste. L’app React carica su richiesta la vista selezionata, così manuale, mappa delle certificazioni e simulazioni possono rimandare direttamente gli uni agli altri.
+
 ## Funzionalità
 
 - **Manuale di studio** — Un handbook bilingue degli argomenti da studiare, allineato a CCNA 200-301 e CompTIA Security+ SY0-701. Ogni argomento offre obiettivi di apprendimento, prerequisiti, spiegazione passo passo, esempio svolto, errori comuni e riferimenti; poi rimanda ai **laboratori guidati** — esercitazioni con consegna, passi guidati, sfida autonoma, soluzione commentata rivelabile e criteri di autoverifica — che aprono il laboratorio interattivo corrispondente. I capitoli coprono l'intera dorsale **CCNA 200-301** (modello OSI e incapsulamento, Ethernet/switching, subnetting IPv4/VLSM, VLAN/802.1Q/Spanning Tree, routing con OSPF, servizi IP, fondamenti di sicurezza, attacchi e kill chain, difese di rete, componenti e architetture, IPv6, accesso/EtherChannel/wireless, servizi IP estesi, sicurezza CCNA, automazione), un'**estensione Security+/avanzata** (crittografia/VPN/PKI/TLS, identità e AAA, hardening/detection/risposta agli incidenti, segmentazione, sicurezza di routing e control plane, disponibilità e DoS, sicurezza del piano di gestione e telemetria, resilienza e ripristino, sicurezza dell'access layer Layer 2) e una **traccia dedicata eJPT** di penetration testing (metodologia, applicazioni web, exploitation e post-exploitation), insegnata autorizzazione-first e accoppiata alla difesa che ferma ogni tecnica. Un [percorso di studio](docs/STUDY_PATH.md#italiano) bilingue ordina i due percorsi di certificazione.
