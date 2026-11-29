@@ -1,0 +1,73 @@
+# Roadmap — OSI Cyber Explorer
+
+> Fonte unica di pianificazione. Ruoli e competenze: vedi [COMPETENZE.md](COMPETENZE.md).
+> Protocollo di sviluppo: vedi [../AGENTS.md](../AGENTS.md).
+
+## Obiettivi del prodotto (criterio di filtro di ogni proposta)
+
+Laboratorio interattivo e bilingue (IT/EN) per studiare il modello OSI, l'incapsulamento dei
+pacchetti e la sicurezza di rete livello per livello, orientato alle certificazioni CCNA 200-301 ed
+eJPT. Pubblico: studenti e candidati alle certificazioni. Valore: apprendimento rapido tramite
+riferimenti consultabili (glossario, porte, protocolli, dispositivi), laboratori guidati e un
+manuale di studio. Stack: React 19 + TypeScript + Vite + Tailwind, store Zustand, test Vitest +
+Playwright. Nessun backend: SPA statica deployata su Vercel.
+
+## Assessment (baseline del 2026-11-29)
+
+Comandi eseguiti e esiti reali:
+
+| Verifica                | Comando                | Esito                                                                     |
+| ----------------------- | ---------------------- | ------------------------------------------------------------------------- |
+| Installazione           | `npm ci`               | OK                                                                        |
+| Test (unit + component) | `npm run test`         | 891 → **897** passati (101 file)                                          |
+| Typecheck               | `npm run typecheck`    | OK                                                                        |
+| Lint                    | `npm run lint`         | OK (eslint, 0 problemi)                                                   |
+| Formato                 | `npm run format:check` | File sorgente OK (AGENTS.md e COMPETENZE.md non formattati: preesistente) |
+| Build                   | `npm run build`        | OK (warning chunk >500kB preesistente, non correlato)                     |
+
+Classificazione: **progetto maturo**. Il focus di questa sessione è stato ristretto dall'utente a un
+difetto di qualità preciso: la ricerca del glossario non filtrava bene.
+
+## Matrice delle evidenze — difetto di ricerca del glossario
+
+Codice: `src/lib/collectionSearch.ts`, `src/components/GlossaryModal.tsx`,
+`src/components/SearchHighlight.tsx`, dati `src/content/glossaryTerms.ts` (176 termini).
+
+Causa reale misurata: `filterGlossaryTerms` usava `String.prototype.includes()` grezzo sulle
+definizioni (prosa lunga) con scope predefinito `all`. Query brevi/comuni restavano quasi senza
+filtro. Misura su 176 termini (scope `all`, IT) prima dell'intervento:
+
+| Query            | Visibili PRIMA | Visibili DOPO | Note                                                           |
+| ---------------- | -------------- | ------------- | -------------------------------------------------------------- |
+| `to`             | 147/176        | 20/176        | `to` non combacia più dentro le parole                         |
+| `ip`             | 61/176         | 41/176        | top: IPsec, TCP/IP, IP Address (ordinati)                      |
+| `port`           | 49/176         | 34/176        | i termini "Port…" ora in cima                                  |
+| `protocol`       | 45/176         | 45/176        | match legittimi (le definizioni parlano davvero di protocolli) |
+| `layer`          | 4/176          | 3/176         |                                                                |
+| `crittografia`   | n/d (accento)  | 3/176         | ora insensibile ad accenti                                     |
+| `gre over ipsec` | —              | 1/176 (GRE)   | query multi-parola in AND                                      |
+
+Evidenza nell'app reale (preview buildata, `#/glossary`): 176 → `ip` 41 (top IPsec, TCP/IP,
+IP Address) → `gre over ipsec` 1 (GRE).
+
+## Attività
+
+| ID       | Titolo                                                                                   | Stato        | Priorità | Dipendenze | Criteri di chiusura                                                                                                                                                                       | Test/Evidenze                                                                            |
+| -------- | ---------------------------------------------------------------------------------------- | ------------ | -------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| ASSESS-1 | Baseline reale (build/test/lint/typecheck)                                               | DONE         | —        | —          | Comandi eseguiti e registrati                                                                                                                                                             | Tabella assessment                                                                       |
+| SEARCH-1 | Ricerca glossario: fine over-matching                                                    | FEATURE_DONE | Alta     | —          | Match su confine di parola nelle definizioni; sottostringa consentita solo nei termini brevi; ranking termini-prima; multi-token AND; insensibile ad accenti/maiuscole; test mirati verdi | `src/lib/collectionSearch.test.ts` (+6 test), `GlossaryModal.test.tsx`, smoke Playwright |
+| SEARCH-2 | UI: risultati ordinati per rilevanza quando si cerca; indice alfabetico in navigazione   | FEATURE_DONE | Alta     | SEARCH-1   | Lista piatta ordinata con query attiva, gruppi A–Z senza query                                                                                                                            | `GlossaryModal.tsx`, test componente                                                     |
+| QA-FINAL | Validazione finale estesa (suite E2E completa, axe, audit dipendenze, verifiche release) | TODO         | Media    | SEARCH-1/2 | Eseguire `npm run verify` completo e suite Playwright in fase di consolidamento                                                                                                           | differita                                                                                |
+
+## Verifiche finali differite
+
+- Suite E2E Playwright completa e controlli di accessibilità axe (QA-FINAL): non eseguite in questa
+  sessione mirata; i test unitari e componente coprono il comportamento di ricerca. Da eseguire nella
+  fase di consolidamento.
+- `npm run verify` (catena completa incl. size-limit, scorecard, content review): differito.
+
+## Distinzione stato
+
+- **Feature complete**: il difetto di ricerca del glossario è risolto, verificato con test mirati e
+  smoke nell'app reale, e pubblicato su main.
+- **Production ready**: subordinato a QA-FINAL (verifiche estese sopra).
