@@ -42,23 +42,29 @@ export default function GlossaryModal({
         ? `${count} of ${GLOSSARY_TERMS.length} ${count === 1 ? 'term' : 'terms'}`
         : `${count} di ${GLOSSARY_TERMS.length} ${count === 1 ? 'termine' : 'termini'}`;
   const hasActiveFilters = searchTerm.length > 0 || searchScope !== 'all';
+  // When a query is active, filteredTerms already comes back ranked by relevance
+  // (closest match first), so we show a single flat list and let the best hit
+  // lead. With no query we fall back to the alphabetical letter index below.
+  const isSearching = searchTerm.trim().length > 0;
 
-  // UX: a 120+ entry reference is unusable in insertion order. Sort A–Z (locale-aware,
+  // UX: a 170+ entry reference is unusable in insertion order. Sort A–Z (locale-aware,
   // numeric-safe so "802.1X" lands under a "#" bucket) and group under a light letter
   // index, so the eye can jump to a letter instead of scrolling the whole list. The
   // letter dividers are decorative (aria-hidden): every term stays a real dt/dd.
   const collator = new Intl.Collator(language, { sensitivity: 'base', numeric: true });
-  const sortedTerms = [...filteredTerms].sort((a, b) => collator.compare(a.term, b.term));
   const groupLetter = (term: string) => {
     const first = term.trim().charAt(0).toUpperCase();
     return /[A-Z]/.test(first) ? first : '#';
   };
-  const letterGroups: { letter: string; items: typeof sortedTerms }[] = [];
-  for (const item of sortedTerms) {
-    const letter = groupLetter(item.term);
-    const last = letterGroups[letterGroups.length - 1];
-    if (last && last.letter === letter) last.items.push(item);
-    else letterGroups.push({ letter, items: [item] });
+  const letterGroups: { letter: string; items: typeof filteredTerms }[] = [];
+  if (!isSearching) {
+    const sortedTerms = [...filteredTerms].sort((a, b) => collator.compare(a.term, b.term));
+    for (const item of sortedTerms) {
+      const letter = groupLetter(item.term);
+      const last = letterGroups[letterGroups.length - 1];
+      if (last && last.letter === letter) last.items.push(item);
+      else letterGroups.push({ letter, items: [item] });
+    }
   }
 
   const renderWrapper = (children: React.ReactNode) => {
@@ -191,30 +197,46 @@ export default function GlossaryModal({
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-white p-6"
       >
         {filteredTerms.length > 0 ? (
-          <div className="space-y-5">
-            {letterGroups.map((group) => (
-              <div key={group.letter}>
-                <div
-                  aria-hidden="true"
-                  className="sticky top-0 z-[1] -mx-1 mb-2 bg-white/95 px-1 py-1 text-[13px] font-bold tracking-wide text-indigo-500 backdrop-blur-sm"
-                >
-                  {group.letter}
+          isSearching ? (
+            // Ranked results: most relevant term first, no letter buckets.
+            <dl className="divide-y divide-slate-100">
+              {filteredTerms.map((item) => (
+                <div key={item.term} className="py-3 first:pt-0">
+                  <dt className="text-[15px] font-semibold tracking-tight text-slate-900">
+                    <SearchHighlight text={item.term} query={searchTerm} />
+                  </dt>
+                  <dd className="mt-1 text-[13px] leading-relaxed text-slate-600">
+                    <SearchHighlight text={item.definition[language]} query={searchTerm} />
+                  </dd>
                 </div>
-                <dl className="divide-y divide-slate-100">
-                  {group.items.map((item) => (
-                    <div key={item.term} className="py-3 first:pt-0">
-                      <dt className="text-[15px] font-semibold tracking-tight text-slate-900">
-                        <SearchHighlight text={item.term} query={searchTerm} />
-                      </dt>
-                      <dd className="mt-1 text-[13px] leading-relaxed text-slate-600">
-                        <SearchHighlight text={item.definition[language]} query={searchTerm} />
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            ))}
-          </div>
+              ))}
+            </dl>
+          ) : (
+            <div className="space-y-5">
+              {letterGroups.map((group) => (
+                <div key={group.letter}>
+                  <div
+                    aria-hidden="true"
+                    className="sticky top-0 z-[1] -mx-1 mb-2 bg-white/95 px-1 py-1 text-[13px] font-bold tracking-wide text-indigo-500 backdrop-blur-sm"
+                  >
+                    {group.letter}
+                  </div>
+                  <dl className="divide-y divide-slate-100">
+                    {group.items.map((item) => (
+                      <div key={item.term} className="py-3 first:pt-0">
+                        <dt className="text-[15px] font-semibold tracking-tight text-slate-900">
+                          <SearchHighlight text={item.term} query={searchTerm} />
+                        </dt>
+                        <dd className="mt-1 text-[13px] leading-relaxed text-slate-600">
+                          <SearchHighlight text={item.definition[language]} query={searchTerm} />
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))}
+            </div>
+          )
         ) : (
           <div className="text-center py-12">
             <BookOpen aria-hidden="true" className="w-12 h-12 text-slate-100 mx-auto mb-3" />
