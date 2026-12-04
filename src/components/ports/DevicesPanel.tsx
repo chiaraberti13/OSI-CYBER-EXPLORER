@@ -132,10 +132,7 @@ export default function DevicesPanel({
               {language === 'en' ? 'Total' : 'Totale'}: {filteredDevices.length}
             </span>
             {(searchTerm || deviceCategory !== 'all') && (
-              <button
-                onClick={resetFilters}
-                className="min-h-11 px-3.5 py-1.5 rounded-lg text-[10px] font-bold uppercase border bg-white border-slate-200 text-slate-500 hover:border-slate-300 transition-all shrink-0 font-mono"
-              >
+              <button onClick={resetFilters} className="ds-btn ds-btn--sm shrink-0">
                 {language === 'en' ? 'Reset' : 'Azzera'}
               </button>
             )}
@@ -150,11 +147,7 @@ export default function DevicesPanel({
           <button
             aria-pressed={deviceCategory === 'all'}
             onClick={() => setDeviceCategory('all')}
-            className={`min-h-11 px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
-              deviceCategory === 'all'
-                ? 'bg-slate-900 border border-slate-900 text-white'
-                : 'bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600'
-            }`}
+            className="ds-btn ds-btn--sm"
           >
             <Layers className="w-3.5 h-3.5 text-slate-400" />
             <span>{language === 'en' ? 'All Hardware' : 'Tutti gli Apparati'}</span>
@@ -163,11 +156,7 @@ export default function DevicesPanel({
           <button
             aria-pressed={deviceCategory === 'security'}
             onClick={() => setDeviceCategory('security')}
-            className={`min-h-11 px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
-              deviceCategory === 'security'
-                ? 'bg-rose-600 border border-rose-600 text-white'
-                : 'bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600'
-            }`}
+            className="ds-btn ds-btn--sm"
           >
             <Shield className="w-3.5 h-3.5" />
             <span>{language === 'en' ? 'Security & Defense' : 'Sicurezza & Protezione'}</span>
@@ -176,11 +165,7 @@ export default function DevicesPanel({
           <button
             aria-pressed={deviceCategory === 'networking'}
             onClick={() => setDeviceCategory('networking')}
-            className={`min-h-11 px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
-              deviceCategory === 'networking'
-                ? 'bg-indigo-600 border border-indigo-600 text-white'
-                : 'bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600'
-            }`}
+            className="ds-btn ds-btn--sm"
           >
             <Network className="w-3.5 h-3.5" />
             <span>{language === 'en' ? 'Routing & Switching' : 'Connettività & Routing'}</span>
@@ -189,11 +174,7 @@ export default function DevicesPanel({
           <button
             aria-pressed={deviceCategory === 'infrastructure'}
             onClick={() => setDeviceCategory('infrastructure')}
-            className={`min-h-11 px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
-              deviceCategory === 'infrastructure'
-                ? 'bg-amber-600 border border-amber-600 text-white'
-                : 'bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600'
-            }`}
+            className="ds-btn ds-btn--sm"
           >
             <Radio className="w-3.5 h-3.5" />
             <span>{language === 'en' ? 'Access & Transport' : 'Accesso & Trasmissione'}</span>
@@ -322,10 +303,7 @@ export default function DevicesPanel({
                 ? 'Try searching by physical terms like firewall, router, switch or hub.'
                 : 'Prova a cercare termini come firewall, router, switch o hub.'}
             </p>
-            <button
-              onClick={resetFilters}
-              className="min-h-11 mt-4 px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-xl transition-all"
-            >
+            <button onClick={resetFilters} className="ds-btn mt-4">
               {language === 'en' ? 'Clear all filters' : 'Cancella tutti i filtri'}
             </button>
           </div>

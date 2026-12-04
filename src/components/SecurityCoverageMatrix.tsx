@@ -91,7 +91,7 @@ function SecurityCoverageMatrix({ language, onOpenLab, onSelect }: SecurityCover
                             type="button"
                             onClick={() => onSelect(domain.id as CcnaDomainId, family.id)}
                             aria-label={label}
-                            className="h-9 w-full rounded-md bg-emerald-50 font-mono font-semibold text-emerald-800 hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                            className="ds-btn ds-btn-success ds-btn--sm w-full"
                           >
                             {count}
                           </button>

@@ -156,12 +156,7 @@ export default function PasswordHashLab() {
             </h1>
             <p className="mt-2 max-w-4xl text-sm leading-relaxed text-slate-600">{copy.intro}</p>
           </div>
-          <button
-            type="button"
-            aria-label={copy.reset}
-            onClick={reset}
-            className="min-h-11 shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-          >
+          <button type="button" aria-label={copy.reset} onClick={reset} className="ds-btn shrink-0">
             <span className="inline-flex items-center gap-2">
               <TimerReset aria-hidden="true" className="h-4 w-4" />
               <span className="hidden sm:inline">{copy.reset}</span>
@@ -257,7 +252,7 @@ export default function PasswordHashLab() {
               });
               setOnlineResult(result);
             }}
-            className="mt-4 min-h-11 rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-400"
+            className="ds-btn ds-btn-primary mt-4"
           >
             {copy.runOnline}
           </button>
@@ -305,7 +300,7 @@ export default function PasswordHashLab() {
             type="button"
             disabled={!scopeConfirmed}
             onClick={() => setOfflineResult(simulateOfflineCost(budget))}
-            className="mt-4 min-h-11 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-400"
+            className="ds-btn ds-btn-primary mt-4"
           >
             {copy.runOffline}
           </button>

@@ -142,11 +142,7 @@ export default function SecurityCoverageView() {
             <Filter className="h-4 w-4 text-indigo-600" aria-hidden="true" />
             {language === 'it' ? 'Filtra il catalogo' : 'Filter the catalog'}
           </h2>
-          <button
-            type="button"
-            onClick={clearFilters}
-            className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
-          >
+          <button type="button" onClick={clearFilters} className="ds-btn ds-btn-link">
             {language === 'it' ? 'Azzera filtri' : 'Clear filters'}
           </button>
         </div>

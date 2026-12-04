@@ -154,42 +154,30 @@ export default function PortsPanel({
 
         <div className="flex flex-wrap gap-2 self-start sm:self-auto shrink-0">
           <button
+            aria-pressed={selectedRange === 'all'}
             onClick={() => setSelectedRange('all')}
-            className={`px-3.5 py-1.5 rounded-lg text-[10px] font-bold uppercase border tracking-tight transition-all ${
-              selectedRange === 'all'
-                ? 'bg-slate-900 border-slate-900 text-white'
-                : 'bg-white border-slate-200 text-slate-500 hover:border-slate-300'
-            }`}
+            className="ds-btn ds-btn--sm"
           >
             {language === 'en' ? 'All ranges' : 'Tutte'}
           </button>
           <button
+            aria-pressed={selectedRange === 'well-known'}
             onClick={() => setSelectedRange('well-known')}
-            className={`px-3.5 py-1.5 rounded-lg text-[10px] font-bold uppercase border tracking-tight transition-all ${
-              selectedRange === 'well-known'
-                ? 'bg-amber-500 border-amber-500 text-white'
-                : 'bg-white border-slate-200 text-slate-500 hover:border-slate-300'
-            }`}
+            className="ds-btn ds-btn--sm"
           >
             0 - 1023
           </button>
           <button
+            aria-pressed={selectedRange === 'registered'}
             onClick={() => setSelectedRange('registered')}
-            className={`px-3.5 py-1.5 rounded-lg text-[10px] font-bold uppercase border tracking-tight transition-all ${
-              selectedRange === 'registered'
-                ? 'bg-blue-500 border-blue-500 text-white'
-                : 'bg-white border-slate-200 text-slate-500 hover:border-slate-300'
-            }`}
+            className="ds-btn ds-btn--sm"
           >
             1024 - 49151
           </button>
           <button
+            aria-pressed={selectedRange === 'dynamic'}
             onClick={() => setSelectedRange('dynamic')}
-            className={`px-3.5 py-1.5 rounded-lg text-[10px] font-bold uppercase border tracking-tight transition-all ${
-              selectedRange === 'dynamic'
-                ? 'bg-emerald-500 border-emerald-500 text-white'
-                : 'bg-white border-slate-200 text-slate-500 hover:border-slate-300'
-            }`}
+            className="ds-btn ds-btn--sm"
           >
             49152+
           </button>
@@ -215,12 +203,7 @@ export default function PortsPanel({
           <span id={statusId} role="status" aria-live="polite" className="text-xs font-semibold text-slate-600">
             {resultLabel}
           </span>
-          <button
-            type="button"
-            disabled={!hasActiveFilters}
-            onClick={resetFilters}
-            className="min-h-11 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 transition-colors hover:border-indigo-300 disabled:cursor-not-allowed disabled:opacity-50"
-          >
+          <button type="button" disabled={!hasActiveFilters} onClick={resetFilters} className="ds-btn">
             {language === 'en' ? 'Reset filters' : 'Azzera filtri'}
           </button>
         </div>
@@ -385,10 +368,7 @@ export default function PortsPanel({
                 ? 'Try searching by numeric port (e.g., 22), protocol abbreviation (e.g., SSH), or search keyword.'
                 : 'Prova a cercare per numero di porta (es. 22), sigla del protocollo (es. SSH) o parole descrittive.'}
             </p>
-            <button
-              onClick={resetFilters}
-              className="mt-4 px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-xl transition-all"
-            >
+            <button onClick={resetFilters} className="ds-btn mt-4">
               {language === 'en' ? 'Clear search filters' : 'Riazzera filtri'}
             </button>
           </div>

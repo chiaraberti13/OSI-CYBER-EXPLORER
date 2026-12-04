@@ -117,7 +117,7 @@ export default function AttackPathsLab() {
                   key={path.id}
                   onClick={() => setSelectedId(path.id)}
                   aria-pressed={active}
-                  className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${active ? 'border-rose-200 bg-rose-50 text-rose-800' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}
+                  className="ds-btn ds-btn--sm text-left"
                 >
                   {path.title[language]}
                 </button>

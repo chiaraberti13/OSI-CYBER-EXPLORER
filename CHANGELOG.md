@@ -4,6 +4,8 @@ All notable changes to OSI Cyber Explorer are documented in this file. The proje
 
 ## [Unreleased]
 
+- Unified every button across the ecosystem on the shared `ds-btn` family (default, primary, ghost, danger, success, link; `--sm`, `--icon`, `--block`): same 44 px height, 8 px radius, type and states in all five apps, toggles and filters use `ds-btn--sm` with `aria-pressed`, per-app button styles removed. Exceptions (tabs, radio/checkbox controls, selection cards, training mock-ups) are documented in `docs/DESIGN_SYSTEM.md`.
+- Unificati tutti i pulsanti dell'ecosistema sulla famiglia condivisa `ds-btn` (predefinito, primary, ghost, danger, success, link; `--sm`, `--icon`, `--block`): stessa altezza di 44 px, raggio di 8 px, tipografia e stati nelle cinque app; interruttori e filtri usano `ds-btn--sm` con `aria-pressed`; rimossi gli stili di pulsante propri di ogni app. Le eccezioni (tab, controlli radio/checkbox, card di selezione, mock didattici) sono documentate in `docs/DESIGN_SYSTEM.md`.
 - Replaced the sidebar/top bar with the ecosystem design system v2.0.0 header (right-hand hamburger drawer, shared IT|EN and sun|moon selectors), completed the Dark theme and removed the obsolete theme code; content and labs unchanged.
 - Sostituiti sidebar e barra superiore con l'header del design system v2.0.0 (drawer hamburger a destra, selettori IT|EN e sole|luna condivisi), completato il tema Dark e rimosso il codice di tema obsoleto; contenuti e laboratori invariati.
 

@@ -175,11 +175,7 @@ export default function CamTableLab() {
               type="button"
               onClick={() => chooseScenario(item.id)}
               aria-pressed={item.id === scenarioId}
-              className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
-                item.id === scenarioId
-                  ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
-                  : 'border-slate-200 text-slate-600 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700'
-              }`}
+              className="ds-btn ds-btn--sm"
             >
               {item.title[language]}
             </button>
@@ -288,7 +284,7 @@ export default function CamTableLab() {
                       setExtraFrames([]);
                       setSelected(0);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-600 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+                    className="ds-btn ds-btn--sm"
                   >
                     <RotateCcw className="h-3 w-3" /> {copy.reset}
                   </button>
@@ -352,11 +348,7 @@ export default function CamTableLab() {
                   </select>
                 </label>
               </div>
-              <button
-                type="button"
-                onClick={addFrame}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
-              >
+              <button type="button" onClick={addFrame} className="ds-btn ds-btn--sm mt-3">
                 <Plus className="h-3.5 w-3.5" /> {copy.addFrame}
               </button>
             </div>

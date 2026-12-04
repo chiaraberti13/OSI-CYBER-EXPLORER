@@ -360,15 +360,7 @@ export default function AttackLab() {
             </div>
 
             {/* Defense toggle */}
-            <button
-              onClick={() => setDefenseOn((v) => !v)}
-              aria-pressed={defenseOn}
-              className={`flex items-center gap-2.5 px-4 py-3 rounded-lg border-2 font-semibold text-sm uppercase tracking-wide transition-all ${
-                defenseOn
-                  ? 'bg-emerald-600 border-emerald-700 text-white shadow-emerald-500/20'
-                  : 'bg-white border-slate-200 text-slate-500 hover:border-slate-300'
-              }`}
-            >
+            <button onClick={() => setDefenseOn((v) => !v)} aria-pressed={defenseOn} className="ds-btn ds-btn--sm">
               {defenseOn ? <ShieldCheck className="w-5 h-5" /> : <ShieldOff className="w-5 h-5" />}
               {defenseOn ? t.defenseOn : t.defenseOff}
             </button>
@@ -435,26 +427,15 @@ export default function AttackLab() {
 
           {/* Controls */}
           <div className="flex flex-wrap items-center gap-2 mb-5">
-            <button
-              onClick={handlePlay}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold uppercase tracking-wider transition-all active:scale-95"
-            >
+            <button onClick={handlePlay} className="ds-btn ds-btn-primary">
               {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-white" />}
               {atEnd ? t.replay : playing ? t.pause : t.play}
             </button>
-            <button
-              onClick={handleNext}
-              disabled={atEnd}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white border border-slate-200 text-slate-600 text-xs font-bold uppercase tracking-wider hover:border-slate-300 disabled:opacity-30 transition-all"
-            >
+            <button onClick={handleNext} disabled={atEnd} className="ds-btn">
               {t.next}
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
-            <button
-              onClick={handleReset}
-              aria-label={t.reset}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-400 hover:text-slate-700 text-xs font-bold uppercase tracking-wider transition-all"
-            >
+            <button onClick={handleReset} aria-label={t.reset} className="ds-btn">
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
             <span className="text-[10px] font-mono text-slate-400 ml-1">

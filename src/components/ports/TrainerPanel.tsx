@@ -54,7 +54,7 @@ export default function TrainerPanel({
                   setCurrentFlashcardIdx(0);
                   setIsFlipped(false);
                 }}
-                className="text-slate-500 hover:text-indigo-600 flex items-center gap-1 transition-all"
+                className="ds-btn ds-btn-link"
               >
                 <RefreshCw className="w-3.5 h-3.5 animate-spin-hover" />
                 <span className="text-[10px] font-bold uppercase tracking-wide font-mono">
@@ -192,7 +192,7 @@ export default function TrainerPanel({
                   setCurrentFlashcardIdx((prev) => prev - 1);
                   setIsFlipped(false);
                 }}
-                className="py-2.5 px-3 bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100 hover:border-slate-300 disabled:opacity-40 disabled:pointer-events-none text-xs font-semibold uppercase rounded-xl transition flex items-center justify-center gap-1"
+                className="ds-btn"
               >
                 &larr; <span className="hidden sm:inline">{language === 'en' ? 'Prev' : 'Prec'}</span>
               </button>
@@ -202,7 +202,7 @@ export default function TrainerPanel({
                   e.stopPropagation();
                   setIsFlipped((prev) => !prev);
                 }}
-                className="py-2.5 px-4 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold uppercase rounded-xl transition"
+                className="ds-btn"
               >
                 {language === 'en' ? 'Flip' : 'Gira'}
               </button>
@@ -217,7 +217,7 @@ export default function TrainerPanel({
                   }
                   setIsFlipped(false);
                 }}
-                className="py-2.5 px-3 bg-slate-900 text-white hover:bg-slate-800 text-xs font-semibold uppercase rounded-xl transition flex items-center justify-center gap-1"
+                className="ds-btn ds-btn-primary"
               >
                 <span className="hidden sm:inline">{language === 'en' ? 'Next' : 'Socc'}</span> &rarr;
               </button>
@@ -225,10 +225,7 @@ export default function TrainerPanel({
 
             {/* Back home control */}
             <div className="text-center pt-2">
-              <button
-                onClick={() => setActiveTab('ports')}
-                className="text-xs text-slate-400 hover:text-slate-600 underline font-semibold transition"
-              >
+              <button onClick={() => setActiveTab('ports')} className="ds-btn ds-btn-ghost">
                 {language === 'en' ? 'Back to port registry' : 'Torna al registro delle porte'}
               </button>
             </div>

@@ -207,9 +207,7 @@ export default function PacketSimulator() {
                   onClick={() => handleSpeedChange(s)}
                   aria-pressed={simSpeed === s}
                   aria-label={language === 'en' ? `Speed ${s}x` : `Velocità ${s}x`}
-                  className={`px-2 py-1 text-[10px] font-medium rounded-md font-mono transition-all ${
-                    simSpeed === s ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-400 hover:text-slate-600'
-                  }`}
+                  className="ds-btn ds-btn--sm"
                 >
                   {s}x
                 </button>
@@ -219,6 +217,7 @@ export default function PacketSimulator() {
 
           {/* Audio Feedback Cues Toggle */}
           <button
+            aria-pressed={audioEnabled}
             onClick={() => {
               const next = !audioEnabled;
               setAudioEnabled(next);
@@ -242,9 +241,7 @@ export default function PacketSimulator() {
                   ? 'Enable Audio Cues'
                   : 'Attiva Segnali Audio'
             }
-            className={`flex items-center justify-center w-8 h-8 rounded-lg transition-colors cursor-pointer ${
-              audioEnabled ? 'text-blue-600 hover:bg-blue-50' : 'text-slate-400 hover:bg-slate-100'
-            }`}
+            className="ds-btn ds-btn--sm"
           >
             {audioEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
           </button>
@@ -255,11 +252,7 @@ export default function PacketSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 border-b border-slate-100 bg-slate-50/30 relative z-10">
         <div className="flex items-center gap-2.5">
           {simulationState === 'idle' ? (
-            <button
-              onClick={handleStart}
-              aria-describedby={feedbackId}
-              className="flex items-center gap-2 bg-accent hover:bg-accent-strong text-white px-3.5 py-2 rounded-xl font-medium text-xs transition-all active:scale-95"
-            >
+            <button onClick={handleStart} aria-describedby={feedbackId} className="ds-btn ds-btn-primary">
               <Play className="w-3.5 h-3.5 fill-white" />
               {labels.start}
             </button>
@@ -268,7 +261,7 @@ export default function PacketSimulator() {
               onClick={handlePause}
               aria-describedby={feedbackId}
               disabled={simulationState === 'interrupted'}
-              className="flex items-center gap-2 bg-white hover:bg-slate-50 disabled:opacity-30 text-slate-700 px-3.5 py-2 rounded-md font-medium text-xs transition-all border border-slate-200"
+              className="ds-btn"
             >
               {isPaused ? (
                 <Play className="w-3.5 h-3.5 fill-slate-700" />
@@ -284,7 +277,7 @@ export default function PacketSimulator() {
             aria-describedby={feedbackId}
             aria-label={labels.reset}
             title={labels.reset}
-            className="flex items-center justify-center w-9 h-9 bg-white hover:bg-slate-50 text-slate-400 hover:text-slate-700 rounded-md transition-all border border-slate-200 group"
+            className="ds-btn ds-btn--sm"
           >
             <RotateCcw className="w-3.5 h-3.5 group-hover:rotate-180 transition-transform duration-500" />
           </button>
@@ -318,7 +311,7 @@ export default function PacketSimulator() {
           <button
             onClick={() => setDefenseEnabled(!defenseEnabled)}
             aria-pressed={defenseEnabled}
-            className={`flex items-center gap-1.5 text-xs font-medium rounded-md px-3 py-1.5 transition-colors border ${defenseEnabled ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-white text-slate-400 border-slate-200 hover:text-slate-600'}`}
+            className="ds-btn ds-btn--sm"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             {defenseEnabled
@@ -426,15 +419,12 @@ export default function PacketSimulator() {
                 </div>
                 <div className="flex gap-2">
                   <button
+                    aria-pressed={defenseEnabled}
                     onClick={() => {
                       setDefenseEnabled(true);
                       addLog(language === 'en' ? 'Countermeasure activated!' : 'Contromisura attivata!', 'success');
                     }}
-                    className={`flex-1 px-2.5 py-1.5 rounded-md text-[11px] font-medium transition-all ${
-                      defenseEnabled
-                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-default'
-                        : 'bg-slate-900 text-white hover:bg-slate-800'
-                    }`}
+                    className="ds-btn ds-btn--sm flex-1"
                   >
                     {defenseEnabled
                       ? language === 'en'
@@ -449,7 +439,7 @@ export default function PacketSimulator() {
                       setDetailTab('defenses');
                       setViewMode('theory');
                     }}
-                    className="px-2.5 py-1.5 bg-white border border-slate-200 text-slate-500 rounded-md text-[11px] font-medium hover:border-slate-300 hover:text-slate-700 transition-all"
+                    className="ds-btn ds-btn--sm"
                   >
                     {language === 'en' ? 'Learn More' : 'Scopri di più'}
                   </button>

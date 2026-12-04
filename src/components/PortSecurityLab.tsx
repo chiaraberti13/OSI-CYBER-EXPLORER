@@ -151,11 +151,7 @@ export default function PortSecurityLab() {
               type="button"
               onClick={() => setSequenceId(item.id)}
               aria-pressed={item.id === sequenceId}
-              className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
-                item.id === sequenceId
-                  ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
-                  : 'border-slate-200 text-slate-600 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700'
-              }`}
+              className="ds-btn ds-btn--sm"
             >
               {item.label[language]}
             </button>

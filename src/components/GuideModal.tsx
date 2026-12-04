@@ -83,7 +83,7 @@ export default function GuideModal({ isOpen, onClose, language }: GuideModalProp
         type="button"
         onClick={onClose}
         aria-label={content.closeLabel}
-        className="absolute top-4 right-4 md:top-8 md:right-8 text-slate-100 hover:text-slate-900 transition-colors p-2 hover:bg-slate-50 rounded-full z-20 bg-slate-900/40 md:bg-transparent"
+        className="ds-btn ds-btn-ghost ds-btn--icon ds-btn--sm absolute top-4 right-4 z-20"
       >
         <X aria-hidden="true" className="w-5 h-5 md:w-6 md:h-6" />
       </button>
@@ -125,11 +125,7 @@ export default function GuideModal({ isOpen, onClose, language }: GuideModalProp
         ))}
       </div>
 
-      <button
-        type="button"
-        onClick={onClose}
-        className="w-full mt-8 md:mt-10 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 md:py-4 rounded-xl transition-all shadow-emerald-500/20 uppercase tracking-wider text-xs md:text-sm"
-      >
+      <button type="button" onClick={onClose} className="ds-btn ds-btn-primary w-full mt-8">
         {content.close}
       </button>
     </ModalDialog>

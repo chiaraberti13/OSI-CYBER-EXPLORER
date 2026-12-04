@@ -217,7 +217,7 @@ export default function AssessmentWorkspaceLab() {
                   type="button"
                   disabled={!unlocked || complete}
                   onClick={() => runPhase(phase.id)}
-                  className="min-h-11 shrink-0 rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-600"
+                  className="ds-btn ds-btn-primary shrink-0"
                 >
                   {complete
                     ? copy.loaded

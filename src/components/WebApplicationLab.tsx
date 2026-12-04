@@ -227,7 +227,7 @@ export default function WebApplicationLab() {
               type="button"
               disabled={!state.authorized}
               onClick={() => setState((s) => applyWebFixtureRemediations(s))}
-              className={`${buttonClass} mt-3 w-full`}
+              className={`${buttonClass} ds-btn--block mt-3`}
             >
               <CheckCircle2 aria-hidden="true" className="h-4 w-4" /> {copy.remediate}
             </button>
@@ -235,14 +235,14 @@ export default function WebApplicationLab() {
               type="button"
               disabled={!state.authorized || !state.rateLimitFixed || !state.objectAuthorizationFixed}
               onClick={() => setState((s) => runWebFixtureRegressions(s))}
-              className={`${buttonClass} mt-2 w-full`}
+              className={`${buttonClass} ds-btn--block mt-2`}
             >
               <ClipboardCheck aria-hidden="true" className="h-4 w-4" /> {copy.runRegression}
             </button>
             <button
               type="button"
               onClick={() => setState((s) => resetWebLab(s))}
-              className={`${buttonClass} mt-2 w-full`}
+              className={`${buttonClass} ds-btn--block mt-2`}
             >
               <Trash2 aria-hidden="true" className="h-4 w-4" /> {copy.reset}
             </button>
@@ -317,5 +317,4 @@ export default function WebApplicationLab() {
   );
 }
 
-const buttonClass =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-left text-sm font-semibold text-slate-800 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500';
+const buttonClass = 'ds-btn';

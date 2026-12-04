@@ -78,11 +78,7 @@ export default function ScanStatesLab() {
               type="button"
               onClick={() => setProtocol(option)}
               aria-pressed={active}
-              className={`min-h-11 rounded-lg border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
-                active
-                  ? 'border-indigo-500 bg-indigo-50 text-indigo-800'
-                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-              }`}
+              className="ds-btn ds-btn--sm"
             >
               {copy.protocols[option]}
             </button>

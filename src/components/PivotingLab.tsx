@@ -276,7 +276,7 @@ export default function PivotingLab() {
               type="button"
               onClick={setUp}
               disabled={!scopeConfirmed || active}
-              className="min-h-11 rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-400"
+              className="ds-btn ds-btn-primary"
             >
               {copy.setup}
             </button>
@@ -284,19 +284,14 @@ export default function PivotingLab() {
               type="button"
               onClick={() => session && setSession(advancePivotTime(session))}
               disabled={!active}
-              className="min-h-11 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:text-slate-400"
+              className="ds-btn"
             >
               <span className="inline-flex items-center gap-2">
                 <TimerOff aria-hidden="true" className="h-4 w-4" />
                 {copy.advance}
               </span>
             </button>
-            <button
-              type="button"
-              onClick={teardown}
-              disabled={!active}
-              className="min-h-11 rounded-lg border border-rose-300 bg-white px-4 py-2 text-sm font-semibold text-rose-800 hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 disabled:cursor-not-allowed disabled:text-slate-400"
-            >
+            <button type="button" onClick={teardown} disabled={!active} className="ds-btn ds-btn-danger">
               {copy.teardown}
             </button>
           </div>
@@ -338,7 +333,7 @@ export default function PivotingLab() {
             session && setResult(simulatePivotFlow(session, servicePort, forwardingEnabled, firewallAllows))
           }
           disabled={!active}
-          className="mt-3 min-h-11 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-400"
+          className="ds-btn ds-btn-primary mt-3"
         >
           {copy.run}
         </button>

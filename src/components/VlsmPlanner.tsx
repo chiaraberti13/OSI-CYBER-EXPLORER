@@ -222,7 +222,7 @@ export default function VlsmPlanner() {
             type="button"
             onClick={addRow}
             disabled={rows.length >= VLSM_MAX_SEGMENTS}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-50"
+            className="ds-btn ds-btn--sm"
           >
             <Plus className="h-3.5 w-3.5" /> {copy.addRow}
           </button>
@@ -258,7 +258,7 @@ export default function VlsmPlanner() {
                 onClick={() => removeRow(row.id)}
                 disabled={rows.length === 1}
                 aria-label={`${copy.remove} ${row.name || row.id}`}
-                className="inline-flex items-center justify-center rounded-lg border border-slate-200 px-3 py-2 text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-40"
+                className="ds-btn ds-btn-danger"
               >
                 <Trash2 className="h-4 w-4" />
               </button>

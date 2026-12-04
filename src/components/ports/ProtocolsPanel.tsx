@@ -98,10 +98,7 @@ export default function ProtocolsPanel({
           />
         </div>
         {searchTerm && (
-          <button
-            onClick={() => setSearchTerm('')}
-            className="min-h-11 px-3.5 py-1.5 rounded-lg text-[10px] font-bold uppercase border bg-white border-slate-200 text-slate-500 hover:border-slate-300 transition-all shrink-0 font-mono"
-          >
+          <button onClick={() => setSearchTerm('')} className="ds-btn ds-btn--sm shrink-0">
             {language === 'en' ? 'Reset' : 'Azzera'}
           </button>
         )}
@@ -192,7 +189,7 @@ export default function ProtocolsPanel({
               onClick={() => {
                 setSearchTerm('');
               }}
-              className="mt-4 px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-xl transition-all"
+              className="ds-btn mt-4"
             >
               {language === 'en' ? 'Clear search filter' : 'Riazzera filtro'}
             </button>

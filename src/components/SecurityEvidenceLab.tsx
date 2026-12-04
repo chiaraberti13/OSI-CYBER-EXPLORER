@@ -55,7 +55,7 @@ export default function SecurityEvidenceLab() {
               key={item.id}
               onClick={() => setSelectedId(item.id)}
               aria-pressed={active}
-              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${active ? 'border-sky-200 bg-sky-50 text-sky-800' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}
+              className="ds-btn ds-btn--sm text-left"
             >
               {item.title[language]}
             </button>

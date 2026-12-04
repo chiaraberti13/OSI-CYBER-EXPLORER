@@ -115,51 +115,44 @@ export default function PortsExplorer({
         {/* Sub-Tabs Selector */}
         <div className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl select-none sm:mr-3">
           <button
+            aria-pressed={activeTab === 'ports'}
             onClick={() => setActiveTab('ports')}
-            className={`px-2.5 py-1.5 rounded-lg text-xs font-bold uppercase transition-all flex items-center gap-1 ${
-              activeTab === 'ports' ? 'bg-white text-slate-900' : 'text-slate-500 hover:text-slate-800'
-            }`}
+            className="ds-btn ds-btn--sm"
           >
             <Hash className="w-3.5 h-3.5" />
             {language === 'en' ? 'Ports' : 'Porte'}
           </button>
           <button
+            aria-pressed={activeTab === 'protocols'}
             onClick={() => setActiveTab('protocols')}
-            className={`px-2.5 py-1.5 rounded-lg text-xs font-bold uppercase transition-all flex items-center gap-1 ${
-              activeTab === 'protocols' ? 'bg-white text-slate-900' : 'text-slate-500 hover:text-slate-800'
-            }`}
+            className="ds-btn ds-btn--sm"
           >
             <Layers className="w-3.5 h-3.5" />
             {language === 'en' ? 'Protocols' : 'Protocolli'}
           </button>
           <button
+            aria-pressed={activeTab === 'devices'}
             onClick={() => setActiveTab('devices')}
-            className={`px-2.5 py-1.5 rounded-lg text-xs font-bold uppercase transition-all flex items-center gap-1 ${
-              activeTab === 'devices' ? 'bg-white text-slate-900' : 'text-slate-500 hover:text-slate-800'
-            }`}
+            className="ds-btn ds-btn--sm"
           >
             <Network className="w-3.5 h-3.5" />
             {language === 'en' ? 'Hardware' : 'Apparati'}
           </button>
           <button
+            aria-pressed={activeTab === 'secure-access'}
             onClick={() => setActiveTab('secure-access')}
-            className={`px-2.5 py-1.5 rounded-lg text-xs font-bold uppercase transition-all flex items-center gap-1 ${
-              activeTab === 'secure-access' ? 'bg-white text-slate-900' : 'text-slate-500 hover:text-slate-800'
-            }`}
+            className="ds-btn ds-btn--sm"
           >
             <Lock className="w-3.5 h-3.5" />
             {language === 'en' ? 'AAA & VPN' : 'AAA & VPN'}
           </button>
           <button
+            aria-pressed={activeTab === 'trainer'}
             onClick={() => {
               setActiveTab('trainer');
               startFlashcards();
             }}
-            className={`px-2.5 py-1.5 rounded-lg text-xs font-bold uppercase flex items-center gap-1 transition-all ${
-              activeTab === 'trainer'
-                ? 'bg-indigo-600 text-white font-extrabold'
-                : 'text-slate-500 hover:text-slate-800'
-            }`}
+            className="ds-btn ds-btn--sm"
           >
             <Sparkles className="w-3.5 h-3.5" />
             {language === 'en' ? 'Port Explorer' : 'Esplora porte'}
@@ -167,7 +160,7 @@ export default function PortsExplorer({
         </div>
 
         {!inline && (
-          <button onClick={onClose} className="p-2 hover:bg-slate-50 rounded-full transition-colors">
+          <button onClick={onClose} className="ds-btn">
             <X className="w-5 h-5 text-slate-400" />
           </button>
         )}

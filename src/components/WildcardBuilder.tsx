@@ -150,17 +150,14 @@ export default function WildcardBuilder() {
         <div className="mt-2 flex flex-wrap gap-2">
           {PRESETS.map((preset) => (
             <button
+              aria-pressed={first === preset.first && last === preset.last}
               key={preset.id}
               type="button"
               onClick={() => {
                 setFirst(preset.first);
                 setLast(preset.last);
               }}
-              className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
-                first === preset.first && last === preset.last
-                  ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
-                  : 'border-slate-200 text-slate-600 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700'
-              }`}
+              className="ds-btn ds-btn--sm"
             >
               {preset.label[language]}
             </button>

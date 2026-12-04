@@ -432,6 +432,22 @@ body {
   color: var(--ds-code-muted);
 }
 
+/* Terminal panels stay dark in the light theme: neutral and toggle buttons inside them use
+   light-on-dark colours so they keep AA contrast (primary buttons are unaffected). */
+:root[data-theme='light'] :is(.bg-slate-900, .bg-slate-950) .ds-btn:not(.ds-btn-primary) {
+  background: transparent;
+  border-color: #64748b;
+  color: #e2e8f0;
+}
+:root[data-theme='light'] :is(.bg-slate-900, .bg-slate-950) .ds-btn:not(.ds-btn-primary):hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.1);
+}
+:root[data-theme='light'] :is(.bg-slate-900, .bg-slate-950) .ds-btn[aria-pressed='true']:not(.ds-btn-primary) {
+  background: #e2e8f0;
+  border-color: #e2e8f0;
+  color: #0f172a;
+}
+
 /* Minimal section labels: quiet, wide-tracked eyebrows. They used to be
    monospaced with very wide tracking, which read as a "terminal wall" when many
    stacked up; a sans face with tighter tracking keeps the label hierarchy while

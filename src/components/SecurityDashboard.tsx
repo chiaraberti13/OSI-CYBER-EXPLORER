@@ -177,10 +177,7 @@ export default function SecurityDashboard() {
               : 'Ogni attacco e la sua contromisura — passo dopo passo — sono ora in un unico posto: il Laboratorio Attacco & Difesa. Scegli un attacco, guardalo svolgersi e attiva la difesa per vederlo neutralizzato.'}
           </p>
         </div>
-        <button
-          onClick={() => setActiveView('attacklab')}
-          className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white text-slate-900 font-semibold text-sm uppercase tracking-wide hover:bg-slate-100 transition-all active:scale-95"
-        >
+        <button onClick={() => setActiveView('attacklab')} className="ds-btn shrink-0">
           {language === 'en' ? 'Open the Lab' : 'Apri il Laboratorio'}
           <ArrowRight className="w-4 h-4" />
         </button>

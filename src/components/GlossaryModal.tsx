@@ -117,7 +117,7 @@ export default function GlossaryModal({
             type="button"
             onClick={onClose}
             aria-label={language === 'en' ? 'Close the glossary' : 'Chiudi il glossario'}
-            className="p-2 hover:bg-slate-50 rounded-full transition-colors"
+            className="ds-btn ds-btn-ghost ds-btn--icon ds-btn--sm"
           >
             <X aria-hidden="true" className="w-5 h-5 text-slate-400" />
           </button>
@@ -149,7 +149,7 @@ export default function GlossaryModal({
                 searchRef.current?.focus();
               }}
               aria-label={language === 'en' ? 'Clear the search' : 'Cancella la ricerca'}
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-600 focus-visible:text-slate-600"
+              className="ds-btn ds-btn-ghost ds-btn--icon ds-btn--sm absolute right-2 top-1/2"
             >
               <X aria-hidden="true" className="w-4 h-4" />
             </button>
@@ -180,7 +180,7 @@ export default function GlossaryModal({
                 setSearchScope('all');
                 searchRef.current?.focus();
               }}
-              className="min-h-11 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 transition-colors hover:border-indigo-300 disabled:cursor-not-allowed disabled:opacity-50"
+              className="ds-btn"
             >
               {language === 'en' ? 'Reset filters' : 'Azzera filtri'}
             </button>

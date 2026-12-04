@@ -112,12 +112,7 @@ export default function HostAuditLab() {
             </h1>
             <p className="mt-2 max-w-4xl text-sm leading-relaxed text-slate-600">{copy.intro}</p>
           </div>
-          <button
-            type="button"
-            onClick={reset}
-            aria-label={copy.cleanup}
-            className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-          >
+          <button type="button" onClick={reset} aria-label={copy.cleanup} className="ds-btn shrink-0">
             <Trash2 aria-hidden="true" className="h-4 w-4" />
             <span className="hidden sm:inline">{copy.cleanup}</span>
           </button>
@@ -195,7 +190,7 @@ export default function HostAuditLab() {
               type="button"
               disabled={!authorized || busy || categories.length === 0}
               onClick={() => void collect()}
-              className="min-h-11 rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-400"
+              className="ds-btn ds-btn-primary"
             >
               {copy.collect}
             </button>
@@ -203,7 +198,7 @@ export default function HostAuditLab() {
               type="button"
               disabled={!authorized || busy || (direction === 'host-to-analyst' && session.evidence.length === 0)}
               onClick={() => void transfer()}
-              className="min-h-11 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-400"
+              className="ds-btn ds-btn-primary"
             >
               {copy.transfer}
             </button>

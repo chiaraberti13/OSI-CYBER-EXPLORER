@@ -59,7 +59,7 @@ export default function Terminal() {
           onClick={clearLogs}
           disabled={logs.length === 0}
           aria-label={labels.clear}
-          className="font-sans text-xs font-medium text-code-ink transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-30"
+          className="ds-btn ds-btn-ghost"
         >
           {labels.clear}
         </button>

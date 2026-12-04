@@ -98,7 +98,7 @@ function SecurityResponsePlaybooks({ language, onOpenDomain, onTechniqueSelect }
               key={playbook.id}
               onClick={() => setSelectedId(playbook.id)}
               aria-pressed={active}
-              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${active ? 'border-indigo-200 bg-indigo-50 text-indigo-800' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}
+              className="ds-btn ds-btn--sm text-left"
             >
               {playbook.title[language]}
             </button>
@@ -123,7 +123,7 @@ function SecurityResponsePlaybooks({ language, onOpenDomain, onTechniqueSelect }
                   type="button"
                   key={domainId}
                   onClick={() => onOpenDomain(domainId)}
-                  className="rounded-full border border-indigo-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-indigo-700 hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                  className="ds-btn ds-btn--sm"
                 >
                   {domain?.number}. {domain?.title[language]}
                 </button>
@@ -175,7 +175,7 @@ function SecurityResponsePlaybooks({ language, onOpenDomain, onTechniqueSelect }
                 type="button"
                 key={techniqueId}
                 onClick={() => onTechniqueSelect(techniqueId)}
-                className="rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-medium text-slate-600 hover:border-indigo-200 hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                className="ds-btn ds-btn--sm"
               >
                 {technique?.name[language]}
               </button>

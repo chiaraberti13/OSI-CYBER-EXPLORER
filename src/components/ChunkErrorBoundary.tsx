@@ -124,20 +124,12 @@ export default class ChunkErrorBoundary extends Component<ChunkErrorBoundaryProp
         <h2 className="text-base font-semibold text-slate-800">{copy.chunkTitle}</h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">{copy.chunkBody}</p>
         <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <button
-            type="button"
-            onClick={this.handleReload}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-          >
+          <button type="button" onClick={this.handleReload} className="ds-btn ds-btn-primary">
             <RefreshCw className="h-4 w-4" aria-hidden="true" />
             {copy.reload}
           </button>
           {safeReturn ? (
-            <button
-              type="button"
-              onClick={this.handleSafeReturn}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-500"
-            >
+            <button type="button" onClick={this.handleSafeReturn} className="ds-btn">
               <Undo2 className="h-4 w-4" aria-hidden="true" />
               {safeReturn.label}
             </button>

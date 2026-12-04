@@ -62,11 +62,7 @@ export default function SecureAccessPanel({
           id="subtab-eap"
           aria-pressed={secureSubTab === 'eap'}
           onClick={() => setSecureSubTab('eap')}
-          className={`min-h-11 px-4 py-2 text-xs font-semibold uppercase border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
-            secureSubTab === 'eap'
-              ? 'border-emerald-500 text-emerald-600 font-extrabold'
-              : 'border-transparent text-slate-500 hover:text-slate-800'
-          }`}
+          className="ds-btn ds-btn--sm whitespace-nowrap shrink-0"
         >
           <Sparkles className="w-3.5 h-3.5" />
           {language === 'en' ? 'EAP methods' : 'Metodi EAP'}
@@ -75,11 +71,7 @@ export default function SecureAccessPanel({
           id="subtab-aaa"
           aria-pressed={secureSubTab === 'aaa'}
           onClick={() => setSecureSubTab('aaa')}
-          className={`min-h-11 px-4 py-2 text-xs font-semibold uppercase border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
-            secureSubTab === 'aaa'
-              ? 'border-emerald-500 text-emerald-600 font-extrabold'
-              : 'border-transparent text-slate-500 hover:text-slate-800'
-          }`}
+          className="ds-btn ds-btn--sm whitespace-nowrap shrink-0"
         >
           <Server className="w-3.5 h-3.5" />
           RADIUS vs TACACS+ (AAA)
@@ -88,11 +80,7 @@ export default function SecureAccessPanel({
           id="subtab-vpn"
           aria-pressed={secureSubTab === 'vpn'}
           onClick={() => setSecureSubTab('vpn')}
-          className={`min-h-11 px-4 py-2 text-xs font-semibold uppercase border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
-            secureSubTab === 'vpn'
-              ? 'border-emerald-500 text-emerald-600 font-extrabold'
-              : 'border-transparent text-slate-500 hover:text-slate-800'
-          }`}
+          className="ds-btn ds-btn--sm whitespace-nowrap shrink-0"
         >
           <Layers className="w-3.5 h-3.5" />
           DTLS, IPsec & VPN
@@ -198,7 +186,7 @@ export default function SecureAccessPanel({
                       key={id}
                       aria-pressed={selectedAaaSim === id}
                       onClick={() => setSelectedAaaSim(id)}
-                      className={`min-h-11 px-3 py-2 rounded border text-sm font-bold ${selectedAaaSim === id ? 'bg-blue-700 text-white border-blue-400' : 'bg-slate-800 text-slate-200 border-slate-500'}`}
+                      className="ds-btn ds-btn--sm"
                     >
                       {language === 'en' ? 'Simulate ' : 'Simula '}
                       {AAA_CONTENT.protocols[id].name}

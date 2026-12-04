@@ -390,7 +390,7 @@ export default function IpServicesLab() {
           {natMode === 'dynamic' && !('failure' in natAddress) && (
             <button
               type="button"
-              className="mt-2 rounded-md border border-indigo-200 bg-white px-2 py-1 text-xs font-medium text-indigo-800"
+              className="ds-btn ds-btn--sm mt-2"
               onClick={() =>
                 setAllocatedNatAddresses((current) =>
                   current.length === 2 ? ['198.51.100.21'] : [...current, '198.51.100.20']

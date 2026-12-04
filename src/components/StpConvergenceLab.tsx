@@ -364,11 +364,7 @@ export default function StpConvergenceLab() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{copy.priorities}</h3>
           {Object.keys(overrides).length > 0 ? (
-            <button
-              type="button"
-              onClick={() => setOverrides({})}
-              className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
-            >
+            <button type="button" onClick={() => setOverrides({})} className="ds-btn ds-btn--sm">
               {copy.reset}
             </button>
           ) : null}
@@ -489,9 +485,7 @@ export default function StpConvergenceLab() {
                     type="button"
                     aria-pressed={blockingOnly === option.value}
                     onClick={() => setBlockingOnly(option.value)}
-                    className={`rounded-md px-2.5 py-1 text-xs font-medium transition ${
-                      blockingOnly === option.value ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-50'
-                    }`}
+                    className="ds-btn ds-btn--sm"
                   >
                     {option.label}
                   </button>

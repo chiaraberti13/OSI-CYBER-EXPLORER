@@ -185,11 +185,7 @@ export default function AclBuilderLab() {
               type="button"
               onClick={() => choosePreset(item.id)}
               aria-pressed={item.id === presetId}
-              className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
-                item.id === presetId
-                  ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
-                  : 'border-slate-200 text-slate-600 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700'
-              }`}
+              className="ds-btn ds-btn--sm"
             >
               {item.title[language]}
             </button>
@@ -222,7 +218,7 @@ export default function AclBuilderLab() {
                     onClick={() => move(index, -1)}
                     disabled={index === 0}
                     aria-label={`${copy.moveUp}: ${intent.id}`}
-                    className="rounded border border-slate-200 p-1 text-slate-500 transition hover:border-indigo-200 hover:text-indigo-600 disabled:opacity-30"
+                    className="ds-btn ds-btn-ghost ds-btn--icon ds-btn--sm"
                   >
                     <ArrowUp className="h-3 w-3" />
                   </button>
@@ -231,7 +227,7 @@ export default function AclBuilderLab() {
                     onClick={() => move(index, 1)}
                     disabled={index === chosen.length - 1}
                     aria-label={`${copy.moveDown}: ${intent.id}`}
-                    className="rounded border border-slate-200 p-1 text-slate-500 transition hover:border-indigo-200 hover:text-indigo-600 disabled:opacity-30"
+                    className="ds-btn ds-btn-ghost ds-btn--icon ds-btn--sm"
                   >
                     <ArrowDown className="h-3 w-3" />
                   </button>
@@ -239,7 +235,7 @@ export default function AclBuilderLab() {
                     type="button"
                     onClick={() => setOrder((current) => current.filter((id) => id !== intent.id))}
                     aria-label={`${copy.remove}: ${intent.id}`}
-                    className="rounded border border-slate-200 px-1.5 text-[11px] text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+                    className="ds-btn ds-btn-danger ds-btn--sm"
                   >
                     ×
                   </button>
@@ -257,7 +253,7 @@ export default function AclBuilderLab() {
                     key={intent.id}
                     type="button"
                     onClick={() => setOrder((current) => [...current, intent.id])}
-                    className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] text-slate-600 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+                    className="ds-btn ds-btn--sm"
                   >
                     + {intent.description[language]}
                   </button>
@@ -287,7 +283,7 @@ export default function AclBuilderLab() {
                         setOrder(acl.suggestedOrder ?? order);
                         setSelectedLine(null);
                       }}
-                      className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-rose-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-rose-700 transition hover:bg-rose-100"
+                      className="ds-btn ds-btn-danger ds-btn--sm mt-2"
                     >
                       <Wand2 className="h-3.5 w-3.5" /> {copy.applySuggestion}
                     </button>

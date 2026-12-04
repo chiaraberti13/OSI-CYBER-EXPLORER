@@ -352,10 +352,7 @@ export default function LayerDetails() {
                   </p>
                 </div>
               </div>
-              <button
-                onClick={() => setViewMode('theory')}
-                className="text-[11px] font-medium text-slate-400 hover:text-slate-700 px-2.5 py-1 bg-white rounded-md border border-slate-200 transition-all"
-              >
+              <button onClick={() => setViewMode('theory')} className="ds-btn ds-btn--sm">
                 {language === 'it' ? 'Chiudi' : 'Close'}
               </button>
             </div>
@@ -561,17 +558,10 @@ export default function LayerDetails() {
                 const isActive = detailTab === tab.id;
                 return (
                   <button
+                    aria-pressed={isActive}
                     key={tab.id}
                     onClick={() => setDetailTab(tab.id)}
-                    className={`flex items-center gap-1 px-1.5 py-2.5 text-[11px] font-medium transition-all border-b-2 -mb-px sm:gap-1.5 sm:px-2.5 ${
-                      isActive
-                        ? tab.id === 'attacks'
-                          ? 'border-red-500 text-red-600'
-                          : tab.id === 'defenses'
-                            ? 'border-emerald-500 text-emerald-600'
-                            : 'border-slate-900 text-slate-900'
-                        : 'border-transparent text-slate-400 hover:text-slate-600'
-                    }`}
+                    className="ds-btn ds-btn--sm"
                   >
                     <Icon className="w-3.5 h-3.5" />
                     {tab.label}

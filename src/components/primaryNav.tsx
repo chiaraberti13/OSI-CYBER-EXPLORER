@@ -113,16 +113,13 @@ export function DrawerNav({ onNavigate }: { onNavigate: () => void }) {
         return (
           <div key="labs">
             <button
+              aria-pressed={labsHoldsActive}
               type="button"
               onClick={() => setLabsOpen((open) => !open)}
               aria-expanded={labsOpen}
               aria-current={labsHoldsActive ? 'true' : undefined}
               aria-label={item[language]}
-              className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium ${
-                labsHoldsActive
-                  ? 'bg-accent-soft text-accent-strong'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-              }`}
+              className="ds-btn ds-btn--sm w-full"
             >
               <Icon
                 className={`h-5 w-5 shrink-0 ${labsHoldsActive ? 'text-accent-strong' : 'text-slate-400'}`}
