@@ -56,8 +56,8 @@ export function LabsList({ onNavigate }: { onNavigate?: () => void }) {
 export function BrandMark({ className = 'h-7 w-7' }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true" className={`shrink-0 ${className}`}>
-      <rect x="1" y="1" width="30" height="30" rx="7.5" fill="#4f46e5" />
-      <rect x="7.5" y="8.5" width="17" height="4.2" rx="2.1" fill="#22d3ee" />
+      <rect x="1" y="1" width="30" height="30" rx="8" fill="#0e7490" />
+      <rect x="7.5" y="8.5" width="17" height="4.2" rx="2.1" fill="#a5f3fc" />
       <rect x="7.5" y="13.9" width="17" height="4.2" rx="2.1" fill="#ffffff" />
       <rect x="7.5" y="19.3" width="17" height="4.2" rx="2.1" fill="#ffffff" opacity="0.72" />
     </svg>

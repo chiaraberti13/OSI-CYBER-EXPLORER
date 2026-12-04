@@ -12,7 +12,10 @@ export const en = {
   header: {
     openGuide: 'Open the guide',
     guide: 'Guide',
-    language: 'Language'
+    language: 'Language',
+    theme: 'Theme',
+    dayMode: 'Day mode',
+    nightMode: 'Night mode'
   },
   hub: {
     eyebrow: 'CCNA path',

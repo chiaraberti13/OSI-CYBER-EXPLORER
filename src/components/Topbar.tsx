@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
-import { Check, ChevronDown, Link2, LifeBuoy, Menu, Search, X } from 'lucide-react';
+import { Check, ChevronDown, Link2, LifeBuoy, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { searchNav, navGroupOf } from '../lib/navigation';
 import { useStore } from '../store';
 import { useShallow } from 'zustand/react/shallow';
@@ -7,6 +7,7 @@ import ViewLink from './ViewLink';
 import { viewHash } from '../lib/viewRouting';
 import { formatSearchResultCount, uiMessages } from '../i18n';
 import { PRIMARY, RAIL_VIEWS } from '../lib/primaryNav';
+import { useEffectiveTheme } from '../lib/theme';
 import { LabsList, BrandMark } from './primaryNav';
 
 /**
@@ -18,16 +19,18 @@ import { LabsList, BrandMark } from './primaryNav';
  * in-page navigation (e.g. the manual's chapter tree).
  */
 export default function Topbar() {
-  const { language, activeView, setActiveView, setIsNavOpen, setIsGuideOpen, setLanguage } = useStore(
+  const { language, activeView, setActiveView, setIsNavOpen, setIsGuideOpen, setLanguage, setTheme } = useStore(
     useShallow((state) => ({
       language: state.language,
       activeView: state.activeView,
       setActiveView: state.setActiveView,
       setIsNavOpen: state.setIsNavOpen,
       setIsGuideOpen: state.setIsGuideOpen,
-      setLanguage: state.setLanguage
+      setLanguage: state.setLanguage,
+      setTheme: state.setTheme
     }))
   );
+  const theme = useEffectiveTheme();
   const labels = uiMessages(language).navigation;
   const header = uiMessages(language).header;
 
@@ -138,14 +141,11 @@ export default function Topbar() {
     }
   };
 
-  const navItemClass = (active: boolean) =>
-    `flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 text-[13px] font-medium transition-colors ${
-      active ? 'bg-accent-soft text-accent-strong' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-    }`;
+  const navItemClass = (active: boolean) => `ds-tab${active ? ' ds-tab--active' : ''}`;
 
   return (
-    <header ref={barRef} className="sticky top-0 z-40 border-b border-stroke bg-canvas/80 backdrop-blur-xl">
-      <div className="relative flex h-16 items-center gap-2 px-4 sm:px-6">
+    <header ref={barRef} className="ds-header">
+      <div className="relative flex h-16 items-center gap-1 px-2 sm:gap-2 sm:px-6">
         {/* Mobile menu button opens the navigation drawer. */}
         <button
           type="button"
@@ -157,15 +157,13 @@ export default function Topbar() {
         </button>
 
         {/* Brand. The mark shows at every width; the wordmark only from sm to save phone space. */}
-        <ViewLink view="manual" aria-label="OSI Cyber Explorer" className="flex shrink-0 items-center gap-2.5 px-1">
-          <BrandMark className="h-7 w-7" />
-          <span className="hidden text-sm font-semibold tracking-tight text-slate-900 sm:inline">
-            OSI Cyber Explorer
-          </span>
+        <ViewLink view="manual" aria-label="OSI Cyber Explorer" className="ds-brand hidden shrink-0 px-1 sm:flex">
+          <BrandMark className="h-9 w-9 sm:h-10 sm:w-10" />
+          <span className="ds-brand-title hidden sm:inline">OSI Cyber Explorer</span>
         </ViewLink>
 
         {/* Desktop inline primary navigation. */}
-        <nav aria-label={labels.primary} className="ml-2 hidden items-center gap-0.5 lg:flex">
+        <nav aria-label={labels.primary} className="ds-tabs ml-2 hidden flex-nowrap items-center lg:flex">
           {PRIMARY.map((item) => {
             const Icon = item.icon;
             const short = language === 'it' ? item.shortIt : item.shortEn;
@@ -180,7 +178,7 @@ export default function Topbar() {
                   className={navItemClass(isActive)}
                 >
                   <Icon
-                    className={`h-4 w-4 shrink-0 ${isActive ? 'text-accent-strong' : 'text-slate-400'}`}
+                    className={`h-4 w-4 shrink-0 ${isActive ? 'text-white' : 'text-slate-400'}`}
                     aria-hidden="true"
                   />
                   {short}
@@ -203,7 +201,7 @@ export default function Topbar() {
                 className={navItemClass(labsHoldsActive || labsOpen)}
               >
                 <Icon
-                  className={`h-4 w-4 shrink-0 ${labsHoldsActive || labsOpen ? 'text-accent-strong' : 'text-slate-400'}`}
+                  className={`h-4 w-4 shrink-0 ${labsHoldsActive || labsOpen ? 'text-white' : 'text-slate-400'}`}
                   aria-hidden="true"
                 />
                 {short}
@@ -229,8 +227,8 @@ export default function Topbar() {
           className="flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-stroke bg-surface px-2.5 text-[13px] font-medium text-slate-500 transition-colors hover:border-stroke-strong hover:text-slate-800 sm:px-3"
         >
           <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span className="hidden sm:inline">{labels.search}</span>
-          <kbd className="ml-1 hidden font-mono text-[10px] text-slate-400 xl:inline">⌘K</kbd>
+          <span className="hidden 2xl:inline">{labels.search}</span>
+          <kbd className="ml-1 hidden font-mono text-[10px] text-slate-400 2xl:inline">⌘K</kbd>
         </button>
 
         {/* Copy-link is a desktop convenience; hidden on the phone to keep the bar within 320 px. */}
@@ -249,7 +247,7 @@ export default function Topbar() {
         </button>
 
         <div
-          className="flex shrink-0 rounded-xl border border-stroke bg-surface-subtle p-0.5"
+          className="ds-seg shrink-0 !gap-0 !border-0 !p-0 sm:!gap-0.5 sm:!border sm:!p-0.5 [&_button]:!min-h-11 [&_button]:!min-w-11"
           role="group"
           aria-label={header.language}
         >
@@ -258,22 +256,46 @@ export default function Topbar() {
             onClick={() => setLanguage('it')}
             aria-pressed={language === 'it'}
             aria-label="Italiano"
-            className={`min-h-10 rounded-md px-2.5 text-xs font-semibold transition-all ${
-              language === 'it' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'
-            }`}
           >
             IT
           </button>
+          <button type="button" onClick={() => setLanguage('en')} aria-pressed={language === 'en'} aria-label="English">
+            EN
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+          aria-label={theme === 'dark' ? header.dayMode : header.nightMode}
+          title={theme === 'dark' ? header.dayMode : header.nightMode}
+          className="ds-btn flex !min-h-11 !min-w-11 shrink-0 !p-0 sm:hidden"
+        >
+          {theme === 'dark' ? (
+            <Sun className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <Moon className="h-4 w-4" aria-hidden="true" />
+          )}
+        </button>
+
+        <div className="ds-seg hidden shrink-0 sm:inline-flex" role="group" aria-label={header.theme}>
           <button
             type="button"
-            onClick={() => setLanguage('en')}
-            aria-pressed={language === 'en'}
-            aria-label="English"
-            className={`min-h-10 rounded-md px-2.5 text-xs font-semibold transition-all ${
-              language === 'en' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'
-            }`}
+            onClick={() => setTheme('light')}
+            aria-pressed={theme === 'light'}
+            aria-label={header.dayMode}
+            title={header.dayMode}
           >
-            EN
+            <Sun aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setTheme('dark')}
+            aria-pressed={theme === 'dark'}
+            aria-label={header.nightMode}
+            title={header.nightMode}
+          >
+            <Moon aria-hidden="true" />
           </button>
         </div>
 

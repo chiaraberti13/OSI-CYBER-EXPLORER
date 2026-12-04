@@ -35,7 +35,13 @@ describe('persisted preference rehydration', () => {
 
     expect(store.getState()).toMatchObject(previousPreferences);
     expect(JSON.parse(localStorage.getItem(PREFERENCES_STORAGE_KEY) ?? '{}')).toEqual({
-      state: { ...previousPreferences, hasDismissedManualHelp: false, completedChapterIds: [], completedTopicIds: [] },
+      state: {
+        ...previousPreferences,
+        theme: 'system',
+        hasDismissedManualHelp: false,
+        completedChapterIds: [],
+        completedTopicIds: []
+      },
       version: PREFERENCES_STORAGE_VERSION
     });
   });

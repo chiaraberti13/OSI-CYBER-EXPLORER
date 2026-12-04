@@ -10,7 +10,7 @@ import {
   migratePreferences,
   sanitizePreferences
 } from './lib/preferences';
-import type { SimulationSpeed } from './lib/preferences';
+import type { SimulationSpeed, ThemePreference } from './lib/preferences';
 import { findManualRoute, isManualTopicId } from './content/manualRouteIndex';
 
 export type AppView =
@@ -59,6 +59,8 @@ export type AppView =
 export interface PreferencesSlice {
   language: Language;
   setLanguage: (language: Language) => void;
+  theme: ThemePreference;
+  setTheme: (theme: ThemePreference) => void;
   audioEnabled: boolean;
   setAudioEnabled: (enabled: boolean) => void;
   simSpeed: SimulationSpeed;
@@ -138,6 +140,8 @@ type Slice<T> = StateCreator<AppState, [], [], T>;
 const createPreferencesSlice: Slice<PreferencesSlice> = (set) => ({
   language: DEFAULT_PREFERENCES.language,
   setLanguage: (language) => set({ language }),
+  theme: DEFAULT_PREFERENCES.theme,
+  setTheme: (theme) => set({ theme }),
   audioEnabled: DEFAULT_PREFERENCES.audioEnabled,
   setAudioEnabled: (audioEnabled) => set({ audioEnabled }),
   simSpeed: DEFAULT_PREFERENCES.simSpeed,
@@ -299,6 +303,7 @@ export const useStore = create<AppState>()(
       // so a reload always starts clean.
       partialize: (state) => ({
         language: state.language,
+        theme: state.theme,
         audioEnabled: state.audioEnabled,
         simSpeed: state.simSpeed,
         hasSeenGuide: state.hasSeenGuide,

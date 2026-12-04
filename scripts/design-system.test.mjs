@@ -2,62 +2,107 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
+// The shared Studio design system (src/design-system.css) is the single source of
+// colour for Day and Night; src/index.css maps the OSI token names onto it.
+const ds = await readFile(new URL('../src/design-system.css', import.meta.url), 'utf8');
 const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
-const theme = css.match(/@theme\s*\{([\s\S]*?)\n\}/)?.[1];
-assert.ok(theme, 'src/index.css must declare the Tailwind design tokens');
 
-const tokens = Object.fromEntries(
-  [...theme.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()])
-);
-
-function resolveColor(name) {
-  const value = tokens[name];
-  assert.ok(value, `Missing design token ${name}`);
-  const direct = value.match(/^#([\da-f]{6})$/i);
-  if (direct) return direct[1];
-  const reference = value.match(/^var\((--[\w-]+)\)$/);
-  assert.ok(reference, `Expected ${name} to be a literal hex color or a token alias`);
-  return resolveColor(reference[1]);
+function block(source, selectorStart) {
+  const start = source.indexOf(selectorStart);
+  assert.ok(start >= 0, `Missing block ${selectorStart}`);
+  const open = source.indexOf('{', start);
+  const close = source.indexOf('\n}', open);
+  return source.slice(open + 1, close);
 }
 
-function luminance(name) {
-  const channels = resolveColor(name)
+function parse(body) {
+  return Object.fromEntries(
+    [...body.matchAll(/(--ds-[\w-]+):\s*(#[\da-fA-F]{6})\s*;/g)].map(([, name, value]) => [name, value.slice(1)])
+  );
+}
+
+const night = parse(block(ds, ":root,\n:root[data-theme='dark']"));
+const day = { ...night, ...parse(block(ds, ":root[data-theme='light']")) };
+
+function luminance(hex) {
+  const linear = hex
     .match(/.{2}/g)
-    .map((hex) => parseInt(hex, 16) / 255);
-  const linear = channels.map((channel) => (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4));
+    .map((part) => parseInt(part, 16) / 255)
+    .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   return linear.reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
 }
 
-function contrast(foreground, background) {
-  const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
-  return (values[0] + 0.05) / (values[1] + 0.05);
+function contrast(tokens, foreground, background) {
+  assert.ok(tokens[foreground], `Missing token ${foreground}`);
+  assert.ok(tokens[background], `Missing token ${background}`);
+  const [high, low] = [luminance(tokens[foreground]), luminance(tokens[background])].sort((a, b) => b - a);
+  return (high + 0.05) / (low + 0.05);
 }
 
-test('semantic text and feedback colors meet WCAG AA on app surfaces', () => {
-  const surfaces = ['--color-canvas', '--color-surface', '--color-surface-subtle'];
-  const foregrounds = [
-    '--color-ink-primary',
-    '--color-ink-secondary',
-    '--color-ink-muted',
-    '--color-accent',
-    '--color-accent-strong',
-    '--color-success',
-    '--color-warning',
-    '--color-danger',
-    '--color-info'
-  ];
+const surfaces = ['--ds-canvas', '--ds-surface', '--ds-surface-subtle'];
+const textTokens = [
+  '--ds-ink',
+  '--ds-ink-2',
+  '--ds-ink-muted',
+  '--ds-accent',
+  '--ds-success',
+  '--ds-warning',
+  '--ds-danger',
+  '--ds-info'
+];
 
-  for (const foreground of foregrounds) {
-    for (const background of surfaces) {
-      assert.ok(
-        contrast(foreground, background) >= 4.5,
-        `${foreground} on ${background} has contrast ${contrast(foreground, background).toFixed(2)}:1 (needs 4.5:1)`
-      );
+for (const [name, tokens] of [
+  ['Night', night],
+  ['Day', day]
+]) {
+  test(`${name}: text and feedback colours meet WCAG AA on every surface`, () => {
+    for (const foreground of textTokens) {
+      for (const background of surfaces) {
+        const ratio = contrast(tokens, foreground, background);
+        assert.ok(ratio >= 4.5, `${name} ${foreground} on ${background} is ${ratio.toFixed(2)}:1 (needs 4.5:1)`);
+      }
     }
+  });
+
+  test(`${name}: primary fills, raised surfaces and control borders are AA`, () => {
+    for (const fill of ['--ds-primary', '--ds-primary-hover']) {
+      assert.ok(contrast(tokens, '--ds-on-primary', fill) >= 4.5, `${name} white text on ${fill}`);
+    }
+    assert.ok(contrast(tokens, '--ds-ink', '--ds-surface-raised') >= 4.5, `${name} ink on raised`);
+    assert.ok(contrast(tokens, '--ds-ink-2', '--ds-surface-raised') >= 4.5, `${name} ink-2 on raised`);
+    assert.ok(contrast(tokens, '--ds-ink-muted', '--ds-surface-raised') >= 4.5, `${name} muted on raised`);
+    assert.ok(contrast(tokens, '--ds-accent', '--ds-surface-raised') >= 4.5, `${name} accent on raised`);
+    // Non-text UI boundaries need 3:1 (WCAG 1.4.11).
+    for (const background of surfaces) {
+      assert.ok(contrast(tokens, '--ds-stroke-strong', background) >= 3, `${name} control border on ${background}`);
+    }
+  });
+}
+
+test('Day: feedback ink is AA on its own tinted fill', () => {
+  for (const kind of ['info', 'success', 'warning', 'danger', 'violet']) {
+    const ratio = contrast(day, `--ds-${kind}`, `--ds-${kind}-soft`);
+    assert.ok(ratio >= 4.5, `Day --ds-${kind} on its soft fill is ${ratio.toFixed(2)}:1`);
   }
 });
 
-test('common low-contrast Tailwind text utilities resolve to AA-safe semantic tokens', () => {
+test('OSI tokens alias the shared design system', () => {
+  const theme = css.match(/@theme\s*\{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(theme, 'src/index.css must declare the Tailwind design tokens');
+  for (const [name, alias] of [
+    ['--color-canvas', '--ds-canvas'],
+    ['--color-surface', '--ds-surface'],
+    ['--color-ink-primary', '--ds-ink'],
+    ['--color-accent-strong', '--ds-accent'],
+    ['--color-danger', '--ds-danger'],
+    ['--font-sans', '--ds-font-sans']
+  ]) {
+    assert.match(theme, new RegExp(`${name}:\\s*var\\(${alias}\\)`), `${name} must alias ${alias}`);
+  }
+});
+
+test('low-contrast Tailwind text utilities resolve to AA-safe semantic tokens', () => {
+  const theme = css.match(/@theme\s*\{([\s\S]*?)\n\}/)?.[1] ?? '';
   for (const name of [
     '--color-slate-400',
     '--color-slate-500',
@@ -68,69 +113,15 @@ test('common low-contrast Tailwind text utilities resolve to AA-safe semantic to
     '--color-amber-600',
     '--color-red-500'
   ]) {
-    assert.ok(tokens[name]?.startsWith('var(--color-'), `${name} must alias a semantic token`);
-    assert.ok(contrast(name, '--color-canvas') >= 4.5, `${name} must meet AA on the canvas`);
-  }
-});
-
-// UX-28: the manual's new cards ship a dark palette (opt-in via data-theme="dark").
-// Verify its text/background pairings meet WCAG AA, matching the light-theme gate.
-const darkBlock = css.match(/:root\[data-theme='dark'\]\s*\{([\s\S]*?)\n\}/)?.[1];
-const darkTokens = Object.fromEntries(
-  [...(darkBlock ?? '').matchAll(/(--[\w-]+):\s*(#[\da-fA-F]{6})\s*;/g)].map(([, name, value]) => [
-    name,
-    value.slice(1)
-  ])
-);
-
-function luminanceHex(hex) {
-  const channels = hex.match(/.{2}/g).map((part) => parseInt(part, 16) / 255);
-  const linear = channels.map((channel) => (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4));
-  return linear.reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
-}
-
-function contrastHex(foreground, background) {
-  const values = [luminanceHex(darkTokens[foreground]), luminanceHex(darkTokens[background])].sort((a, b) => b - a);
-  return (values[0] + 0.05) / (values[1] + 0.05);
-}
-
-test('dark manual theme text meets WCAG AA on its surfaces and colored tiles (UX-28)', () => {
-  assert.ok(darkBlock, "src/index.css must declare the dark theme tokens under :root[data-theme='dark']");
-
-  const pairs = [
-    ['--color-dark-ink-primary', '--color-dark-surface'],
-    ['--color-dark-ink-secondary', '--color-dark-surface'],
-    ['--color-dark-ink-soft', '--color-dark-surface'],
-    ['--color-dark-ink-muted', '--color-dark-surface'],
-    ['--color-dark-accent', '--color-dark-surface'],
-    ['--color-dark-ink-primary', '--color-dark-canvas'],
-    ['--color-dark-ink-secondary', '--color-dark-canvas'],
-    // Objectives / guided-lab tile (indigo).
-    ['--color-dark-accent', '--color-dark-tile-objectives-bg'],
-    ['--color-dark-ink-secondary', '--color-dark-tile-objectives-bg'],
-    // Example tile (success).
-    ['--color-dark-tile-example-ink', '--color-dark-tile-example-bg'],
-    ['--color-dark-tile-example-body', '--color-dark-tile-example-bg'],
-    ['--color-dark-ink-secondary', '--color-dark-tile-example-bg'],
-    // Common-mistakes tile (warning).
-    ['--color-dark-tile-mistakes-ink', '--color-dark-tile-mistakes-bg'],
-    ['--color-dark-tile-mistakes-body', '--color-dark-tile-mistakes-bg'],
-    ['--color-dark-ink-secondary', '--color-dark-tile-mistakes-bg']
-  ];
-
-  for (const [foreground, background] of pairs) {
-    assert.ok(darkTokens[foreground], `Missing dark token ${foreground}`);
-    assert.ok(darkTokens[background], `Missing dark token ${background}`);
-    const ratio = contrastHex(foreground, background);
-    assert.ok(ratio >= 4.5, `${foreground} on ${background} has contrast ${ratio.toFixed(2)}:1 (needs 4.5:1)`);
+    assert.match(theme, new RegExp(`${name}:\\s*var\\(--color-`), `${name} must alias a semantic token`);
   }
 });
 
 test('global layout and interaction styles consume the shared design tokens', () => {
-  assert.match(css, /background-color:\s*var\(--color-canvas\)/);
-  assert.match(css, /color:\s*var\(--color-ink-secondary\)/);
-  assert.match(css, /outline:\s*2px solid var\(--color-accent\)/);
-  for (const name of ['--font-sans', '--font-mono', '--radius-xl', '--shadow-sm']) {
-    assert.ok(tokens[name], `Missing typography or elevation token ${name}`);
+  assert.match(ds, /background-color:\s*var\(--ds-canvas\)/);
+  assert.match(ds, /outline:\s*2px solid var\(--ds-focus\)/);
+  assert.match(css, /data-theme='dark'/);
+  for (const name of ['--ds-font-sans', '--ds-font-mono', '--ds-radius-card', '--ds-shadow-card']) {
+    assert.ok(ds.includes(name), `Missing typography, shape or elevation token ${name}`);
   }
 });

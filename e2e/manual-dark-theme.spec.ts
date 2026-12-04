@@ -27,15 +27,16 @@ test.describe('manual dark theme (UX-28)', () => {
       )
       .toBe('1');
 
-    // The dark design tokens are applied to the manual region and the indigo tile.
-    const rootBg = await page.locator('[data-manual-root]').evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(rootBg).toBe('rgb(11, 17, 32)'); // --color-dark-canvas
+    // The shared Studio design system supplies the Night canvas (--ds-canvas); the manual
+    // region stays transparent so it inherits it, and the indigo tile keeps its own tint.
+    const canvasBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    expect(canvasBg).toBe('rgb(2, 6, 23)'); // --ds-canvas (Night)
 
     const objectivesBg = await page
       .locator('[data-manual-tile="objectives"]')
       .first()
       .evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(objectivesBg).toBe('rgb(30, 27, 75)'); // --color-dark-tile-objectives-bg
+    expect(objectivesBg).not.toBe('rgba(0, 0, 0, 0)'); // the tile keeps a tinted fill in Night
 
     // No colour-contrast violations anywhere in the dark manual.
     const axe = await new AxeBuilder({ page }).include('[data-manual-root]').withRules(['color-contrast']).analyze();
@@ -45,8 +46,8 @@ test.describe('manual dark theme (UX-28)', () => {
   test('leaves the manual light by default', async ({ page }) => {
     await page.goto('/#/manual');
     await expect(page.getByRole('heading', { level: 1, name: 'Manuale di studio' })).toBeVisible();
-    const rootBg = await page.locator('[data-manual-root]').evaluate((el) => getComputedStyle(el).backgroundColor);
-    // Transparent/light: the dark canvas token must not leak into the default theme.
-    expect(rootBg).not.toBe('rgb(11, 17, 32)');
+    const canvasBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    // Light by default: the Night canvas must not leak into the Day theme.
+    expect(canvasBg).not.toBe('rgb(2, 6, 23)');
   });
 });

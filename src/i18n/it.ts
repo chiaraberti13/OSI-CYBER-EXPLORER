@@ -13,7 +13,10 @@ export const it = {
   header: {
     openGuide: 'Apri la guida',
     guide: 'Guida',
-    language: 'Lingua'
+    language: 'Lingua',
+    theme: 'Tema',
+    dayMode: 'Modalità giorno',
+    nightMode: 'Modalità notte'
   },
   hub: {
     eyebrow: 'Percorso CCNA',

@@ -51,6 +51,8 @@ for (const width of [320, 1280]) {
       await page.getByRole('button', { name: language === 'it' ? 'Azzera' : 'Reset', exact: true }).click();
       await expect(cards).toHaveCount(DEVICE_REGISTRY.length);
       await expect.poll(() => cards.last().evaluate((element) => getComputedStyle(element).opacity)).toBe('1');
+      // Scan from the top: a sticky header legitimately overlaps content scrolled beneath it.
+      await page.evaluate(() => window.scrollTo(0, 0));
       const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
       expect(scan.violations).toEqual([]);
     }

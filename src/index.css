@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './design-system.css' layer(components);
 
 @theme {
   /* Product design tokens — approved "OSI Cyber Explorer v2" visual system.
@@ -6,33 +7,35 @@
      feedback. The darkened Tailwind shades below preserve the existing utility API
      while keeping frequently used text AA-readable. All text/feedback pairings are
      verified against the three light surfaces by scripts/design-system.test.mjs. */
-  --color-canvas: #f5f6f8;
-  --color-surface: #ffffff;
-  --color-surface-subtle: #f0f2f5;
-  --color-ink-primary: #0d1220;
-  --color-ink-secondary: #353c4a;
-  --color-ink-muted: #5b6474;
-  --color-accent: #4f46e5;
-  --color-accent-strong: #3f37c9;
-  --color-accent-soft: #eef0fe;
-  --color-success: #0f7a4f;
-  --color-success-soft: #e8f6ef;
-  --color-warning: #8f5300;
-  --color-warning-soft: #fdf4e3;
-  --color-danger: #b4232a;
-  --color-danger-soft: #fdeeee;
-  --color-info: #0369a1;
-  /* Cyan marks the in-flight "transforming" state; nudged one step darker than the
-     source design so it also clears AA (4.5:1) as small text on the subtle surface. */
-  --color-cyan: #0a7489;
-  --color-cyan-soft: #e3f5f9;
-  --color-stroke: #e3e6eb;
-  --color-stroke-strong: #cfd4dc;
+  /* Neutrals, brand and feedback are the shared Studio design system tokens
+     (src/design-system.css), Day and Night alike; only the OSI domain palette
+     (layers, in-flight cyan) is local. */
+  --color-canvas: var(--ds-canvas);
+  --color-surface: var(--ds-surface);
+  --color-surface-subtle: var(--ds-surface-subtle);
+  --color-ink-primary: var(--ds-ink);
+  --color-ink-secondary: var(--ds-ink-2);
+  --color-ink-muted: var(--ds-ink-muted);
+  --color-accent: var(--ds-primary);
+  --color-accent-strong: var(--ds-accent);
+  --color-accent-soft: var(--ds-accent-soft);
+  --color-success: var(--ds-success);
+  --color-success-soft: var(--ds-success-soft);
+  --color-warning: var(--ds-warning);
+  --color-warning-soft: var(--ds-warning-soft);
+  --color-danger: var(--ds-danger);
+  --color-danger-soft: var(--ds-danger-soft);
+  --color-info: var(--ds-info);
+  /* Cyan marks the in-flight "transforming" state. */
+  --color-cyan: var(--ds-accent);
+  --color-cyan-soft: var(--ds-accent-soft);
+  --color-stroke: var(--ds-stroke);
+  --color-stroke-strong: var(--ds-stroke-strong);
 
   /* Terminal / inline-code surfaces (always dark, in both themes). */
-  --color-code-bg: #111622;
-  --color-code-ink: #d9def0;
-  --color-code-dim: #8790a6;
+  --color-code-bg: var(--ds-code-bg);
+  --color-code-ink: var(--ds-code-ink);
+  --color-code-dim: var(--ds-code-muted);
 
   /* Per-OSI-layer palette: base swatch, AA ink-on-light, and a pale tint fill.
      Gives each of the seven layers a consistent identity across the stack,
@@ -62,23 +65,34 @@
   /* WCAG AA-safe replacements for common small-text utility colors. */
   --color-slate-400: var(--color-ink-secondary);
   --color-slate-500: var(--color-ink-secondary);
-  --color-indigo-500: var(--color-accent);
   --color-emerald-500: var(--color-success);
   --color-emerald-600: var(--color-success);
   --color-amber-500: var(--color-warning);
   --color-amber-600: var(--color-warning);
   --color-red-500: var(--color-danger);
 
-  /* Instrument Sans is the approved UI face (loaded in index.html); the chain
-     keeps the previous Inter/system fallbacks so copy stays readable if the web
-     font is blocked or still loading. */
-  --font-sans: 'Instrument Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Bundled Inter + JetBrains Mono (self-hosted, no third-party request). */
+  --font-sans: var(--ds-font-sans);
+
+  /* Brand scale: the legacy `indigo-*` utilities render the system cyan, shifted
+     one step (600 = cyan-700) so white-on-fill and tinted-text pairs stay AA. */
+  --color-indigo-50: #ecfeff;
+  --color-indigo-100: #cffafe;
+  --color-indigo-200: #a5f3fc;
+  --color-indigo-300: #67e8f9;
+  --color-indigo-400: #22d3ee;
+  --color-indigo-500: var(--color-accent);
+  --color-indigo-600: #0e7490;
+  --color-indigo-700: #155e75;
+  --color-indigo-800: #164e63;
+  --color-indigo-900: #083344;
+  --color-indigo-950: #042f3a;
   --color-zinc-950: #f8fafc;
   --color-zinc-900: #f1f5f9;
   --color-zinc-800: #e2e8f0;
   --color-zinc-700: #cbd5e1;
 
-  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: var(--ds-font-mono);
   --manual-reading-measure: 72ch;
   --manual-column-measure: 75ch;
   --manual-body-size: 1rem;
@@ -151,167 +165,179 @@ body {
   }
 }
 
-/* UX-28: dark-theme palette for the study manual's new cards.
-   The app ships light by default; dark styling is opt-in via `data-theme="dark"`
-   on the document root, so the current light experience and the rest of the shell
-   are unchanged (a global, user-facing theme toggle across every view is tracked
-   separately). These tokens are AA-verified in both themes by the design-system
-   gate (scripts/design-system.test.mjs) and by a dark-mode Axe end-to-end run. */
+/* ==========================================================================
+   Night (data-theme="dark"): a controlled inversion of the Tailwind palette.
+   Each scale is mirrored (50<->950, 100<->900, ...) so every light-surface /
+   dark-ink pair keeps its contrast as dark-surface / light-ink; `white` becomes the
+   Night surface. Solid fills that must stay dark under white text, and the two
+   always-dark surfaces, are pinned below. Verified with axe in both themes.
+   ========================================================================== */
 :root[data-theme='dark'] {
-  --color-dark-canvas: #0b1120;
-  --color-dark-surface: #111827;
-  --color-dark-surface-subtle: #0f172a;
-  --color-dark-stroke: #334155;
-  --color-dark-ink-primary: #f1f5f9;
-  --color-dark-ink-secondary: #e2e8f0;
-  --color-dark-ink-soft: #cbd5e1;
-  --color-dark-ink-muted: #94a3b8;
-  --color-dark-accent: #a5b4fc;
-
-  --color-dark-tile-objectives-bg: #1e1b4b;
-  --color-dark-tile-objectives-border: #3730a3;
-  --color-dark-tile-example-bg: #052e2b;
-  --color-dark-tile-example-border: #065f46;
-  --color-dark-tile-example-ink: #6ee7b7;
-  --color-dark-tile-example-body: #d1fae5;
-  --color-dark-tile-mistakes-bg: #3f2d11;
-  --color-dark-tile-mistakes-border: #92400e;
-  --color-dark-tile-mistakes-ink: #fcd34d;
-  --color-dark-tile-mistakes-body: #fde68a;
-  /* VIS-10: the eJPT certification route's rose accent for the dark manual. The ink
-     reaches 8.3:1 on the chip background and 9+:1 on the dark surfaces (AA verified). */
-  --color-dark-track-ejpt-bg: #4c0519;
-  --color-dark-track-ejpt-border: #9f1239;
-  --color-dark-track-ejpt-ink: #fda4af;
+  --color-white: var(--ds-surface);
+  --color-slate-50: #020617;
+  --color-slate-100: #0f172a;
+  --color-slate-200: #1e293b;
+  --color-slate-300: #334155;
+  --color-slate-600: #94a3b8;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+  --color-slate-950: #f8fafc;
+  --color-emerald-50: #022c22;
+  --color-emerald-100: #064e3b;
+  --color-emerald-200: #065f46;
+  --color-emerald-300: #047857;
+  --color-emerald-400: #059669;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+  --color-emerald-900: #d1fae5;
+  --color-emerald-950: #ecfdf5;
+  --color-amber-50: #451a03;
+  --color-amber-100: #78350f;
+  --color-amber-200: #92400e;
+  --color-amber-300: #b45309;
+  --color-amber-400: #d97706;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+  --color-amber-950: #fffbeb;
+  --color-rose-50: #4c0519;
+  --color-rose-100: #881337;
+  --color-rose-200: #9f1239;
+  --color-rose-300: #be123c;
+  --color-rose-400: #e11d48;
+  --color-rose-500: #f43f5e;
+  --color-rose-600: #fb7185;
+  --color-rose-700: #fda4af;
+  --color-rose-800: #fecdd3;
+  --color-rose-900: #ffe4e6;
+  --color-rose-950: #fff1f2;
+  --color-sky-50: #082f49;
+  --color-sky-100: #0c4a6e;
+  --color-sky-200: #075985;
+  --color-sky-300: #0369a1;
+  --color-sky-400: #0284c7;
+  --color-sky-500: #0ea5e9;
+  --color-sky-600: #38bdf8;
+  --color-sky-700: #7dd3fc;
+  --color-sky-800: #bae6fd;
+  --color-sky-900: #e0f2fe;
+  --color-sky-950: #f0f9ff;
+  --color-violet-50: #2e1065;
+  --color-violet-100: #4c1d95;
+  --color-violet-200: #5b21b6;
+  --color-violet-300: #6d28d9;
+  --color-violet-400: #7c3aed;
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #a78bfa;
+  --color-violet-700: #c4b5fd;
+  --color-violet-800: #ddd6fe;
+  --color-violet-900: #ede9fe;
+  --color-violet-950: #f5f3ff;
+  --color-red-50: #450a0a;
+  --color-red-100: #7f1d1d;
+  --color-red-200: #991b1b;
+  --color-red-300: #b91c1c;
+  --color-red-400: #dc2626;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+  --color-red-900: #fee2e2;
+  --color-red-950: #fef2f2;
+  --color-orange-50: #431407;
+  --color-orange-100: #7c2d12;
+  --color-orange-200: #9a3412;
+  --color-orange-300: #c2410c;
+  --color-orange-400: #ea580c;
+  --color-orange-500: #f97316;
+  --color-orange-600: #fb923c;
+  --color-orange-700: #fdba74;
+  --color-orange-800: #fed7aa;
+  --color-orange-900: #ffedd5;
+  --color-orange-950: #fff7ed;
+  --color-blue-50: #172554;
+  --color-blue-100: #1e3a8a;
+  --color-blue-200: #1e40af;
+  --color-blue-300: #1d4ed8;
+  --color-blue-400: #2563eb;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #60a5fa;
+  --color-blue-700: #93c5fd;
+  --color-blue-800: #bfdbfe;
+  --color-blue-900: #dbeafe;
+  --color-blue-950: #eff6ff;
+  --color-teal-50: #042f2e;
+  --color-teal-100: #134e4a;
+  --color-teal-200: #115e59;
+  --color-teal-300: #0f766e;
+  --color-teal-400: #0d9488;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #2dd4bf;
+  --color-teal-700: #5eead4;
+  --color-teal-800: #99f6e4;
+  --color-teal-900: #ccfbf1;
+  --color-teal-950: #f0fdfa;
+  --color-cyan-50: #083344;
+  --color-cyan-100: #164e63;
+  --color-cyan-200: #155e75;
+  --color-cyan-300: #0e7490;
+  --color-cyan-400: #0891b2;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-600: #22d3ee;
+  --color-cyan-700: #67e8f9;
+  --color-cyan-800: #a5f3fc;
+  --color-cyan-900: #cffafe;
+  --color-cyan-950: #ecfeff;
+  --color-zinc-950: #020617;
+  --color-zinc-900: #0f172a;
+  --color-zinc-800: #1e293b;
+  --color-zinc-700: #334155;
+  --color-indigo-50: #042f3a;
+  --color-indigo-100: #083344;
+  --color-indigo-200: #164e63;
+  --color-indigo-300: #155e75;
+  --color-indigo-400: #0e7490;
+  --color-indigo-600: #22d3ee;
+  --color-indigo-700: #67e8f9;
+  --color-indigo-800: #a5f3fc;
+  --color-indigo-900: #cffafe;
+  --color-indigo-950: #ecfeff;
+  --color-indigo-400: #22d3ee;
 }
 
-/* Scope every dark override to the manual region so nothing else is affected even
-   when the attribute is set globally. Unlayered rules win over Tailwind's layered
-   utilities, so these remap the raw utility colors to the dark tokens above. */
-:root[data-theme='dark'] [data-manual-root] {
-  background-color: var(--color-dark-canvas);
-  color: var(--color-dark-ink-secondary);
+/* Solid fills stay dark in Night so white text on them keeps its contrast. */
+:root[data-theme='dark'] .text-white,
+:root[data-theme='dark'] .hover\:text-white:hover {
+  color: #ffffff;
 }
-/* Give the text-bearing regions that sit directly on the canvas their own opaque
-   dark background. Visually identical to the canvas, it lets contrast tooling sample
-   the real dark surface instead of blending the centred panel with the light shell. */
-:root[data-theme='dark'] [data-manual-root] > header,
-:root[data-theme='dark'] [data-manual-root] > nav,
-:root[data-theme='dark'] [data-manual-root] [role='group'],
-:root[data-theme='dark'] [data-manual-root] [role='group'] .border-transparent {
-  background-color: var(--color-dark-canvas);
+:root[data-theme='dark'] .bg-indigo-500,
+:root[data-theme='dark'] .bg-indigo-600,
+:root[data-theme='dark'] .bg-indigo-700,
+:root[data-theme='dark'] .disabled\:bg-indigo-600:disabled {
+  background-color: #0e7490;
 }
-:root[data-theme='dark'] [data-manual-root] .bg-white,
-:root[data-theme='dark'] [data-manual-root] .bg-indigo-50 {
-  background-color: var(--color-dark-surface);
+:root[data-theme='dark'] .hover\:bg-indigo-700:hover,
+:root[data-theme='dark'] .hover\:bg-indigo-800:hover {
+  background-color: #155e75;
 }
-:root[data-theme='dark'] [data-manual-root] [data-testid='chapter-context'] {
-  background-color: var(--color-dark-surface);
+:root[data-theme='dark'] .bg-emerald-500,
+:root[data-theme='dark'] .bg-emerald-600 {
+  background-color: #047857;
 }
-/* Chapter-tree rows (IA-04 redesign): the hover affordance must stay theme-coherent
-   and AA, so the light slate hover surface/ink map to the dark surface and ink. */
-:root[data-theme='dark'] [data-manual-root] .hover\:bg-slate-100:hover {
-  background-color: var(--color-dark-surface);
+:root[data-theme='dark'] .bg-red-500,
+:root[data-theme='dark'] .bg-red-600 {
+  background-color: #be123c;
 }
-:root[data-theme='dark'] [data-manual-root] .hover\:text-slate-900:hover {
-  color: var(--color-dark-ink-primary);
+:root[data-theme='dark'] .bg-blue-500,
+:root[data-theme='dark'] .bg-blue-700 {
+  background-color: #1d4ed8;
 }
-:root[data-theme='dark'] [data-manual-root] .border-slate-100,
-:root[data-theme='dark'] [data-manual-root] .border-slate-200,
-:root[data-theme='dark'] [data-manual-root] .border-slate-200\/70,
-:root[data-theme='dark'] [data-manual-root] .border-slate-200\/80,
-:root[data-theme='dark'] [data-manual-root] .border-slate-300 {
-  border-color: var(--color-dark-stroke);
+:root[data-theme='dark'] .bg-slate-900,
+:root[data-theme='dark'] .hover\:bg-slate-800:hover {
+  background-color: #1e293b;
 }
-:root[data-theme='dark'] [data-manual-root] .text-slate-900,
-:root[data-theme='dark'] [data-manual-root] .text-slate-800 {
-  color: var(--color-dark-ink-primary);
-}
-:root[data-theme='dark'] [data-manual-root] .text-slate-700 {
-  color: var(--color-dark-ink-secondary);
-}
-:root[data-theme='dark'] [data-manual-root] .text-slate-600 {
-  color: var(--color-dark-ink-soft);
-}
-:root[data-theme='dark'] [data-manual-root] .text-slate-500,
-:root[data-theme='dark'] [data-manual-root] .text-slate-400,
-:root[data-theme='dark'] [data-manual-root] .text-slate-300,
-:root[data-theme='dark'] [data-manual-root] .eyebrow {
-  color: var(--color-dark-ink-muted);
-}
-:root[data-theme='dark'] [data-manual-root] .text-indigo-700,
-:root[data-theme='dark'] [data-manual-root] .text-indigo-600,
-:root[data-theme='dark'] [data-manual-root] .text-indigo-800 {
-  color: var(--color-dark-accent);
-}
-
-/* Colored learning tiles: objectives (indigo), example (success), mistakes (warning). */
-:root[data-theme='dark'] [data-manual-root] [data-manual-tile='objectives'],
-:root[data-theme='dark'] [data-manual-root] [data-manual-tile='guided-lab'] {
-  background-color: var(--color-dark-tile-objectives-bg);
-  border-color: var(--color-dark-tile-objectives-border);
-}
-:root[data-theme='dark'] [data-manual-root] [data-manual-tile='example'] {
-  background-color: var(--color-dark-tile-example-bg);
-  border-color: var(--color-dark-tile-example-border);
-}
-:root[data-theme='dark'] [data-manual-root] [data-manual-tile='example'] .text-emerald-700 {
-  color: var(--color-dark-tile-example-ink);
-}
-:root[data-theme='dark'] [data-manual-root] [data-manual-tile='example'] .text-emerald-950 {
-  color: var(--color-dark-tile-example-body);
-}
-:root[data-theme='dark'] [data-manual-root] [data-manual-tile='common-mistakes'],
-:root[data-theme='dark'] [data-manual-root] .bg-amber-100 {
-  background-color: var(--color-dark-tile-mistakes-bg);
-  border-color: var(--color-dark-tile-mistakes-border);
-}
-:root[data-theme='dark'] [data-manual-root] [data-manual-tile='common-mistakes'] .text-amber-700 {
-  color: var(--color-dark-tile-mistakes-ink);
-}
-:root[data-theme='dark'] [data-manual-root] [data-manual-tile='common-mistakes'] .text-amber-950 {
-  color: var(--color-dark-tile-mistakes-body);
-}
-/* On-page rail: active topic uses the dark accent; its guide rule keeps the border. */
-:root[data-theme='dark'] [data-manual-root] .border-indigo-500 {
-  border-color: var(--color-dark-accent);
-}
-:root[data-theme='dark'] [data-manual-root] .border-indigo-100 {
-  border-color: var(--color-dark-tile-objectives-border);
-}
-:root[data-theme='dark'] [data-manual-root] .border-emerald-100,
-:root[data-theme='dark'] [data-manual-root] .border-emerald-200 {
-  border-color: var(--color-dark-tile-example-border);
-}
-:root[data-theme='dark'] [data-manual-root] .border-amber-100 {
-  border-color: var(--color-dark-tile-mistakes-border);
-}
-:root[data-theme='dark'] [data-manual-root] .text-emerald-700,
-:root[data-theme='dark'] [data-manual-root] .text-emerald-800 {
-  color: var(--color-dark-tile-example-ink);
-}
-:root[data-theme='dark'] [data-manual-root] .text-amber-700,
-:root[data-theme='dark'] [data-manual-root] .text-amber-800 {
-  color: var(--color-dark-tile-mistakes-ink);
-}
-/* VIS-10: the eJPT route's rose accent — the header chip background and its icon/text
-   ink — remapped so the distinct eJPT marker stays AA in the dark manual. */
-:root[data-theme='dark'] [data-manual-root] .bg-rose-100 {
-  background-color: var(--color-dark-track-ejpt-bg);
-  border-color: var(--color-dark-track-ejpt-border);
-}
-/* The CCNA-route chip (indigo) in the chapter header, dark-mapped like the indigo tile. */
-:root[data-theme='dark'] [data-manual-root] .bg-indigo-100 {
-  background-color: var(--color-dark-tile-objectives-bg);
-  border-color: var(--color-dark-tile-objectives-border);
-}
-:root[data-theme='dark'] [data-manual-root] .text-rose-700,
-:root[data-theme='dark'] [data-manual-root] .text-rose-800 {
-  color: var(--color-dark-track-ejpt-ink);
-}
-/* The domain-weight badge inverts to a legible chip on the dark surface. */
-:root[data-theme='dark'] [data-manual-root] .bg-slate-900 {
-  background-color: var(--color-dark-stroke);
+:root[data-theme='dark'] .bg-slate-950 {
+  background-color: #0a1226;
 }
 
 /* Minimal section labels: quiet, wide-tracked eyebrows. They used to be
