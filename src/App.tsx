@@ -3,7 +3,6 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
-import Sidebar from './components/Sidebar';
 import Topbar from './components/Topbar';
 import { lazy, Suspense, useEffect } from 'react';
 import ChunkErrorBoundary from './components/ChunkErrorBoundary';
@@ -83,7 +82,6 @@ export default function App() {
           a drawer on mobile) and the global utilities. The content below takes the full
           width — no persistent vertical menu competes with a view's own navigation. */}
       <Topbar />
-      <Sidebar />
 
       <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl p-4 md:p-6">
         {/*

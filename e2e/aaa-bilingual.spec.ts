@@ -10,7 +10,7 @@ for (const width of [320, 1280]) {
     await page.locator('#subtab-aaa').click();
     const panel = page.getByTestId('aaa-content');
     for (const language of ['it', 'en'] as const) {
-      if (language === 'en') await page.getByRole('button', { name: 'English', exact: true }).click();
+      if (language === 'en') await page.getByRole('button', { name: /EN · English/ }).click();
       await expect(page.locator('#subtab-aaa')).toHaveAttribute('aria-pressed', 'true');
       await expect(panel).toContainText(AAA_CONTENT.overview[language]);
       await expect(panel).toContainText(AAA_CONTENT.disclaimer[language]);

@@ -1,12 +1,12 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
-import { useStore } from './store';
+import { readLegacyTheme, useStore } from './store';
+import { initTheme } from './ds';
 import { connectViewRouting } from './lib/viewRouting';
-import { applyInitialTheme } from './lib/theme';
 import './index.css';
 
-applyInitialTheme();
+initTheme(readLegacyTheme);
 
 // Initialize before the first render, outside StrictMode's effect replay.
 const disconnectRouting = connectViewRouting(useStore, window);

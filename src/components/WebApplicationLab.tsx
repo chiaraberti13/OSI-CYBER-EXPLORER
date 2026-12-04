@@ -271,13 +271,19 @@ export default function WebApplicationLab() {
                   <div className="mt-2 grid min-w-0 gap-2 lg:grid-cols-2">
                     <div className="min-w-0">
                       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{copy.request}</p>
-                      <pre className="mt-1 overflow-x-auto rounded-md bg-slate-950 p-3 text-xs leading-relaxed text-slate-100">
+                      <pre
+                        tabIndex={0}
+                        className="mt-1 overflow-x-auto rounded-md bg-slate-950 p-3 text-xs leading-relaxed text-slate-100"
+                      >
                         <code>{evidence.request}</code>
                       </pre>
                     </div>
                     <div className="min-w-0">
                       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{copy.response}</p>
-                      <pre className="mt-1 overflow-x-auto rounded-md bg-slate-950 p-3 text-xs leading-relaxed text-slate-100">
+                      <pre
+                        tabIndex={0}
+                        className="mt-1 overflow-x-auto rounded-md bg-slate-950 p-3 text-xs leading-relaxed text-slate-100"
+                      >
                         <code>{evidence.response}</code>
                       </pre>
                     </div>

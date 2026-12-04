@@ -1,5 +1,6 @@
 @import 'tailwindcss';
-@import './design-system.css' layer(components);
+@import './ds/tokens.css';
+@import './ds/components.css' layer(components);
 
 @theme {
   /* Product design tokens — approved "OSI Cyber Explorer v2" visual system.
@@ -61,6 +62,36 @@
   --color-layer-1: #d6409f;
   --color-layer-1-ink: #a8287a;
   --color-layer-1-tint: #fcebf5;
+
+  /* Neutral ramp: the Tailwind slate/white utilities resolve to the shared Studio tokens, so
+     Light is the system's own palette (not Tailwind's default grey). Night re-pins the ramp
+     below (data-theme='dark'). 400/500 are text-safe by construction (AA on every surface). */
+  --color-white: var(--ds-surface);
+  --color-slate-50: var(--ds-surface-subtle);
+  --color-slate-100: var(--ds-surface-raised);
+  --color-slate-200: var(--ds-stroke);
+  --color-slate-300: var(--ds-stroke);
+  --color-slate-600: var(--ds-ink-2);
+  --color-slate-700: var(--ds-ink-2);
+  --color-slate-800: var(--ds-ink);
+  --color-slate-900: var(--ds-ink);
+  --color-slate-950: var(--ds-ink);
+
+  /* Semantic text hues resolve to the system's AA-safe tokens in Light (Night re-pins them). */
+  --color-rose-500: var(--ds-danger);
+  --color-rose-600: var(--ds-danger);
+  --color-rose-700: var(--ds-danger);
+  --color-red-600: var(--ds-danger);
+  --color-red-700: var(--ds-danger);
+  --color-sky-600: var(--ds-info);
+  --color-sky-700: var(--ds-info);
+  --color-blue-600: var(--ds-info);
+  --color-cyan-600: var(--ds-accent);
+  --color-cyan-700: var(--ds-accent);
+  --color-emerald-700: var(--ds-success);
+  --color-amber-700: var(--ds-warning);
+  --color-violet-600: var(--ds-violet);
+  --color-violet-700: var(--ds-violet);
 
   /* WCAG AA-safe replacements for common small-text utility colors. */
   --color-slate-400: var(--color-ink-secondary);
@@ -303,6 +334,16 @@ body {
   --color-indigo-900: #cffafe;
   --color-indigo-950: #ecfeff;
   --color-indigo-400: #22d3ee;
+  --color-indigo-500: #22d3ee;
+  --color-slate-950: #020617;
+  --color-purple-600: #c084fc;
+  --color-purple-700: #d8b4fe;
+  --color-purple-800: #e9d5ff;
+  --color-fuchsia-600: #e879f9;
+  --color-fuchsia-700: #f0abfc;
+  --color-fuchsia-800: #f5d0fe;
+  --color-pink-600: #f472b6;
+  --color-pink-700: #f9a8d4;
 }
 
 /* Solid fills stay dark in Night so white text on them keeps its contrast. */
@@ -338,6 +379,57 @@ body {
 }
 :root[data-theme='dark'] .bg-slate-950 {
   background-color: #0a1226;
+}
+
+/* Night inverts the Tailwind scales, which would turn the light syntax hues of the always-dark
+   terminal panels into dark ones. Inside a panel the 100-400 text steps are restored. */
+:root[data-theme='dark'] .bg-slate-950,
+:root[data-theme='dark'] .bg-slate-900 {
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-amber-100: #fef3c7;
+  --color-emerald-100: #d1fae5;
+  --color-sky-100: #e0f2fe;
+  --color-rose-100: #ffe4e6;
+  --color-red-100: #fee2e2;
+  --color-cyan-100: #cffafe;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-sky-200: #bae6fd;
+  --color-sky-300: #7dd3fc;
+  --color-sky-400: #38bdf8;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-rose-200: #fecdd3;
+  --color-rose-300: #fda4af;
+  --color-rose-400: #fb7185;
+  --color-red-300: #fca5a5;
+  --color-red-400: #f87171;
+  --color-cyan-200: #a5f3fc;
+  --color-cyan-300: #67e8f9;
+  --color-cyan-400: #22d3ee;
+  --color-indigo-200: #a5f3fc;
+  --color-indigo-300: #67e8f9;
+  --color-violet-300: #c4b5fd;
+  --color-violet-400: #a78bfa;
+  --color-fuchsia-300: #f0abfc;
+  --color-teal-300: #5eead4;
+  --color-green-300: #86efac;
+  --color-blue-300: #93c5fd;
+  --color-orange-300: #fdba74;
+  --color-yellow-300: #fde047;
+  --color-lime-300: #bef264;
+}
+
+/* Terminal panels are dark in both themes: their secondary text uses the code-muted token. */
+.bg-slate-950 .text-slate-400,
+.bg-slate-950 .text-slate-500,
+.bg-slate-900 .text-slate-400,
+.bg-slate-900 .text-slate-500 {
+  color: var(--ds-code-muted);
 }
 
 /* Minimal section labels: quiet, wide-tracked eyebrows. They used to be

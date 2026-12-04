@@ -84,7 +84,7 @@ const restrictedPersistenceSyntax = [
  * unstable list key. Those are what this configuration is here for.
  */
 export default tseslint.config(
-  { ignores: ['dist', 'coverage', 'node_modules'] },
+  { ignores: ['dist', 'coverage', 'node_modules', 'public/ds-theme-init.js'] },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
@@ -115,7 +115,7 @@ export default tseslint.config(
   {
     // SEC-08 owns the only approved persistence boundary. Its schema, migration,
     // merge and partialize allowlist are covered by store integration tests.
-    files: ['src/store.ts'],
+    files: ['src/store.ts', 'src/ds/theme.ts'],
     rules: {
       'no-restricted-syntax': ['error', ...unsafeFrontendSyntax, ...restrictedPersistenceSyntax.slice(2)]
     }

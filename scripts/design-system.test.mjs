@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-// The shared Studio design system (src/design-system.css) is the single source of
-// colour for Day and Night; src/index.css maps the OSI token names onto it.
-const ds = await readFile(new URL('../src/design-system.css', import.meta.url), 'utf8');
+// The shared Studio design system (src/ds/tokens.css + src/ds/components.css) is the single
+// source of colour for Light and Dark; src/index.css maps the OSI token names onto it.
+const tokens = await readFile(new URL('../src/ds/tokens.css', import.meta.url), 'utf8');
+const components = await readFile(new URL('../src/ds/components.css', import.meta.url), 'utf8');
+const ds = tokens + components;
 const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
 
 function block(source, selectorStart) {
@@ -21,8 +23,8 @@ function parse(body) {
   );
 }
 
-const night = parse(block(ds, ":root,\n:root[data-theme='dark']"));
-const day = { ...night, ...parse(block(ds, ":root[data-theme='light']")) };
+const night = parse(block(tokens, ":root,\n:root[data-theme='dark']"));
+const day = { ...night, ...parse(block(tokens, ":root[data-theme='light']")) };
 
 function luminance(hex) {
   const linear = hex

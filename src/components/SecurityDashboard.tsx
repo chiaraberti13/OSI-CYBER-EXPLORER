@@ -82,7 +82,7 @@ export default function SecurityDashboard() {
       title: 'EDR',
       fullName: 'Endpoint Detection & Response',
       nature: 'Active Endpoint Agent',
-      color: 'bg-teal-500/10 text-teal-600 border-teal-200',
+      color: 'bg-teal-500/10 text-teal-800 border-teal-200',
       description: {
         en: 'Modern agent on each device: records process behavior, spots anomalies and can isolate or kill a threat — it detects and responds.',
         it: 'Agente moderno su ogni dispositivo: registra il comportamento dei processi, rileva anomalie e può isolare o terminare la minaccia — rileva e risponde.'

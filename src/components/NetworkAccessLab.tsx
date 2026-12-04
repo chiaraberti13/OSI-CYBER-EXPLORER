@@ -482,10 +482,16 @@ export default function NetworkAccessLab() {
         <SectionTitle icon={Cable} title={t.configTitle} id="config-title" />
         <p className="mt-3 text-xs leading-relaxed text-slate-600">{t.configNote}</p>
         <div className="mt-4 grid gap-4 xl:grid-cols-2">
-          <pre className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300">
+          <pre
+            tabIndex={0}
+            className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300"
+          >
             <code>{VLAN_CONFIG}</code>
           </pre>
-          <pre className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-sky-300">
+          <pre
+            tabIndex={0}
+            className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-sky-300"
+          >
             <code>{L2_SECURITY_CONFIG}</code>
           </pre>
         </div>

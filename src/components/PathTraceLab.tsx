@@ -323,7 +323,10 @@ export default function PathTraceLab() {
 
         <details className="mt-4 rounded-lg border border-slate-200 bg-slate-50/60">
           <summary className="cursor-pointer p-3 text-xs font-semibold text-slate-700">{t.aclRef}</summary>
-          <pre className="overflow-x-auto border-t border-slate-200 p-3 text-[11px] leading-relaxed text-slate-700">
+          <pre
+            tabIndex={0}
+            className="overflow-x-auto border-t border-slate-200 p-3 text-[11px] leading-relaxed text-slate-700"
+          >
             <code>{TOPO_ACL_TEXT.join('\n')}</code>
           </pre>
         </details>

@@ -9,7 +9,7 @@ for (const width of [320, 1280]) {
     await page.getByRole('button', { name: 'AAA & VPN', exact: true }).click();
     const panel = page.getByTestId('eap-content');
     for (const language of ['it', 'en'] as const) {
-      if (language === 'en') await page.getByRole('button', { name: 'English', exact: true }).click();
+      if (language === 'en') await page.getByRole('button', { name: /EN · English/ }).click();
       await expect(panel).toContainText(EAP_CONTENT.overview[language]);
       for (const id of ['tls', 'peap', 'ttls', 'fast', 'md5'] as const) {
         const method = EAP_CONTENT.methods[id];

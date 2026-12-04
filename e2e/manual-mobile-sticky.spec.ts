@@ -95,7 +95,7 @@ test.describe('manual mobile navigation (UX-25)', () => {
 
   test('localises the compact navigation and keeps its controls at least 44 px', async ({ page }) => {
     await page.goto('/#/manual/osi-model');
-    await page.getByRole('button', { name: 'English', exact: true }).click();
+    await page.getByRole('button', { name: /EN · English/ }).click();
     const mobileNav = page.getByRole('navigation', { name: 'Mobile manual navigation' });
     const selector = mobileNav.getByRole('combobox', { name: 'Jump to a chapter' });
     await expect(selector.locator(`optgroup[label="CCNA path · 0/${CCNA_CHAPTERS}"]`)).toHaveCount(1);

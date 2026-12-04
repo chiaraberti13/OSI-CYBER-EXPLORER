@@ -316,7 +316,10 @@ export default function HostAuditLab() {
         </article>
         <article className="rounded-xl border border-slate-200 bg-white p-4 md:p-5">
           <h2 className="font-semibold text-slate-900">{copy.report}</h2>
-          <pre className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-slate-100">
+          <pre
+            tabIndex={0}
+            className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-slate-100"
+          >
             {report}
           </pre>
         </article>

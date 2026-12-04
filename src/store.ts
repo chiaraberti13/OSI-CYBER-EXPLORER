@@ -10,7 +10,7 @@ import {
   migratePreferences,
   sanitizePreferences
 } from './lib/preferences';
-import type { SimulationSpeed, ThemePreference } from './lib/preferences';
+import type { SimulationSpeed } from './lib/preferences';
 import { findManualRoute, isManualTopicId } from './content/manualRouteIndex';
 
 export type AppView =
@@ -59,8 +59,6 @@ export type AppView =
 export interface PreferencesSlice {
   language: Language;
   setLanguage: (language: Language) => void;
-  theme: ThemePreference;
-  setTheme: (theme: ThemePreference) => void;
   audioEnabled: boolean;
   setAudioEnabled: (enabled: boolean) => void;
   simSpeed: SimulationSpeed;
@@ -130,8 +128,6 @@ export interface UiSlice {
   setIsGuideOpen: (open: boolean) => void;
   /** Whether the mobile primary-navigation drawer is open (closed on desktop, where
       the sidebar is persistent). Transient session state, never persisted. */
-  isNavOpen: boolean;
-  setIsNavOpen: (open: boolean) => void;
 }
 
 export type AppState = PreferencesSlice & ProgressSlice & NavigationSlice & SimulationSlice & UiSlice;
@@ -140,8 +136,6 @@ type Slice<T> = StateCreator<AppState, [], [], T>;
 const createPreferencesSlice: Slice<PreferencesSlice> = (set) => ({
   language: DEFAULT_PREFERENCES.language,
   setLanguage: (language) => set({ language }),
-  theme: DEFAULT_PREFERENCES.theme,
-  setTheme: (theme) => set({ theme }),
   audioEnabled: DEFAULT_PREFERENCES.audioEnabled,
   setAudioEnabled: (audioEnabled) => set({ audioEnabled }),
   simSpeed: DEFAULT_PREFERENCES.simSpeed,
@@ -246,9 +240,7 @@ const createSimulationSlice: Slice<SimulationSlice> = (set) => ({
 
 const createUiSlice: Slice<UiSlice> = (set) => ({
   isGuideOpen: false,
-  setIsGuideOpen: (isGuideOpen) => set({ isGuideOpen }),
-  isNavOpen: false,
-  setIsNavOpen: (isNavOpen) => set({ isNavOpen })
+  setIsGuideOpen: (isGuideOpen) => set({ isGuideOpen })
 });
 
 // Some privacy modes, embedded browsers and test environments expose Storage but
@@ -303,7 +295,6 @@ export const useStore = create<AppState>()(
       // so a reload always starts clean.
       partialize: (state) => ({
         language: state.language,
-        theme: state.theme,
         audioEnabled: state.audioEnabled,
         simSpeed: state.simSpeed,
         hasSeenGuide: state.hasSeenGuide,
@@ -314,3 +305,14 @@ export const useStore = create<AppState>()(
     }
   )
 );
+
+/** One-time read of the theme the previous release stored here, so returning visitors keep their choice. */
+export function readLegacyTheme(): 'light' | 'dark' | null {
+  try {
+    const raw = localStorage.getItem(PREFERENCES_STORAGE_KEY);
+    const theme = raw ? (JSON.parse(raw) as { state?: { theme?: unknown } }).state?.theme : null;
+    return theme === 'light' || theme === 'dark' ? theme : null;
+  } catch {
+    return null;
+  }
+}

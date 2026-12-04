@@ -251,7 +251,7 @@ export default function MtuLab() {
               <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                 {copy.fragments} ({analysis.fragments.length})
               </h3>
-              <div className="mt-3 overflow-x-auto">
+              <div tabIndex={0} className="mt-3 overflow-x-auto">
                 <table className="w-full min-w-[440px] text-left text-xs">
                   <thead>
                     <tr className="text-[10px] uppercase tracking-wide text-slate-400">
@@ -281,7 +281,7 @@ export default function MtuLab() {
           ) : null}
 
           {analysis.overheadBytes > 0 ? (
-            <div className="overflow-x-auto rounded-lg bg-slate-950 p-3">
+            <div tabIndex={0} className="overflow-x-auto rounded-lg bg-slate-950 p-3">
               <p className="font-mono text-[10px] text-slate-500">{copy.adjust}</p>
               <pre className="mt-2 font-mono text-[11px] leading-relaxed text-emerald-300">
                 <code>

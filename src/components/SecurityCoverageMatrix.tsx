@@ -43,7 +43,7 @@ function SecurityCoverageMatrix({ language, onOpenLab, onSelect }: SecurityCover
         <p className="xl:hidden mt-2 text-[11px] text-slate-400" role="note">
           {uiMessages(language).shared.horizontalScrollHint}
         </p>
-        <div className="mt-2 overflow-x-auto">
+        <div tabIndex={0} className="mt-2 overflow-x-auto">
           <table className="w-full min-w-[1080px] border-separate border-spacing-1 text-center text-xs">
             <caption className="sr-only">
               {language === 'it'

@@ -89,7 +89,7 @@ export default function SecurityEvidenceLab() {
               <span className="font-mono text-xs text-emerald-300">{selected.command}</span>
               <span className="text-[10px] uppercase tracking-wider text-slate-500">{selected.source}</span>
             </div>
-            <ol className="overflow-x-auto p-3 font-mono text-xs leading-6">
+            <ol tabIndex={0} className="overflow-x-auto p-3 font-mono text-xs leading-6">
               {selected.output.map((line, index) => {
                 const annotation = annotationsByLine.get(line.id);
                 return (

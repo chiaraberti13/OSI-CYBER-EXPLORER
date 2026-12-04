@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from 'react';
-import { Clock3, Database, Gauge, Network, ShieldCheck, Terminal, TriangleAlert } from 'lucide-react';
+import { Check, Clock3, Database, Gauge, Network, ShieldCheck, Terminal, TriangleAlert, X } from 'lucide-react';
 import {
   calculateNtpMetrics,
   evaluateNtpStatus,
@@ -463,7 +463,13 @@ export default function IpServicesLab() {
             </div>
             <div className="rounded-lg bg-slate-50 p-3">
               <dt className="text-[10px] uppercase text-slate-400">{t.preserved}</dt>
-              <dd className="mt-1 text-sm font-semibold">{pat.value?.preservedPort ? '✓' : '✗'}</dd>
+              <dd className="mt-1 text-sm font-semibold">
+                {pat.value?.preservedPort ? (
+                  <Check className="h-4 w-4" aria-label={language === 'it' ? 'Sì' : 'Yes'} role="img" />
+                ) : (
+                  <X className="h-4 w-4" aria-label="No" role="img" />
+                )}
+              </dd>
             </div>
           </dl>
         )}

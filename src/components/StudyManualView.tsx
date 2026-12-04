@@ -117,7 +117,7 @@ function TrackFilter({
             type="button"
             aria-pressed={selected}
             onClick={() => onChange(option.id)}
-            className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
+            className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
               selected
                 ? 'border-indigo-600 bg-indigo-600 text-white'
                 : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100 hover:text-slate-900'
@@ -741,7 +741,7 @@ export default function StudyManualView() {
                     type="button"
                     aria-pressed={currentChapterCompleted}
                     onClick={() => toggleChapterCompleted(chapter.id)}
-                    className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
+                    className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
                       currentChapterCompleted
                         ? 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
                         : 'border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100'
@@ -790,7 +790,7 @@ export default function StudyManualView() {
                           aria-pressed={studied}
                           aria-label={studied ? t.markTopicNotStudied : t.markTopicStudied}
                           onClick={() => toggleTopicCompleted(topic.id)}
-                          className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
+                          className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
                             studied
                               ? 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
                               : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:text-slate-800'

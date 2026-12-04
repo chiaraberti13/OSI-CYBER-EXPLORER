@@ -4,6 +4,9 @@ All notable changes to OSI Cyber Explorer are documented in this file. The proje
 
 ## [Unreleased]
 
+- Replaced the sidebar/top bar with the ecosystem design system v2.0.0 header (right-hand hamburger drawer, shared IT|EN and sun|moon selectors), completed the Dark theme and removed the obsolete theme code; content and labs unchanged.
+- Sostituiti sidebar e barra superiore con l'header del design system v2.0.0 (drawer hamburger a destra, selettori IT|EN e sole|luna condivisi), completato il tema Dark e rimosso il codice di tema obsoleto; contenuti e laboratori invariati.
+
 - Baseline revalidation: confirmed that the eJPT/CCNA roadmap has no remaining operational task and
   recorded a clean full verification run (877 unit/integration tests, 104 Chromium E2E tests,
   WCAG 2.2 Axe checks, build/performance gates, dependency audit and registry-signature audit).

@@ -7,12 +7,8 @@ export const SIMULATION_SPEEDS = [0.5, 1, 2] as const;
 
 export type SimulationSpeed = (typeof SIMULATION_SPEEDS)[number];
 
-/** `system` follows the operating-system colour scheme until the user chooses Day or Night. */
-export type ThemePreference = 'system' | 'light' | 'dark';
-
 export interface PersistedPreferences {
   language: Language;
-  theme: ThemePreference;
   audioEnabled: boolean;
   simSpeed: SimulationSpeed;
   hasSeenGuide: boolean;
@@ -23,7 +19,6 @@ export interface PersistedPreferences {
 
 export const DEFAULT_PREFERENCES: Readonly<PersistedPreferences> = Object.freeze({
   language: 'it',
-  theme: 'system',
   audioEnabled: true,
   simSpeed: 1,
   hasSeenGuide: false,
@@ -63,7 +58,6 @@ export function sanitizePreferences(value: unknown): PersistedPreferences {
 
   return {
     language: value.language === 'it' || value.language === 'en' ? value.language : DEFAULT_PREFERENCES.language,
-    theme: value.theme === 'light' || value.theme === 'dark' ? value.theme : DEFAULT_PREFERENCES.theme,
     audioEnabled: typeof value.audioEnabled === 'boolean' ? value.audioEnabled : DEFAULT_PREFERENCES.audioEnabled,
     simSpeed: isSimulationSpeed(value.simSpeed) ? value.simSpeed : DEFAULT_PREFERENCES.simSpeed,
     hasSeenGuide: typeof value.hasSeenGuide === 'boolean' ? value.hasSeenGuide : DEFAULT_PREFERENCES.hasSeenGuide,

@@ -231,7 +231,10 @@ export default function IpConnectivityLab() {
       <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6" aria-labelledby="route-read-title">
         <SectionTitle icon={Route} title={t.readTable} id="route-read-title" />
         <p className="mt-3 max-w-4xl text-xs leading-relaxed text-slate-600">{t.readTableNote}</p>
-        <pre className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300">
+        <pre
+          tabIndex={0}
+          className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300"
+        >
           <code>{ROUTE_TABLE_OUTPUT}</code>
         </pre>
         <div className="mt-4">
@@ -281,7 +284,7 @@ export default function IpConnectivityLab() {
             <p className="lg:hidden mt-2 text-[11px] text-slate-400" role="note">
               {uiMessages(language).shared.horizontalScrollHint}
             </p>
-            <div className="mt-5 overflow-x-auto">
+            <div tabIndex={0} className="mt-5 overflow-x-auto">
               <table className="w-full min-w-[760px] border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-slate-200 text-slate-500">
@@ -448,7 +451,10 @@ export default function IpConnectivityLab() {
         <p className="mt-4 rounded-lg border border-sky-100 bg-sky-50 p-3 text-xs leading-relaxed text-sky-900">
           {t.fhrpNote}
         </p>
-        <pre className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300">
+        <pre
+          tabIndex={0}
+          className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300"
+        >
           <code>
             show standby brief{`\n`}show vrrp brief{`\n`}show track
           </code>
@@ -538,10 +544,16 @@ export default function IpConnectivityLab() {
         <SectionTitle icon={Gauge} title={t.config} id="routing-config-title" />
         <p className="mt-3 text-xs leading-relaxed text-slate-600">{t.configNote}</p>
         <div className="mt-4 grid gap-4 xl:grid-cols-2">
-          <pre className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300">
+          <pre
+            tabIndex={0}
+            className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300"
+          >
             <code>{STATIC_CONFIG[language]}</code>
           </pre>
-          <pre className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-sky-300">
+          <pre
+            tabIndex={0}
+            className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-sky-300"
+          >
             <code>{OSPF_CONFIG}</code>
           </pre>
         </div>

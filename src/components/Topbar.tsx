@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
-import { Check, ChevronDown, Link2, LifeBuoy, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { searchNav, navGroupOf } from '../lib/navigation';
 import { useStore } from '../store';
 import { useShallow } from 'zustand/react/shallow';
@@ -7,8 +6,8 @@ import ViewLink from './ViewLink';
 import { viewHash } from '../lib/viewRouting';
 import { formatSearchResultCount, uiMessages } from '../i18n';
 import { PRIMARY, RAIL_VIEWS } from '../lib/primaryNav';
-import { useEffectiveTheme } from '../lib/theme';
-import { LabsList, BrandMark } from './primaryNav';
+import { AppHeader, ICONS, Icon } from '../ds';
+import { DrawerNav, LabsList, BrandMark } from './primaryNav';
 
 /**
  * The fixed top bar. It is the app's primary chrome: the brand, the primary navigation
@@ -19,18 +18,15 @@ import { LabsList, BrandMark } from './primaryNav';
  * in-page navigation (e.g. the manual's chapter tree).
  */
 export default function Topbar() {
-  const { language, activeView, setActiveView, setIsNavOpen, setIsGuideOpen, setLanguage, setTheme } = useStore(
+  const { language, activeView, setActiveView, setIsGuideOpen, setLanguage } = useStore(
     useShallow((state) => ({
       language: state.language,
       activeView: state.activeView,
       setActiveView: state.setActiveView,
-      setIsNavOpen: state.setIsNavOpen,
       setIsGuideOpen: state.setIsGuideOpen,
-      setLanguage: state.setLanguage,
-      setTheme: state.setTheme
+      setLanguage: state.setLanguage
     }))
   );
-  const theme = useEffectiveTheme();
   const labels = uiMessages(language).navigation;
   const header = uiMessages(language).header;
 
@@ -40,7 +36,8 @@ export default function Topbar() {
   const [highlighted, setHighlighted] = useState(0);
   const [linkCopied, setLinkCopied] = useState(false);
 
-  const barRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  const actionsRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -84,11 +81,12 @@ export default function Topbar() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // A click outside the bar dismisses the open panels.
+  // A click outside the panels (and their triggers) dismisses them.
   useEffect(() => {
     if (!isSearchOpen && !labsOpen) return;
     const onPointerDown = (event: MouseEvent | TouchEvent) => {
-      if (barRef.current && !barRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (!navRef.current?.contains(target) && !actionsRef.current?.contains(target)) {
         setIsSearchOpen(false);
         setLabsOpen(false);
       }
@@ -143,198 +141,115 @@ export default function Topbar() {
 
   const navItemClass = (active: boolean) => `ds-tab${active ? ' ds-tab--active' : ''}`;
 
-  return (
-    <header ref={barRef} className="ds-header">
-      <div className="relative flex h-16 items-center gap-1 px-2 sm:gap-2 sm:px-6">
-        {/* Mobile menu button opens the navigation drawer. */}
-        <button
-          type="button"
-          onClick={() => setIsNavOpen(true)}
-          aria-label={labels.menu}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-stroke bg-surface text-slate-700 lg:hidden"
-        >
-          <Menu className="h-5 w-5" aria-hidden="true" />
-        </button>
-
-        {/* Brand. The mark shows at every width; the wordmark only from sm to save phone space. */}
-        <ViewLink view="manual" aria-label="OSI Cyber Explorer" className="ds-brand hidden shrink-0 px-1 sm:flex">
-          <BrandMark className="h-9 w-9 sm:h-10 sm:w-10" />
-          <span className="ds-brand-title hidden sm:inline">OSI Cyber Explorer</span>
-        </ViewLink>
-
-        {/* Desktop inline primary navigation. */}
-        <nav aria-label={labels.primary} className="ds-tabs ml-2 hidden flex-nowrap items-center lg:flex">
-          {PRIMARY.map((item) => {
-            const Icon = item.icon;
-            const short = language === 'it' ? item.shortIt : item.shortEn;
-            if (item.view) {
-              const isActive = activeView === item.view;
-              return (
-                <ViewLink
-                  key={item.view}
-                  view={item.view}
-                  aria-current={isActive ? 'page' : undefined}
-                  aria-label={item[language]}
-                  className={navItemClass(isActive)}
-                >
-                  <Icon
-                    className={`h-4 w-4 shrink-0 ${isActive ? 'text-white' : 'text-slate-400'}`}
-                    aria-hidden="true"
-                  />
-                  {short}
-                </ViewLink>
-              );
-            }
+  const desktopNav = (
+    <div ref={navRef} className="relative">
+      <nav aria-label={labels.primary} className="ds-tabs flex-nowrap items-center">
+        {PRIMARY.map((item) => {
+          const short = language === 'it' ? item.shortIt : item.shortEn;
+          if (item.view) {
+            const isActive = activeView === item.view;
             return (
-              <button
-                key="labs"
-                type="button"
-                onClick={() => {
-                  setIsSearchOpen(false);
-                  setLabsOpen((open) => !open);
-                }}
-                aria-expanded={labsOpen}
-                aria-haspopup="true"
-                aria-controls={LABS_MENU_ID}
-                aria-current={labsHoldsActive ? 'true' : undefined}
+              <ViewLink
+                key={item.view}
+                view={item.view}
+                aria-current={isActive ? 'page' : undefined}
                 aria-label={item[language]}
-                className={navItemClass(labsHoldsActive || labsOpen)}
+                className={navItemClass(isActive)}
               >
-                <Icon
-                  className={`h-4 w-4 shrink-0 ${labsHoldsActive || labsOpen ? 'text-white' : 'text-slate-400'}`}
-                  aria-hidden="true"
-                />
+                <item.icon aria-hidden="true" />
                 {short}
-                <ChevronDown
-                  className={`h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform ${labsOpen ? 'rotate-180' : ''}`}
-                  aria-hidden="true"
-                />
-              </button>
+              </ViewLink>
             );
-          })}
-        </nav>
-
-        <div className="min-w-0 flex-1" />
-
-        <button
-          type="button"
-          onClick={() => {
-            setLabsOpen(false);
-            setIsSearchOpen((open) => !open);
-          }}
-          aria-expanded={isSearchOpen}
-          aria-label={labels.search}
-          className="flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-stroke bg-surface px-2.5 text-[13px] font-medium text-slate-500 transition-colors hover:border-stroke-strong hover:text-slate-800 sm:px-3"
-        >
-          <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span className="hidden 2xl:inline">{labels.search}</span>
-          <kbd className="ml-1 hidden font-mono text-[10px] text-slate-400 2xl:inline">⌘K</kbd>
-        </button>
-
-        {/* Copy-link is a desktop convenience; hidden on the phone to keep the bar within 320 px. */}
-        <button
-          type="button"
-          onClick={copyCurrentLink}
-          aria-label={labels.copyLink}
-          title={labels.copyLink}
-          className="hidden min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl border border-stroke bg-surface text-slate-500 transition-colors hover:border-stroke-strong hover:text-slate-800 sm:flex"
-        >
-          {linkCopied ? (
-            <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-          ) : (
-            <Link2 className="h-4 w-4" aria-hidden="true" />
-          )}
-        </button>
-
+          }
+          return (
+            <button
+              key="labs"
+              type="button"
+              onClick={() => {
+                setIsSearchOpen(false);
+                setLabsOpen((open) => !open);
+              }}
+              aria-expanded={labsOpen}
+              aria-haspopup="true"
+              aria-controls={LABS_MENU_ID}
+              aria-current={labsHoldsActive ? 'true' : undefined}
+              aria-label={item[language]}
+              className={navItemClass(labsHoldsActive || labsOpen)}
+            >
+              <item.icon aria-hidden="true" />
+              {short}
+              <Icon icon={ICONS.expand} size="sm" className={labsOpen ? 'rotate-180' : ''} />
+            </button>
+          );
+        })}
+      </nav>
+      {labsOpen ? (
         <div
-          className="ds-seg shrink-0 !gap-0 !border-0 !p-0 sm:!gap-0.5 sm:!border sm:!p-0.5 [&_button]:!min-h-11 [&_button]:!min-w-11"
-          role="group"
-          aria-label={header.language}
+          id={LABS_MENU_ID}
+          className="nav-panel-enter ds-menu absolute left-0 top-full z-50 mt-2 max-h-[70vh] w-72 overflow-y-auto"
         >
-          <button
-            type="button"
-            onClick={() => setLanguage('it')}
-            aria-pressed={language === 'it'}
-            aria-label="Italiano"
-          >
-            IT
-          </button>
-          <button type="button" onClick={() => setLanguage('en')} aria-pressed={language === 'en'} aria-label="English">
-            EN
-          </button>
+          <LabsList onNavigate={() => setLabsOpen(false)} />
         </div>
+      ) : null}
+    </div>
+  );
 
-        <button
-          type="button"
-          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-          aria-label={theme === 'dark' ? header.dayMode : header.nightMode}
-          title={theme === 'dark' ? header.dayMode : header.nightMode}
-          className="ds-btn flex !min-h-11 !min-w-11 shrink-0 !p-0 sm:hidden"
-        >
-          {theme === 'dark' ? (
-            <Sun className="h-4 w-4" aria-hidden="true" />
-          ) : (
-            <Moon className="h-4 w-4" aria-hidden="true" />
-          )}
-        </button>
+  const openSearch = () => {
+    setLabsOpen(false);
+    setIsSearchOpen((open) => !open);
+  };
 
-        <div className="ds-seg hidden shrink-0 sm:inline-flex" role="group" aria-label={header.theme}>
-          <button
-            type="button"
-            onClick={() => setTheme('light')}
-            aria-pressed={theme === 'light'}
-            aria-label={header.dayMode}
-            title={header.dayMode}
-          >
-            <Sun aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setTheme('dark')}
-            aria-pressed={theme === 'dark'}
-            aria-label={header.nightMode}
-            title={header.nightMode}
-          >
-            <Moon aria-hidden="true" />
-          </button>
-        </div>
+  const actions = (
+    <div ref={actionsRef} className="contents">
+      <button
+        type="button"
+        onClick={openSearch}
+        aria-expanded={isSearchOpen}
+        aria-label={labels.search}
+        className="ds-btn max-sm:hidden"
+      >
+        <Icon icon={ICONS.search} />
+        <span className="max-2xl:hidden">{labels.search}</span>
+        <kbd className="ds-kbd max-2xl:hidden">⌘K</kbd>
+      </button>
 
-        <button
-          type="button"
-          onClick={() => setIsGuideOpen(true)}
-          aria-haspopup="dialog"
-          aria-label={header.openGuide}
-          title={header.guide}
-          className="flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-xl px-2 text-[13px] font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
-        >
-          <LifeBuoy className="h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
-          <span className="hidden sm:inline">{header.guide}</span>
-        </button>
-      </div>
+      {/* Copy-link is a desktop convenience; hidden on the phone to keep the bar within 320 px. */}
+      <button
+        type="button"
+        onClick={copyCurrentLink}
+        aria-label={labels.copyLink}
+        title={labels.copyLink}
+        className="ds-btn ds-btn--icon max-sm:hidden"
+      >
+        <Icon icon={linkCopied ? ICONS.check : ICONS.link} />
+      </button>
+
+      <button
+        type="button"
+        onClick={() => setIsGuideOpen(true)}
+        aria-haspopup="dialog"
+        aria-label={header.openGuide}
+        title={header.guide}
+        className="ds-btn max-sm:hidden"
+      >
+        <Icon icon={ICONS.help} />
+        <span className="ds-btn-label">{header.guide}</span>
+      </button>
 
       {/* Off-screen live region: confirms the copy without moving focus. */}
       <span className="sr-only" role="status" aria-live="polite">
         {linkCopied ? labels.linkCopied : ''}
       </span>
 
-      {labsOpen ? (
-        <div
-          id={LABS_MENU_ID}
-          className="nav-panel-enter absolute left-4 top-full z-50 mt-1 max-h-[70vh] w-72 overflow-y-auto rounded-2xl border border-stroke bg-surface p-2 shadow-lg custom-scrollbar sm:left-6"
-        >
-          <LabsList onNavigate={() => setLabsOpen(false)} />
-        </div>
-      ) : null}
-
       {isSearchOpen ? (
         <div
           role="dialog"
           aria-modal="false"
           aria-label={labels.search}
-          className="nav-panel-enter absolute inset-x-4 top-full z-50 mt-1 rounded-2xl border border-stroke bg-surface shadow-lg sm:inset-x-6 sm:left-auto sm:right-6 sm:w-[28rem]"
+          className="nav-panel-enter ds-menu absolute inset-x-4 top-full z-50 mt-2 !p-0 sm:inset-x-6 sm:left-auto sm:right-6 sm:w-[28rem]"
         >
-          <div className="flex min-h-11 items-center gap-2 border-b border-slate-100 px-3">
-            <Search className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+          <div className="flex min-h-11 items-center gap-2 border-b border-stroke px-3">
+            <Icon icon={ICONS.search} size="sm" className="text-slate-500" />
             <input
               ref={searchInputRef}
               value={query}
@@ -351,15 +266,15 @@ export default function Topbar() {
               aria-controls={results.length > 0 ? SEARCH_LISTBOX_ID : undefined}
               aria-activedescendant={activeOptionId}
               spellCheck={false}
-              className="min-h-11 min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400"
+              className="min-h-11 min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-500"
             />
             <button
               type="button"
               onClick={() => setIsSearchOpen(false)}
               aria-label={labels.close}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              className="ds-btn ds-btn--icon ds-btn-ghost"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <Icon icon={ICONS.close} size="sm" />
             </button>
           </div>
 
@@ -368,19 +283,19 @@ export default function Topbar() {
           </span>
 
           {results.length === 0 ? (
-            <p className="px-4 py-6 text-center text-sm text-slate-500">{labels.noResults}</p>
+            <p className="px-4 py-6 text-center text-sm text-slate-600">{labels.noResults}</p>
           ) : (
             <ul
               id={SEARCH_LISTBOX_ID}
               role="listbox"
               aria-label={labels.results}
-              className="max-h-[60vh] overflow-y-auto p-1.5 custom-scrollbar"
+              className="custom-scrollbar max-h-[60vh] overflow-y-auto p-1.5"
             >
               {results.map((item, index) => {
-                const Icon = item.entry.icon;
+                const EntryIcon = item.entry.icon;
                 const isHighlighted = index === highlighted;
                 return (
-                  <li key={item.entry.view}>
+                  <li key={item.entry.view} role="presentation">
                     <ViewLink
                       view={item.entry.view}
                       role="option"
@@ -393,12 +308,12 @@ export default function Topbar() {
                         isHighlighted ? 'bg-slate-100' : ''
                       }`}
                     >
-                      <Icon className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                      <EntryIcon className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[13px] font-medium text-slate-800">
                           {item.entry[language]}
                         </span>
-                        <span className="block truncate text-[11px] text-slate-500">
+                        <span className="block truncate text-[11px] text-slate-600">
                           {language === 'it' ? item.entry.hintIt : item.entry.hintEn}
                         </span>
                       </span>
@@ -413,6 +328,52 @@ export default function Topbar() {
           )}
         </div>
       ) : null}
-    </header>
+    </div>
+  );
+
+  return (
+    <AppHeader
+      lang={language}
+      onLangChange={setLanguage}
+      brand={{
+        mark: <BrandMark />,
+        title: 'OSI Cyber Explorer',
+        href: viewHash('manual'),
+        ariaLabel: 'OSI Cyber Explorer'
+      }}
+      nav={desktopNav}
+      navLabel={labels.primary}
+      actions={actions}
+      drawerContent={({ close }) => <DrawerNav onNavigate={close} />}
+      drawerExtra={({ close }) => (
+        <div className="ds-drawer-extra">
+          <button
+            type="button"
+            className="ds-btn ds-btn--block"
+            onClick={() => {
+              close();
+              setIsSearchOpen(true);
+            }}
+          >
+            <Icon icon={ICONS.search} />
+            {labels.search}
+          </button>
+          <button
+            type="button"
+            className="ds-btn ds-btn--block"
+            aria-haspopup="dialog"
+            onClick={() => {
+              close();
+              setIsGuideOpen(true);
+            }}
+          >
+            <Icon icon={ICONS.help} />
+            {header.guide}
+          </button>
+        </div>
+      )}
+      collapse="lg"
+      fluid
+    />
   );
 }

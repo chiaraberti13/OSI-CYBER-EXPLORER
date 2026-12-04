@@ -379,7 +379,7 @@ export default function CamTableLab() {
                 </p>
               ) : null}
 
-              <div className="mt-3 overflow-x-auto rounded-lg bg-slate-950 p-3">
+              <div tabIndex={0} className="mt-3 overflow-x-auto rounded-lg bg-slate-950 p-3">
                 <p className="font-mono text-[10px] text-slate-500">{copy.cliOutput}</p>
                 <pre className="mt-2 font-mono text-[11px] leading-relaxed text-emerald-300">
                   <code>

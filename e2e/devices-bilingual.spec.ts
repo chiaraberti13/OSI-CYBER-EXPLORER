@@ -9,7 +9,7 @@ for (const width of [320, 1280]) {
     await page.getByRole('button', { name: 'Apparati', exact: true }).click();
     const cards = page.locator('[data-device]');
     for (const language of ['it', 'en'] as const) {
-      if (language === 'en') await page.getByRole('button', { name: 'English', exact: true }).click();
+      if (language === 'en') await page.getByRole('button', { name: /EN · English/ }).click();
       await expect(cards).toHaveCount(DEVICE_REGISTRY.length);
       const texts = await cards.allTextContents();
       for (const [index, device] of DEVICE_REGISTRY.entries()) {
@@ -58,7 +58,7 @@ for (const width of [320, 1280]) {
     }
     await page.getByRole('textbox', { name: 'Search devices' }).fill('unknown unicast');
     await expect(cards).toHaveCount(2);
-    await page.getByRole('button', { name: 'Italiano', exact: true }).click();
+    await page.getByRole('button', { name: /IT · Italiano/ }).click();
     await expect(cards).toHaveCount(0);
     await page.getByRole('textbox', { name: 'Cerca apparati' }).fill('unicast sconosciuti');
     await expect(cards).toHaveCount(2);

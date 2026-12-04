@@ -9,7 +9,7 @@ for (const width of [320, 1280]) {
     await page.getByRole('button', { name: 'Protocolli', exact: true }).click();
     const cards = page.locator('[data-protocol]');
     for (const language of ['it', 'en'] as const) {
-      if (language === 'en') await page.getByRole('button', { name: 'English', exact: true }).click();
+      if (language === 'en') await page.getByRole('button', { name: /EN · English/ }).click();
       await expect(cards).toHaveCount(PROTOCOL_REGISTRY.length);
       const content = await cards.allTextContents();
       for (const [index, protocol] of PROTOCOL_REGISTRY.entries()) {
@@ -35,7 +35,7 @@ for (const width of [320, 1280]) {
     // Searching must also use the current language rather than only English metadata.
     await page.getByRole('textbox', { name: 'Search protocols' }).fill('byte stream');
     await expect(cards).toHaveCount(1);
-    await page.getByRole('button', { name: 'Italiano', exact: true }).click();
+    await page.getByRole('button', { name: /IT · Italiano/ }).click();
     await expect(cards).toHaveCount(0);
     await page.getByRole('textbox', { name: 'Cerca protocolli' }).fill('flusso di byte');
     await expect(cards).toHaveCount(1);

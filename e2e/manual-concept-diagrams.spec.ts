@@ -22,7 +22,7 @@ for (const language of ['it', 'en'] as const) {
         test.setTimeout(60_000);
         await page.setViewportSize({ width, height: 900 });
         await page.goto('/#/manual');
-        if (language === 'en') await page.getByRole('button', { name: 'English', exact: true }).click();
+        if (language === 'en') await page.getByRole('button', { name: /EN · English/ }).click();
         await page.evaluate((value) => document.documentElement.setAttribute('data-theme', value), theme);
         for (const [chapter, id] of chapters) {
           await page.goto(`/#/manual/${chapter}`);

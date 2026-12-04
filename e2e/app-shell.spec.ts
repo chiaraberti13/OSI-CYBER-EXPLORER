@@ -267,8 +267,8 @@ test.describe('navigation at phone width', () => {
     await openApp(page);
 
     // IA-13: on mobile the primary navigation is a drawer opened from the top bar.
-    await page.getByRole('button', { name: 'Apri il menu di navigazione' }).click();
-    const drawer = page.getByRole('dialog', { name: 'Navigazione principale' });
+    await page.getByRole('button', { name: 'Apri il menu' }).click();
+    const drawer = page.getByRole('dialog', { name: 'Menu' });
     await expect(drawer).toBeVisible();
 
     // Every lab lives under the single "Laboratori" disclosure, organised by area.
@@ -300,15 +300,15 @@ test.describe('WCAG reflow and touch targets', () => {
       expect(Math.round(box!.height * 100) / 100).toBeGreaterThanOrEqual(44);
     };
 
-    // IA-13: on mobile the fixed top bar carries the menu button, search, language and
-    // guide (the primary menu itself collapses behind the menu button; copy-link is a
-    // desktop-only convenience and is hidden here to keep the bar within 320 px).
+    // IA-13: on mobile the fixed top bar carries the language selector, the theme selector
+    // and the hamburger (always the rightmost control). Search and guide move into the drawer
+    // (checked below) so the bar stays within 320 px; copy-link is a desktop-only convenience.
     const topBarControls = [
-      page.getByRole('button', { name: 'Apri il menu di navigazione' }),
-      page.getByRole('button', { name: 'Cerca un laboratorio' }),
-      page.getByRole('button', { name: 'Italiano' }),
-      page.getByRole('button', { name: 'English' }),
-      page.getByRole('button', { name: 'Apri la guida' }),
+      page.getByRole('button', { name: 'Apri il menu' }),
+      page.getByRole('button', { name: /IT · Italiano/ }),
+      page.getByRole('button', { name: /EN · English/ }),
+      page.getByRole('button', { name: 'Modalità chiara' }),
+      page.getByRole('button', { name: 'Modalità scura' }),
       page.getByRole('button', { name: 'Velocità 0.5x' }),
       page.getByRole('button', { name: 'Velocità 1x' }),
       page.getByRole('button', { name: 'Velocità 2x' }),
@@ -349,10 +349,12 @@ test.describe('WCAG reflow and touch targets', () => {
 
     // The navigation drawer (the primary menu on mobile) opens without introducing
     // horizontal overflow, and its destinations meet the 44 px target.
-    await page.getByRole('button', { name: 'Apri il menu di navigazione' }).click();
-    const drawer = page.getByRole('dialog', { name: 'Navigazione principale' });
+    await page.getByRole('button', { name: 'Apri il menu' }).click();
+    const drawer = page.getByRole('dialog', { name: 'Menu' });
     await expect(drawer).toBeVisible();
     await meetsTarget(drawer.getByRole('link', { name: 'Manuale' }));
+    await meetsTarget(drawer.getByRole('button', { name: 'Cerca un laboratorio' }));
+    await meetsTarget(drawer.getByRole('button', { name: 'Guida' }));
 
     const reflowWithDrawer = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,

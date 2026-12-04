@@ -381,7 +381,10 @@ export default function SecurityFundamentalsLab() {
       <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6" aria-labelledby="hardening-title">
         <SectionTitle icon={LockKeyhole} title={t.hardening} id="hardening-title" />
         <p className="mt-3 text-xs leading-relaxed text-slate-600">{t.hardeningNote}</p>
-        <pre className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300">
+        <pre
+          tabIndex={0}
+          className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300"
+        >
           <code>{HARDENING_CONFIG}</code>
         </pre>
       </section>

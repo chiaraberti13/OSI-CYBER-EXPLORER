@@ -552,7 +552,10 @@ export default function LayerDetails() {
             </div>
 
             {/* Tab Bar */}
-            <div className="flex border-b border-slate-100 flex-shrink-0 px-2 gap-0.5 bg-white overflow-x-auto no-scrollbar">
+            <div
+              tabIndex={0}
+              className="flex border-b border-slate-100 flex-shrink-0 px-2 gap-0.5 bg-white overflow-x-auto no-scrollbar"
+            >
               {tabs.map((tab) => {
                 const Icon = tab.icon;
                 const isActive = detailTab === tab.id;

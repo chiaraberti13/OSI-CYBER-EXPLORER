@@ -58,7 +58,7 @@ export default function ResponsiveTable<Row>({
 
   return (
     <>
-      <div className={`${TABLE_VISIBILITY[breakpoint]} overflow-x-auto`}>
+      <div tabIndex={0} className={`${TABLE_VISIBILITY[breakpoint]} overflow-x-auto`}>
         <table
           className="w-full border-collapse text-left text-xs"
           style={minWidth ? { minWidth } : undefined}

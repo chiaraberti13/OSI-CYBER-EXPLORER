@@ -27,7 +27,6 @@ describe('preference schema', () => {
       hasSeenGuide: true,
       hasDismissedManualHelp: true,
       completedChapterIds: ['osi-model'],
-      theme: 'system',
       completedTopicIds: ['osi-why-layers']
     });
   });
@@ -68,7 +67,6 @@ describe('preference schema', () => {
       hasSeenGuide: false,
       hasDismissedManualHelp: false,
       completedChapterIds: ['ethernet-switching'],
-      theme: 'system',
       completedTopicIds: ['ethernet-frame-mac']
     });
   });
@@ -102,7 +100,6 @@ describe('preference schema', () => {
       hasSeenGuide: true,
       hasDismissedManualHelp: false,
       completedChapterIds: [],
-      theme: 'system',
       completedTopicIds: []
     });
   });
@@ -125,7 +122,6 @@ describe('preference schema', () => {
       hasSeenGuide: false,
       hasDismissedManualHelp: false,
       completedChapterIds: [],
-      theme: 'system',
       completedTopicIds: []
     });
   });
@@ -149,7 +145,6 @@ describe('preference schema', () => {
       hasSeenGuide: true,
       hasDismissedManualHelp: false,
       completedChapterIds: ['osi-model'],
-      theme: 'system',
       completedTopicIds: []
     });
   });
@@ -174,7 +169,6 @@ describe('preference schema', () => {
       hasSeenGuide: true,
       hasDismissedManualHelp: true,
       completedChapterIds: ['osi-model'],
-      theme: 'system',
       completedTopicIds: []
     });
   });

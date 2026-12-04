@@ -355,7 +355,7 @@ function Telemetry({ events, label }: { events: string[]; label: string }) {
   return (
     <div className="mt-3 rounded-md border border-slate-200 bg-white p-3">
       <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-600">{label}</h4>
-      <ul className="mt-2 max-h-40 space-y-1 overflow-auto font-mono text-xs text-slate-800">
+      <ul tabIndex={0} className="mt-2 max-h-40 space-y-1 overflow-auto font-mono text-xs text-slate-800">
         {events.map((event, index) => (
           <li key={`${event}-${index}`} className="break-words">
             {event}

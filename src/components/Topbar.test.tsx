@@ -17,7 +17,7 @@ afterEach(() => {
   cleanup();
   disconnect?.();
   window.history.replaceState(null, '', '/');
-  useStore.setState({ activeView: 'manual', language: 'it', isNavOpen: false });
+  useStore.setState({ activeView: 'manual', language: 'it' });
 });
 
 describe('Topbar primary navigation', () => {
@@ -70,15 +70,18 @@ describe('Topbar primary navigation', () => {
     expect(guide.getAttribute('aria-haspopup')).toBe('dialog');
     await user.click(guide);
     expect(useStore.getState().isGuideOpen).toBe(true);
-    await user.click(screen.getByRole('button', { name: 'English' }));
+    await user.click(screen.getByRole('button', { name: /EN · English/ }));
     expect(useStore.getState().language).toBe('en');
   });
 
   it('opens the navigation drawer from the menu button', async () => {
     const user = userEvent.setup();
     render(<Topbar />);
-    await user.click(screen.getByRole('button', { name: 'Apri il menu di navigazione' }));
-    expect(useStore.getState().isNavOpen).toBe(true);
+    const menu = screen.getByRole('button', { name: 'Apri il menu' });
+    expect(menu.getAttribute('aria-expanded')).toBe('false');
+    await user.click(menu);
+    expect(menu.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByRole('dialog', { name: 'Menu' })).toBeTruthy();
   });
 });
 

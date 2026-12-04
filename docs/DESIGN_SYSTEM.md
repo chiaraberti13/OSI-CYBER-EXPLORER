@@ -1,142 +1,325 @@
-# Design system
+<!-- ds-canonical:begin — identical in every repository of the ecosystem. Edit only in COMPTIA-SECURITY-SY0-701, then copy. -->
+# Design system — Studio Design System v2
 
-The interface uses the approved "OSI Cyber Explorer v2" visual system: a light,
-low-distraction canvas with near-black ink, indigo navigation and focus, a cyan
-in-flight accent and named feedback colors. `src/index.css` is the single source
-for shared color, type, radius, and elevation tokens. Prefer these tokens or the
-semantic Tailwind aliases below when adding or changing interface styles; avoid
-new one-off hex colors for application chrome or text.
+<p align="center"><a href="#english">English</a> · <a href="#italiano">Italiano</a></p>
 
-## Tokens
+## English
 
-| Purpose             | Token                    | Value     |  Contrast on canvas |
-| ------------------- | ------------------------ | --------- | ------------------: |
-| Page canvas         | `--color-canvas`         | `#f5f6f8` |                   — |
-| Surface             | `--color-surface`        | `#ffffff` |                   — |
-| Subtle surface      | `--color-surface-subtle` | `#f0f2f5` |                   — |
-| Primary text        | `--color-ink-primary`    | `#0d1220` |             17.27:1 |
-| Secondary text      | `--color-ink-secondary`  | `#353c4a` |             10.24:1 |
-| Muted text          | `--color-ink-muted`      | `#5b6474` |              5.52:1 |
-| Accent / focus      | `--color-accent`         | `#4f46e5` |              5.81:1 |
-| Strong accent       | `--color-accent-strong`  | `#3f37c9` |              7.47:1 |
-| Success             | `--color-success`        | `#0f7a4f` |              4.96:1 |
-| Warning             | `--color-warning`        | `#8f5300` |              5.70:1 |
-| Error / danger      | `--color-danger`         | `#b4232a` |              6.04:1 |
-| Informational       | `--color-info`           | `#0369a1` |              5.49:1 |
-| Transforming (cyan) | `--color-cyan`           | `#0a7489` |              5.02:1 |
-| Default border      | `--color-stroke`         | `#e3e6eb` | Non-text decoration |
-| Strong border       | `--color-stroke-strong`  | `#cfd4dc` | Non-text decoration |
+One visual language for five applications (CompTIA Security+ SY0-701, Hexsmith, CrackLab, BiteRadar, OSI Cyber Explorer).
+The same decision always renders the same way: one palette per theme, one header, one theme selector, one icon
+library, one set of component shapes. Applications differ in content and in their accent narrative, never in the
+chrome.
 
-Each feedback color also ships a pale background tint for cards and chips —
-`--color-accent-soft`, `--color-success-soft`, `--color-warning-soft`,
-`--color-danger-soft` and `--color-cyan-soft` — which are decorative fills, not
-text. The always-dark console/terminal uses `--color-code-bg`, `--color-code-ink`
-and `--color-code-dim`. Each OSI layer has a three-part palette
-(`--color-layer-<1..7>`, plus `-ink` for AA text-on-light and `-tint` for a pale
-fill) so the stack, inspector and layer chrome keep a consistent per-layer identity.
+### Source of truth and sync
 
-Ratios use the WCAG relative-luminance formula against `#f5f6f8`. Normal text
-and text-sized feedback colors must reach 4.5:1. The values are also checked on
-the white and subtle-surface tokens by `npm run verify:design-system`. Color
-never carries a state by itself: feedback uses text and/or an icon as well.
+| Item | Location |
+| --- | --- |
+| Canonical repository | `COMPTIA-SECURITY-SY0-701` (`src/ds/`, `public/ds-theme-init.js`) |
+| Kit (verbatim copy in every repository) | `src/ds/tokens.css`, `components.css`, `Shell.tsx`, `theme.ts`, `messages.ts`, `icons.ts`, `index.ts`, `MANIFEST.json`, `public/ds-theme-init.js` |
+| Integrity | `npm run ds:check` (`pnpm ds:check` in Hexsmith) compares every kit file with `src/ds/MANIFEST.json` (SHA-256) and fails on drift |
+| Update flow | change the canonical repository → `node scripts/ds-sync.mjs manifest` → in each other repository `npm run ds:sync -- <path to canonical checkout>` |
+| Contrast gate | `npm run ds:contrast` asserts every pair listed below in both themes (WCAG 2.2 AA) |
 
-Tailwind's frequently used small-text utilities are mapped to semantic values:
-`text-slate-400/500`, `text-indigo-500`, `text-emerald-500/600`,
-`text-amber-500/600`, and `text-red-500`. This preserves existing class names
-while avoiding their default light shades on pale surfaces. New semantic
-feedback should use `text-success`, `text-warning`, `text-danger`, or `text-info`.
+Never edit the kit in a non-canonical repository. Application-specific styling lives in the application's own CSS and
+may only *consume* `--ds-*` tokens and `.ds-*` classes.
 
-## Typography and shape
+### Themes
 
-- Sans-serif UI text uses the shared `--font-sans` stack — Instrument Sans, the
-  approved interface face, with Inter and the system stack as fallbacks; code and
-  network values use `--font-mono` (JetBrains Mono). Both web fonts are loaded in
-  `index.html` with `display=swap` so fallbacks render immediately.
-- Long-form manual theory uses `--manual-body-size` (16 px),
-  `--manual-body-leading` (1.75 / 28 px) and a `--manual-reading-measure` cap of
-  72 characters. Its card column is capped at 75 characters so 24 px desktop
-  padding does not stretch running text; supporting lists and examples use a
-  consistent 14/24 px rhythm.
-- Tailwind's 4 px spacing scale remains the spacing grid. Use its existing
-  utilities consistently rather than adding arbitrary pixel spacing.
-- `--radius-xl` is the shared 12 px radius for controls and menus; primary
-  panels use Tailwind's `rounded-2xl` (16 px). `--shadow-sm` is the restrained
-  default elevation and `--shadow-card` the soft card elevation; larger elevation
-  is reserved for overlays and floating controls.
-- Keyboard focus uses the 2 px `--color-accent` outline with an offset. Reduced
-  motion, the 44 px interactive target floor, and inline-link exceptions are
-  documented beside their global rules in `src/index.css`.
-- Manual navigation exposes the active chapter as `aria-current="page"` and the
-  active topic as `aria-current="location"`. A chapter change moves focus to
-  its level-two heading; programmatic scrolling must use the shared motion
-  helper so `prefers-reduced-motion` replaces smooth animation with instant
-  scrolling.
+- Dark is the reference identity (deep navy-slate, one cyan primary). Light is its sibling — cool blue-grey paper, navy
+  ink, the same cyan primary — designed separately, not an inversion.
+- `data-theme="dark|light"` on `<html>`. Stored choice: `localStorage["ds-theme"]`. With no stored choice the
+  operating-system preference decides (`prefers-color-scheme: light` → Light, anything else → Dark) and is followed live.
+- `public/ds-theme-init.js` sets the theme synchronously from `<head>` before first paint (external file: every
+  application ships `script-src 'self'`). `initTheme(legacyReader)` in `src/ds/theme.ts` then takes over and migrates a
+  pre-existing per-application theme key once.
+- `color-scheme`, `<meta name="theme-color">` and native form controls follow the active theme.
+- Code and terminal surfaces (`--ds-code-*`) stay dark in both themes.
 
-## Verification
+### Tokens (`src/ds/tokens.css`)
 
-Run `npm run verify:design-system` after changing tokens. It checks each semantic
-text/feedback color against all three light surfaces, confirms the common
-low-contrast utility aliases, and guards the global body and focus styles. Run
-`npm run verify` for the complete repository gates.
+| Group | Tokens |
+| --- | --- |
+| Surfaces | `--ds-canvas`, `--ds-surface`, `--ds-surface-subtle`, `--ds-surface-raised`, `--ds-stroke`, `--ds-stroke-strong` |
+| Ink | `--ds-ink`, `--ds-ink-2`, `--ds-ink-muted` |
+| Brand | `--ds-primary`, `--ds-primary-hover`, `--ds-on-primary`, `--ds-accent`, `--ds-accent-soft`, `--ds-focus` |
+| Semantic | `--ds-info`, `--ds-success`, `--ds-warning`, `--ds-danger`, `--ds-violet` (+ `-soft` fills and `-fill` solids) |
+| Code | `--ds-code-bg`, `--ds-code-ink`, `--ds-code-muted`, `--ds-syn-*` |
+| Charts | `--ds-chart-1…6` (colour-blind safe, ≥ 3:1) |
+| Shape | `--ds-radius-control` 8 px, `--ds-radius-card` 12 px, `--ds-radius-group`, `--ds-radius-modal` 16 px, `--ds-radius-pill` |
+| Type | Inter Variable + JetBrains Mono Variable (self-hosted, `@fontsource-variable`); `--ds-text-xs…3xl` |
+| Space / size | 4 px scale `--ds-space-1…12`; `--ds-control-min` 44 px; `--ds-header-h` 56 px |
+| Motion | `--ds-dur*`, `--ds-ease*`; all transitions are removed under `prefers-reduced-motion: reduce` |
+
+Colour never carries meaning alone: state is always also text and/or an icon.
+
+### Components (`src/ds/components.css`, layer `components`)
+
+`ds-header`, `ds-brand`, `ds-tabs`/`ds-tab`, `ds-seg` (segmented control), `ds-menu-btn`, `ds-dialog` (modal and
+drawer), `ds-drawer-nav`/`ds-drawer-link`, `ds-btn` (+ `--primary`, `-ghost`, `-danger`, `--sm`, `--icon`, `--block`),
+`ds-input`/`ds-select`/`ds-textarea`/`ds-check`/`ds-switch`, `ds-card`, `ds-panel`, `ds-callout`, `ds-alert`,
+`ds-badge`, `ds-chip`, `ds-table`, `ds-accordion`, `ds-progress`, `ds-spinner`, `ds-skeleton`, `ds-tooltip`,
+`ds-code`, `ds-kbd`, `ds-state` (empty / error / loading), `ds-skip`, `ds-sr-only`.
+
+All interactive components have a 44 × 44 px minimum target (`--ds-control-min`; WCAG 2.5.8 AAA-level), a uniform
+2 px focus ring (`--ds-focus`), and the same hover/pressed/disabled behaviour in every application.
+
+**Cascade rule.** The kit is imported as `@import './ds/components.css' layer(components)`. Application CSS that styles bare
+elements (`a`, `button`, `input`, headings) must live in `@layer base` (or use classes); unlayered element rules beat
+every layered class and break the shared components.
+
+### Header contract (`AppHeader` in `src/ds/Shell.tsx`)
+
+```text
+[ brand ] [ navigation ─────────────] [ app actions ] [ IT | EN ] [ ☀ | ☾ ] [ ☰ ]
+```
+
+- Brand (vector mark + title) on the left; the hamburger is **always the rightmost** control.
+- Navigation is inline from the collapse breakpoint (`lg` 1024 px by default; `md` 768 or `xl` 1280 per application, chosen by
+  content width). Below it the navigation moves into a right-hand drawer (`Dialog`): focus trap, `Esc`, overlay click,
+  scroll lock, focus returns to the hamburger, `inert` when closed, drawer content scrolls independently.
+- The language selector shows `IT` / `EN`; the accessible name is the autonym (`IT · Italiano`, `EN · English`).
+- The theme selector is a sun | moon segmented control (`Light mode` / `Dark mode`, localized), `aria-pressed` on the active option.
+- Application-specific actions (search, guide, AI, wizard…) go in the `actions` slot on wide screens and in the drawer on
+  narrow ones; they never reorder the fixed controls.
+
+### Icons
+
+Lucide (`lucide-react`, ISC licence), 24 px grid, stroke 1.75, round caps. Import functional icons from `src/ds/icons.ts`
+(`ICONS.menu`, `ICONS.close`, `ICONS.themeLight`, …) so a role keeps one glyph in every application; additional Lucide
+glyphs follow the same size/stroke through the `Icon` component. Emoji and Unicode symbols are never used as functional
+icons (only as literal content, e.g. a character being taught).
+
+### Responsive, input and accessibility conventions
+
+- Target matrix: 320, 375, 390, 430, 768, 1024, 1440, 1920 px, portrait and landscape, browser zoom to 200 % and text
+  scaling; no page-level horizontal scrolling (WCAG 1.4.10 reflow). What was actually run is recorded in each
+  repository's `docs/ROADMAP.md`. Wide tables and code blocks scroll inside their own
+  focusable region (`tabindex="0"`).
+- Touch targets ≥ 44 px; visible focus on every control; full keyboard operation; dialogs are modal with focus trap.
+- Skip link first in the tab order; landmarks (`header`, `nav`, `main`, `footer`); one `h1` per view.
+- `prefers-reduced-motion` removes animation; `prefers-color-scheme` seeds the theme.
+- Text contrast ≥ 4.5:1, non-text UI ≥ 3:1 (table below, enforced by `ds:contrast`); each application is additionally
+  scanned with axe-core (WCAG 2.0/2.1/2.2 A + AA) in both themes and at 1440 and 390 px.
+- Italian and English are first-class: every UI string exists in both catalogues, language names are autonyms, `lang` on
+  `<html>` follows the selection.
+
+### Tailwind bridge (applications written with palette utilities)
+
+Applications that use Tailwind utilities (`bg-slate-900`, `text-cyan-400`, …) keep their markup. The Tailwind palette
+variables are re-pointed to DS tokens per theme in the application's own CSS (see "Application notes"): Light maps the
+neutral ramp (`white`, `slate-50…950`) and the semantic hues to the Light tokens; Dark keeps the reference ramp. New
+code should prefer `--ds-*` tokens and `.ds-*` components over palette utilities.
+
+### Contrast evidence (generated by `npm run ds:contrast -- --table`)
+
+<details><summary>All asserted pairs, Dark and Light</summary>
+
+| Theme | Pair | Use | Min | Ratio |
+|---|---|---|---|---|
+| dark | `ink` on `canvas` | text | 4.5:1 | 18.41:1 |
+| dark | `ink` on `surface` | text | 4.5:1 | 16.30:1 |
+| dark | `ink` on `surface-subtle` | text | 4.5:1 | 17.00:1 |
+| dark | `ink` on `surface-raised` | text | 4.5:1 | 13.35:1 |
+| dark | `ink-2` on `canvas` | text | 4.5:1 | 13.59:1 |
+| dark | `ink-2` on `surface` | text | 4.5:1 | 12.02:1 |
+| dark | `ink-2` on `surface-subtle` | text | 4.5:1 | 12.55:1 |
+| dark | `ink-2` on `surface-raised` | text | 4.5:1 | 9.85:1 |
+| dark | `ink-muted` on `canvas` | text | 4.5:1 | 7.87:1 |
+| dark | `ink-muted` on `surface` | text | 4.5:1 | 6.96:1 |
+| dark | `ink-muted` on `surface-subtle` | text | 4.5:1 | 7.26:1 |
+| dark | `ink-muted` on `surface-raised` | text | 4.5:1 | 5.71:1 |
+| dark | `on-primary` on `primary` | text on primary | 4.5:1 | 5.36:1 |
+| dark | `on-primary` on `primary-hover` | text on primary (hover) | 4.5:1 | 7.27:1 |
+| dark | `accent` on `canvas` | semantic ink | 4.5:1 | 11.16:1 |
+| dark | `accent` on `surface` | semantic ink | 4.5:1 | 9.88:1 |
+| dark | `info` on `canvas` | semantic ink | 4.5:1 | 12.10:1 |
+| dark | `info` on `surface` | semantic ink | 4.5:1 | 10.71:1 |
+| dark | `success` on `canvas` | semantic ink | 4.5:1 | 13.23:1 |
+| dark | `success` on `surface` | semantic ink | 4.5:1 | 11.71:1 |
+| dark | `warning` on `canvas` | semantic ink | 4.5:1 | 13.99:1 |
+| dark | `warning` on `surface` | semantic ink | 4.5:1 | 12.38:1 |
+| dark | `danger` on `canvas` | semantic ink | 4.5:1 | 10.67:1 |
+| dark | `danger` on `surface` | semantic ink | 4.5:1 | 9.44:1 |
+| dark | `violet` on `canvas` | semantic ink | 4.5:1 | 10.93:1 |
+| dark | `violet` on `surface` | semantic ink | 4.5:1 | 9.67:1 |
+| dark | `info` on `info-soft@surface` | semantic ink on soft fill | 4.5:1 | 9.30:1 |
+| dark | `success` on `success-soft@surface` | semantic ink on soft fill | 4.5:1 | 10.29:1 |
+| dark | `warning` on `warning-soft@surface` | semantic ink on soft fill | 4.5:1 | 10.93:1 |
+| dark | `danger` on `danger-soft@surface` | semantic ink on soft fill | 4.5:1 | 8.66:1 |
+| dark | `violet` on `violet-soft@surface` | semantic ink on soft fill | 4.5:1 | 8.81:1 |
+| dark | `accent` on `accent-soft@surface` | accent on soft fill | 4.5:1 | 8.12:1 |
+| dark | `code-ink` on `code-bg` | code | 4.5:1 | 16.36:1 |
+| dark | `code-muted` on `code-bg` | code muted | 4.5:1 | 7.87:1 |
+| dark | `syn-keyword` on `code-bg` | syntax | 4.5:1 | 10.93:1 |
+| dark | `syn-string` on `code-bg` | syntax | 4.5:1 | 13.23:1 |
+| dark | `syn-number` on `code-bg` | syntax | 4.5:1 | 13.99:1 |
+| dark | `syn-fn` on `code-bg` | syntax | 4.5:1 | 12.10:1 |
+| dark | `syn-comment` on `code-bg` | syntax | 4.5:1 | 7.87:1 |
+| dark | `tooltip-ink` on `tooltip-bg` | tooltip | 4.5:1 | 13.35:1 |
+| dark | `stroke-strong` on `canvas` | control border | 3:1 | 4.24:1 |
+| dark | `stroke-strong` on `surface` | control border | 3:1 | 3.75:1 |
+| dark | `focus` on `canvas` | focus ring | 3:1 | 13.92:1 |
+| dark | `focus` on `surface` | focus ring | 3:1 | 12.32:1 |
+| dark | `primary` on `surface` | primary fill | 3:1 | 3.33:1 |
+| dark | `info-fill` on `surface` | status fill | 3:1 | 6.44:1 |
+| dark | `success-fill` on `surface` | status fill | 3:1 | 7.04:1 |
+| dark | `warning-fill` on `surface` | status fill | 3:1 | 8.31:1 |
+| dark | `danger-fill` on `surface` | status fill | 3:1 | 4.86:1 |
+| dark | `chart-1` on `surface` | chart series | 3:1 | 9.88:1 |
+| dark | `chart-2` on `surface` | chart series | 3:1 | 6.56:1 |
+| dark | `chart-3` on `surface` | chart series | 3:1 | 10.69:1 |
+| dark | `chart-4` on `surface` | chart series | 3:1 | 9.29:1 |
+| dark | `chart-5` on `surface` | chart series | 3:1 | 6.63:1 |
+| dark | `chart-6` on `surface` | chart series | 3:1 | 7.02:1 |
+| light | `ink` on `canvas` | text | 4.5:1 | 16.39:1 |
+| light | `ink` on `surface` | text | 4.5:1 | 18.42:1 |
+| light | `ink` on `surface-subtle` | text | 4.5:1 | 17.30:1 |
+| light | `ink` on `surface-raised` | text | 4.5:1 | 15.08:1 |
+| light | `ink-2` on `canvas` | text | 4.5:1 | 10.88:1 |
+| light | `ink-2` on `surface` | text | 4.5:1 | 12.23:1 |
+| light | `ink-2` on `surface-subtle` | text | 4.5:1 | 11.48:1 |
+| light | `ink-2` on `surface-raised` | text | 4.5:1 | 10.01:1 |
+| light | `ink-muted` on `canvas` | text | 4.5:1 | 6.15:1 |
+| light | `ink-muted` on `surface` | text | 4.5:1 | 6.92:1 |
+| light | `ink-muted` on `surface-subtle` | text | 4.5:1 | 6.50:1 |
+| light | `ink-muted` on `surface-raised` | text | 4.5:1 | 5.66:1 |
+| light | `on-primary` on `primary` | text on primary | 4.5:1 | 5.36:1 |
+| light | `on-primary` on `primary-hover` | text on primary (hover) | 4.5:1 | 7.20:1 |
+| light | `accent` on `canvas` | semantic ink | 4.5:1 | 6.39:1 |
+| light | `accent` on `surface` | semantic ink | 4.5:1 | 7.19:1 |
+| light | `info` on `canvas` | semantic ink | 4.5:1 | 6.64:1 |
+| light | `info` on `surface` | semantic ink | 4.5:1 | 7.46:1 |
+| light | `success` on `canvas` | semantic ink | 4.5:1 | 5.79:1 |
+| light | `success` on `surface` | semantic ink | 4.5:1 | 6.51:1 |
+| light | `warning` on `canvas` | semantic ink | 4.5:1 | 6.10:1 |
+| light | `warning` on `surface` | semantic ink | 4.5:1 | 6.86:1 |
+| light | `danger` on `canvas` | semantic ink | 4.5:1 | 6.28:1 |
+| light | `danger` on `surface` | semantic ink | 4.5:1 | 7.06:1 |
+| light | `violet` on `canvas` | semantic ink | 4.5:1 | 6.98:1 |
+| light | `violet` on `surface` | semantic ink | 4.5:1 | 7.85:1 |
+| light | `info` on `info-soft@surface` | semantic ink on soft fill | 4.5:1 | 6.48:1 |
+| light | `success` on `success-soft@surface` | semantic ink on soft fill | 4.5:1 | 5.65:1 |
+| light | `warning` on `warning-soft@surface` | semantic ink on soft fill | 4.5:1 | 6.06:1 |
+| light | `danger` on `danger-soft@surface` | semantic ink on soft fill | 4.5:1 | 5.95:1 |
+| light | `violet` on `violet-soft@surface` | semantic ink on soft fill | 4.5:1 | 6.54:1 |
+| light | `accent` on `accent-soft@surface` | accent on soft fill | 4.5:1 | 6.26:1 |
+| light | `code-ink` on `code-bg` | code | 4.5:1 | 14.95:1 |
+| light | `code-muted` on `code-bg` | code muted | 4.5:1 | 7.19:1 |
+| light | `syn-keyword` on `code-bg` | syntax | 4.5:1 | 9.98:1 |
+| light | `syn-string` on `code-bg` | syntax | 4.5:1 | 12.09:1 |
+| light | `syn-number` on `code-bg` | syntax | 4.5:1 | 12.78:1 |
+| light | `syn-fn` on `code-bg` | syntax | 4.5:1 | 11.05:1 |
+| light | `syn-comment` on `code-bg` | syntax | 4.5:1 | 7.19:1 |
+| light | `tooltip-ink` on `tooltip-bg` | tooltip | 4.5:1 | 16.82:1 |
+| light | `stroke-strong` on `canvas` | control border | 3:1 | 3.83:1 |
+| light | `stroke-strong` on `surface` | control border | 3:1 | 4.31:1 |
+| light | `focus` on `canvas` | focus ring | 3:1 | 5.47:1 |
+| light | `focus` on `surface` | focus ring | 3:1 | 6.15:1 |
+| light | `primary` on `surface` | primary fill | 3:1 | 5.36:1 |
+| light | `info-fill` on `surface` | status fill | 3:1 | 4.10:1 |
+| light | `success-fill` on `surface` | status fill | 3:1 | 3.77:1 |
+| light | `warning-fill` on `surface` | status fill | 3:1 | 3.19:1 |
+| light | `danger-fill` on `surface` | status fill | 3:1 | 4.70:1 |
+| light | `chart-1` on `surface` | chart series | 3:1 | 5.36:1 |
+| light | `chart-2` on `surface` | chart series | 3:1 | 7.10:1 |
+| light | `chart-3` on `surface` | chart series | 3:1 | 5.02:1 |
+| light | `chart-4` on `surface` | chart series | 3:1 | 5.48:1 |
+| light | `chart-5` on `surface` | chart series | 3:1 | 6.29:1 |
+| light | `chart-6` on `surface` | chart series | 3:1 | 6.70:1 |
+
+</details>
+
+### Definition of done for UI changes
+
+1. Uses `--ds-*` tokens and `.ds-*` components; no new one-off hex colour for chrome or text.
+2. Works in Light and Dark, IT and EN, at 320 → 1920 px; `ds:check` and `ds:contrast` pass.
+3. axe-core reports no violation in both themes; keyboard and reduced-motion paths verified.
+4. Known limits are written down (no human designer review, no user testing, print and `forced-colors` only spot-checked).
+
+## Application notes — OSI Cyber Explorer
+
+- **Header.** `src/components/Topbar.tsx` on `AppHeader` (collapse `lg`, fluid): primary views as `ds-tab` links, the *Labs* dropdown (`ds-menu`), search (combobox panel), copy-link and guide as actions. Below `sm` search and guide move into the drawer, whose content is `DrawerNav` (grouped labs) from `src/components/primaryNav.tsx`.
+- **Tailwind bridge.** `src/index.css` re-points the Tailwind neutral ramp (`white`, `slate-50…950`) and the semantic hues to `--ds-*` in `@theme` (Light). The `:root[data-theme='dark']` block mirrors the scales for Night; solid fills that must stay dark under white text and the two always-dark panels (`.bg-slate-900`, `.bg-slate-950`) are pinned there. Inside those panels the 100–400 text steps are restored to light values so syntax colours keep AA.
+- **Manual typography.** Long-form theory uses `--manual-body-size` (16 px), `--manual-body-leading` (1.75) and a 72-character measure; the chapter is `aria-current="page"`, the topic `aria-current="location"`, and a chapter change moves focus to its level-two heading. Programmatic scrolling goes through the shared motion helper (instant under `prefers-reduced-motion`).
+- **OSI layers.** Each layer has a three-part palette (`--color-layer-<1..7>`, `-ink`, `-tint`) for the stack, inspector and layer chrome.
+- **Scrollable regions.** Wide tables (`ResponsiveTable`) and code panels are keyboard-focusable (`tabindex="0"`).
+- **Gates.** `npm run verify:design-system` (`scripts/design-system.test.mjs`) reads `src/ds/tokens.css` + `components.css`; `ds:check` and `ds:contrast` guard the kit.
 
 ## Italiano
 
-L'interfaccia adotta il sistema visivo approvato «OSI Cyber Explorer v2»: sfondo
-chiaro e poco distraente, inchiostro quasi nero, navigazione e focus indigo, un
-accento cyan per lo stato «in trasformazione» e colori di feedback con nomi
-semantici. `src/index.css` è la fonte unica per i token condivisi di colore,
-tipografia, raggio e ombra (i valori e la tabella completa sono nella sezione
-inglese sopra). Quando aggiungi o modifichi stili, preferisci questi token o le
-utility semantiche di Tailwind descritte sopra; evita nuovi colori esadecimali
-isolati per testi e cornice dell'applicazione. Ogni livello OSI ha una palette in
-tre parti (`--color-layer-<1..7>`, con `-ink` e `-tint`), e la console scura usa
-`--color-code-bg/ink/dim`.
+Un unico linguaggio visivo per cinque applicazioni (CompTIA Security+ SY0-701, Hexsmith, CrackLab, BiteRadar, OSI Cyber
+Explorer). La stessa decisione ha sempre lo stesso aspetto: una palette per tema, un header, un selettore del tema, una
+libreria di icone, un'unica forma dei componenti. Le applicazioni differiscono per contenuto e per il racconto dell'accento,
+mai per la cornice.
 
-### Tipografia e forma
+### Fonte di verità e sincronizzazione
 
-- Il testo dell'interfaccia sans-serif usa lo stack condiviso `--font-sans` —
-  Instrument Sans, il carattere d'interfaccia approvato, con Inter e lo stack di
-  sistema come fallback; il codice e i valori di rete usano `--font-mono`
-  (JetBrains Mono). Entrambi i web font sono caricati in `index.html` con
-  `display=swap`, così i fallback compaiono subito.
-- La teoria estesa del Manuale usa `--manual-body-size` (16 px),
-  `--manual-body-leading` (1,75 / 28 px) e una misura massima di 72 caratteri
-  (`--manual-reading-measure`). La colonna delle card è limitata a 75 caratteri,
-  così il padding desktop da 24 px non allarga il testo corrente; liste ed esempi
-  di supporto condividono il ritmo 14/24 px.
-- La scala Tailwind da 4 px resta la griglia delle spaziature. Riusa le utility
-  esistenti anziché introdurre spaziature arbitrarie in pixel.
-- `--radius-xl` è il raggio condiviso di 12 px per controlli e menu; i pannelli
-  principali usano `rounded-2xl` di Tailwind (16 px). `--shadow-sm` è l'ombra
-  discreta predefinita e `--shadow-card` l'ombra morbida delle schede; usa
-  elevazioni maggiori per overlay e controlli flottanti.
-- Il focus da tastiera usa il contorno da 2 px `--color-accent` con offset. Le
-  regole globali in `src/index.css` documentano anche movimento ridotto, target
-  interattivi da 44 px ed eccezione per i link nel testo.
-- La navigazione del Manuale espone il capitolo attivo con
-  `aria-current="page"` e l'argomento attivo con `aria-current="location"`. Il
-  cambio di capitolo porta il focus sul relativo titolo di livello due; lo
-  scorrimento programmato deve usare l'helper condiviso per sostituire
-  l'animazione fluida con uno spostamento immediato quando è attivo
-  `prefers-reduced-motion`.
+| Voce | Posizione |
+| --- | --- |
+| Repository canonico | `COMPTIA-SECURITY-SY0-701` (`src/ds/`, `public/ds-theme-init.js`) |
+| Kit (copia identica in ogni repository) | `src/ds/tokens.css`, `components.css`, `Shell.tsx`, `theme.ts`, `messages.ts`, `icons.ts`, `index.ts`, `MANIFEST.json`, `public/ds-theme-init.js` |
+| Integrità | `npm run ds:check` (`pnpm ds:check` in Hexsmith) confronta ogni file del kit con `src/ds/MANIFEST.json` (SHA-256) e fallisce se c'è deriva |
+| Flusso di aggiornamento | modifica nel repository canonico → `node scripts/ds-sync.mjs manifest` → negli altri repository `npm run ds:sync -- <percorso del checkout canonico>` |
+| Gate di contrasto | `npm run ds:contrast` verifica in entrambi i temi ogni coppia della tabella (WCAG 2.2 AA) |
 
-### Verifica
+Il kit non si modifica mai in un repository non canonico. Gli stili propri dell'applicazione stanno nel suo CSS e possono solo
+*usare* i token `--ds-*` e le classi `.ds-*`.
 
-Esegui `npm run verify:design-system` dopo ogni modifica ai token. Il controllo
-calcola il contrasto di ogni colore semantico per testo e feedback sulle tre
-superfici chiare, verifica gli alias delle utility più spesso troppo chiare e
-protegge gli stili globali di body e focus. Esegui `npm run verify` per tutti i
-gate del repository.
+### Temi
 
-## Studio Design System condiviso (DS-01)
+- Dark è l'identità di riferimento (blu-ardesia profondo, un solo primario ciano). Light è il suo gemello — carta
+  blu-grigio freddo, inchiostro navy, stesso primario — progettato a parte, non un'inversione.
+- `data-theme="dark|light"` su `<html>`; scelta salvata in `localStorage["ds-theme"]`. Senza scelta salvata decide il
+  sistema operativo (`prefers-color-scheme: light` → Light, altrimenti Dark), seguito in tempo reale.
+- `public/ds-theme-init.js` imposta il tema in modo sincrono dall'`<head>` prima del primo paint (file esterno: ogni
+  applicazione ha `script-src 'self'`). `initTheme(legacyReader)` in `src/ds/theme.ts` poi subentra e migra una sola volta
+  l'eventuale chiave del tema precedente dell'applicazione.
+- `color-scheme`, `<meta name="theme-color">` e controlli nativi seguono il tema attivo. Le superfici di codice e terminale
+  (`--ds-code-*`) restano scure in entrambi i temi.
 
-Dal 2026-12-04 la presentazione di OSI Cyber Explorer usa il design system condiviso della famiglia Studio (riferimento: COMPTIA-SECURITY-SY0-701), vendorizzato in `src/design-system.css` (identico negli altri repository; si modifica solo in modo coordinato).
+### Token, componenti, icone
 
-- **Token** `--ds-*` (canvas, surface, ink, accent, primary, stroke, focus, feedback, raggi, ombre, spaziature, font). Night è il default; Day si attiva con `data-theme="light"` su `<html>`; `.ds-theme-day` forza Day su un sottoalbero (usato per le simulazioni che replicano un'app reale chiara).
-- **Componenti** `.ds-header`, `.ds-brand`, `.ds-tabs`/`.ds-tab`, `.ds-seg` (lingua IT/EN e tema sole|luna con `aria-pressed`), `.ds-btn`/`.ds-btn-primary`, focus visibile uniforme (`outline: 2px solid var(--ds-focus)`).
-- **Tipografia**: Inter e JetBrains Mono variable, self-hosted via `@fontsource-variable` (solo subset latin/latin-ext, `font-src 'self'` invariato: nessuna richiesta a terze parti).
-- **Colore**: primario cyan-700 `#155e75` con testo bianco (≥ 4,5:1 in Day e Night); gli accenti chiari di Night non sono mai usati come riempimento con testo chiaro. Day e Night verificati con axe (WCAG 2.2 AA).
-- **Integrazione**: i token storici del progetto sono alias di `--ds-*` in `src/index.css`; import del design system layer(components).
-- **Ordine controlli header**: lingua IT|EN, poi tema sole|luna; etichette Day/Night localizzate nel catalogo i18n.
-- **Verifiche**: test unitari 897/897 + `scripts/design-system.test.mjs` 8/8, e2e 106/106 (Chromium, axe AA, reflow 320 px, manual-dark-theme), `tsc`, `eslint` e `prettier --check` puliti.
-- **Limiti dichiarati**: nessuna revisione di un designer umano né test con utenti reali; stampa e `forced-colors` non verificati sistematicamente.
+I gruppi di token, l'elenco dei componenti `.ds-*` e le regole sono descritti nella sezione inglese (nomi identici). In breve:
+bersagli ≥ 44 px, anello di focus da 2 px uniforme, un solo angolo (8 px controlli, 12 px card, 16 px dialog), font Inter e
+JetBrains Mono self-hosted, icone Lucide (griglia 24 px, tratto 1,75) importate da `src/ds/icons.ts`; mai emoji o simboli
+Unicode come icone funzionali. Il colore non porta mai il significato da solo.
+
+**Regola della cascata.** Il kit si importa con `@import './ds/components.css' layer(components)`: gli stili dell'applicazione
+sugli elementi nudi (`a`, `button`, `input`, titoli) vanno in `@layer base`, altrimenti battono le classi dei componenti.
+
+### Contratto dell'header
+
+`[ marchio ] [ navigazione ] [ azioni dell'app ] [ IT | EN ] [ ☀ | ☾ ] [ ☰ ]`: l'hamburger è **sempre il controllo più a
+destra**. La navigazione è in linea dal breakpoint di collasso (`lg` 1024 px di default; `md` o `xl` per applicazione in base
+alla larghezza dei contenuti); sotto, passa in un drawer a destra con focus trap, `Esc`, clic sull'overlay, blocco dello
+scroll e ritorno del focus all'hamburger. Il selettore lingua mostra `IT` / `EN` con nome accessibile autonimo
+(`IT · Italiano`, `EN · English`); il selettore tema è un controllo segmentato sole | luna (`Modalità chiara` / `Modalità
+scura`) con `aria-pressed`. Le azioni specifiche (ricerca, guida, AI, wizard…) stanno nello slot `actions` su schermi larghi e
+nel drawer su quelli stretti.
+
+### Responsive e accessibilità
+
+Matrice obiettivo: 320, 375, 390, 430, 768, 1024, 1440, 1920 px, verticale e orizzontale, zoom al 200 % e ingrandimento
+del testo; nessuno scroll orizzontale della pagina (WCAG 1.4.10). Ciò che è stato davvero eseguito è registrato in `docs/ROADMAP.md` di ciascun repository. Tabelle e blocchi di codice larghi scorrono in una
+regione propria con `tabindex="0"`. Focus sempre visibile, uso completo da tastiera, link "salta al contenuto", un solo
+`h1` per vista, `prefers-reduced-motion` rispettato. Contrasto del testo ≥ 4,5:1 e UI non testuale ≥ 3:1 (tabella sopra,
+verificata da `ds:contrast`); ogni applicazione è inoltre scansionata con axe-core nei due temi a 1440 e 390 px. Italiano e
+inglese sono equivalenti: ogni stringa esiste in entrambi i cataloghi e i nomi delle lingue sono autonimi.
+
+### Definition of done per le modifiche UI
+
+1. Usa token `--ds-*` e componenti `.ds-*`; nessun nuovo colore esadecimale isolato per cornice o testo.
+2. Funziona in Light e Dark, IT ed EN, da 320 a 1920 px; `ds:check` e `ds:contrast` passano.
+3. axe-core senza violazioni nei due temi; percorsi da tastiera e a movimento ridotto verificati.
+4. I limiti noti sono scritti (nessuna revisione di un designer umano né test con utenti reali; stampa e `forced-colors` solo a campione).
+
+## Note applicative — OSI Cyber Explorer
+
+- **Header.** `src/components/Topbar.tsx` su `AppHeader` (collasso `lg`, fluido): viste primarie come link `ds-tab`, menu a discesa *Laboratori* (`ds-menu`), ricerca (pannello combobox), copia-link e guida come azioni. Sotto `sm` ricerca e guida passano nel drawer, il cui contenuto è `DrawerNav` (laboratori raggruppati) in `src/components/primaryNav.tsx`.
+- **Bridge Tailwind.** `src/index.css` ricollega la scala neutra di Tailwind (`white`, `slate-50…950`) e i colori semantici ai `--ds-*` in `@theme` (Light). Il blocco `:root[data-theme='dark']` specchia le scale per Night; i riempimenti pieni che devono restare scuri sotto testo bianco e i due pannelli sempre scuri (`.bg-slate-900`, `.bg-slate-950`) sono fissati lì. Dentro quei pannelli i passi di testo 100–400 sono ripristinati a valori chiari perché i colori di sintassi mantengano AA.
+- **Tipografia del Manuale.** La teoria estesa usa `--manual-body-size` (16 px), `--manual-body-leading` (1,75) e una misura di 72 caratteri; il capitolo è `aria-current="page"`, l'argomento `aria-current="location"`, e il cambio di capitolo porta il focus sul titolo di livello due. Lo scorrimento programmato passa dall'helper condiviso (istantaneo con `prefers-reduced-motion`).
+- **Livelli OSI.** Ogni livello ha una palette in tre parti (`--color-layer-<1..7>`, `-ink`, `-tint`) per pila, ispettore e cornice dei livelli.
+- **Regioni scorrevoli.** Tabelle larghe (`ResponsiveTable`) e pannelli di codice sono raggiungibili da tastiera (`tabindex="0"`).
+- **Gate.** `npm run verify:design-system` (`scripts/design-system.test.mjs`) legge `src/ds/tokens.css` + `components.css`; `ds:check` e `ds:contrast` proteggono il kit.
+
+<!-- ds-canonical:end (notes above are application-specific) -->

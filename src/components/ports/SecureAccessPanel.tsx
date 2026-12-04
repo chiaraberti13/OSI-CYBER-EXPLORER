@@ -57,7 +57,7 @@ export default function SecureAccessPanel({
       </div>
 
       {/* Segment Selector tabs */}
-      <div className="flex border-b border-slate-200 gap-1 overflow-x-auto pb-px select-none">
+      <div tabIndex={0} className="flex border-b border-slate-200 gap-1 overflow-x-auto pb-px select-none">
         <button
           id="subtab-eap"
           aria-pressed={secureSubTab === 'eap'}

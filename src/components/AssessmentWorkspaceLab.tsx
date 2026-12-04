@@ -332,6 +332,7 @@ export default function AssessmentWorkspaceLab() {
           </div>
           <pre
             aria-label={copy.reportTitle}
+            tabIndex={0}
             className="mt-4 max-h-[32rem] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-emerald-200 bg-white p-4 text-xs leading-relaxed text-slate-800"
           >
             {report}

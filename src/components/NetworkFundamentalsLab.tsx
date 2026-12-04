@@ -390,7 +390,7 @@ export default function NetworkFundamentalsLab() {
                 <Binary className="h-4 w-4 text-indigo-600" />
                 <h3 className="text-sm font-semibold text-slate-900">{labels.binary}</h3>
               </div>
-              <div className="mt-3 space-y-3 overflow-x-auto">
+              <div tabIndex={0} className="mt-3 space-y-3 overflow-x-auto">
                 <BinaryStrip octets={subnet.binaryAddress} prefix={subnet.prefix} />
                 <BinaryStrip octets={subnet.binaryMask} prefix={subnet.prefix} />
               </div>
@@ -549,7 +549,10 @@ export default function NetworkFundamentalsLab() {
             </article>
           ))}
         </div>
-        <pre className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300">
+        <pre
+          tabIndex={0}
+          className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300"
+        >
           <code>
             show ip interface brief{`\n`}show interfaces{`\n`}show interfaces counters errors{`\n`}show controllers
             ethernet-controller
@@ -573,7 +576,10 @@ export default function NetworkFundamentalsLab() {
             </article>
           ))}
         </div>
-        <pre className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300">
+        <pre
+          tabIndex={0}
+          className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300"
+        >
           <code>
             show mac address-table dynamic{`\n`}show mac address-table count{`\n`}show mac address-table aging-time
             {`\n`}show interfaces status
@@ -616,7 +622,10 @@ export default function NetworkFundamentalsLab() {
           {CLIENT_IP_COMMANDS.map((item) => (
             <article key={item.os} className="rounded-lg border border-slate-200 p-4">
               <h3 className="text-sm font-semibold text-slate-900">{item.os}</h3>
-              <pre className="mt-2 overflow-x-auto rounded-md bg-slate-950 p-3 text-[11px] leading-relaxed text-sky-300">
+              <pre
+                tabIndex={0}
+                className="mt-2 overflow-x-auto rounded-md bg-slate-950 p-3 text-[11px] leading-relaxed text-sky-300"
+              >
                 <code>{item.commands}</code>
               </pre>
               <p className="mt-3 text-xs leading-relaxed text-slate-600">

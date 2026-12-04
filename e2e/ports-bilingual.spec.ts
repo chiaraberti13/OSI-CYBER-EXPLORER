@@ -8,7 +8,7 @@ for (const width of [320, 1280]) {
     await page.goto('/#/ports');
     const cards = page.locator('[data-port-service]');
     for (const language of ['it', 'en'] as const) {
-      if (language === 'en') await page.getByRole('button', { name: 'English', exact: true }).click();
+      if (language === 'en') await page.getByRole('button', { name: /EN · English/ }).click();
       await expect(cards).toHaveCount(PORT_REGISTRY.length);
       const content = await cards.allTextContents();
       for (const [index, port] of PORT_REGISTRY.entries()) {

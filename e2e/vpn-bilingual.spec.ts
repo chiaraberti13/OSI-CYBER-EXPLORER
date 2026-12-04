@@ -10,7 +10,7 @@ for (const width of [320, 1280]) {
     await page.locator('#subtab-vpn').click();
     const panel = page.getByTestId('vpn-content');
     for (const language of ['it', 'en'] as const) {
-      if (language === 'en') await page.getByRole('button', { name: 'English', exact: true }).click();
+      if (language === 'en') await page.getByRole('button', { name: /EN · English/ }).click();
       await expect(panel).toContainText(VPN_CONTENT.overview[language]);
       for (const id of ['vpn-overview', 'ipsec-tunnel', 'ipsec-transport', 'dtls'] as const) {
         const method = VPN_CONTENT.modes[id];

@@ -559,7 +559,7 @@ export default function AutomationLab() {
             <p className="md:hidden mt-2 text-[11px] text-slate-400" role="note">
               {uiMessages(language).shared.horizontalScrollHint}
             </p>
-            <div className="mt-4 max-h-80 overflow-auto rounded-lg border border-slate-200">
+            <div tabIndex={0} className="mt-4 max-h-80 overflow-auto rounded-lg border border-slate-200">
               <table className="w-full min-w-[620px] text-left text-xs">
                 <thead className="sticky top-0 bg-slate-50 text-slate-500">
                   <tr>
@@ -677,7 +677,10 @@ export default function AutomationLab() {
         aria-labelledby="automation-examples-title"
       >
         <SectionTitle icon={GitBranch} title={t.examples} id="automation-examples-title" />
-        <pre className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300">
+        <pre
+          tabIndex={0}
+          className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300"
+        >
           <code>{AUTOMATION_EXAMPLES[language]}</code>
         </pre>
       </section>

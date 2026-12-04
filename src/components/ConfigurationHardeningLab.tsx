@@ -333,6 +333,7 @@ function CodeBlock({ lines, label, compact = false }: { lines: string[]; label: 
   return (
     <pre
       aria-label={label}
+      tabIndex={0}
       className={`overflow-x-auto rounded-lg bg-slate-950 text-slate-100 ${compact ? 'p-2.5 text-[10px]' : 'p-3 text-xs'} leading-relaxed`}
     >
       <code>{lines.join('\n')}</code>
