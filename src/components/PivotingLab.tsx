@@ -14,6 +14,7 @@ import {
   type PivotSession
 } from '../content/pivotingLab';
 import { useStore } from '../store';
+import { ShortLabel } from './ShortLabel';
 
 const UI = {
   it: {
@@ -278,7 +279,7 @@ export default function PivotingLab() {
               disabled={!scopeConfirmed || active}
               className="ds-btn ds-btn-primary"
             >
-              {copy.setup}
+              <ShortLabel text={copy.setup} />
             </button>
             <button
               type="button"
@@ -288,7 +289,7 @@ export default function PivotingLab() {
             >
               <span className="inline-flex items-center gap-2">
                 <TimerOff aria-hidden="true" className="h-4 w-4" />
-                {copy.advance}
+                <ShortLabel text={copy.advance} />
               </span>
             </button>
             <button type="button" onClick={teardown} disabled={!active} className="ds-btn ds-btn-danger">
@@ -335,7 +336,7 @@ export default function PivotingLab() {
           disabled={!active}
           className="ds-btn ds-btn-primary mt-3"
         >
-          {copy.run}
+          <ShortLabel text={copy.run} />
         </button>
         {!session && <p className="mt-3 text-sm text-slate-600">{copy.inactive}</p>}
         {result && (

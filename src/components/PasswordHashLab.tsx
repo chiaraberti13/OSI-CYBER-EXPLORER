@@ -10,6 +10,7 @@ import {
   type OnlineStrategy
 } from '../content/passwordHashLab';
 import { useStore } from '../store';
+import { ShortLabel } from './ShortLabel';
 
 const UI = {
   it: {
@@ -159,7 +160,9 @@ export default function PasswordHashLab() {
           <button type="button" aria-label={copy.reset} onClick={reset} className="ds-btn shrink-0">
             <span className="inline-flex items-center gap-2">
               <TimerReset aria-hidden="true" className="h-4 w-4" />
-              <span className="hidden sm:inline">{copy.reset}</span>
+              <span className="hidden sm:inline">
+                <ShortLabel text={copy.reset} />
+              </span>
             </span>
           </button>
         </div>
@@ -254,7 +257,7 @@ export default function PasswordHashLab() {
             }}
             className="ds-btn ds-btn-primary mt-4"
           >
-            {copy.runOnline}
+            <ShortLabel text={copy.runOnline} />
           </button>
           {onlineResult && (
             <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4" role="status" aria-live="polite">
@@ -302,7 +305,7 @@ export default function PasswordHashLab() {
             onClick={() => setOfflineResult(simulateOfflineCost(budget))}
             className="ds-btn ds-btn-primary mt-4"
           >
-            {copy.runOffline}
+            <ShortLabel text={copy.runOffline} />
           </button>
           {offlineResult && (
             <div className="mt-4 grid gap-3 md:grid-cols-2" aria-live="polite">

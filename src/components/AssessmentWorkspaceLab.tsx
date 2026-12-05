@@ -14,6 +14,7 @@ import {
   type OsHypothesis
 } from '../content/assessmentWorkspace';
 import { useStore } from '../store';
+import { ShortLabel } from './ShortLabel';
 
 const COPY = {
   it: {
@@ -219,15 +220,19 @@ export default function AssessmentWorkspaceLab() {
                   onClick={() => runPhase(phase.id)}
                   className="ds-btn ds-btn-primary shrink-0"
                 >
-                  {complete
-                    ? copy.loaded
-                    : unlocked
-                      ? phase.id === 'os-hypothesis'
-                        ? copy.evaluate
-                        : copy.load
-                      : scopeConfirmed
-                        ? copy.locked
-                        : copy.start}
+                  <ShortLabel
+                    text={
+                      complete
+                        ? copy.loaded
+                        : unlocked
+                          ? phase.id === 'os-hypothesis'
+                            ? copy.evaluate
+                            : copy.load
+                          : scopeConfirmed
+                            ? copy.locked
+                            : copy.start
+                    }
+                  />
                 </button>
               </div>
               {entries.length > 0 ? (

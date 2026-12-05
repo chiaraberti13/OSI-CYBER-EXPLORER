@@ -14,6 +14,7 @@ import {
   type WebLabState
 } from '../content/webApplicationLab';
 import { useStore } from '../store';
+import { ShortLabel } from './ShortLabel';
 
 const COPY = {
   it: {
@@ -181,7 +182,7 @@ export default function WebApplicationLab() {
               onClick={() => setState((s) => update(s, inspectWebFixture))}
               className={buttonClass}
             >
-              <Globe aria-hidden="true" className="h-4 w-4" /> {copy.recon}
+              <Globe aria-hidden="true" className="h-4 w-4" /> <ShortLabel text={copy.recon} />
             </button>
             <button
               type="button"
@@ -189,7 +190,7 @@ export default function WebApplicationLab() {
               onClick={() => setState((s) => update(s, discoverWebFixturePaths))}
               className={buttonClass}
             >
-              <Search aria-hidden="true" className="h-4 w-4" /> {copy.discover}
+              <Search aria-hidden="true" className="h-4 w-4" /> <ShortLabel text={copy.discover} />
             </button>
             <button
               type="button"
@@ -197,7 +198,7 @@ export default function WebApplicationLab() {
               onClick={() => setState((s) => update(s, submitFixtureLoginAttempt))}
               className={buttonClass}
             >
-              <Bug aria-hidden="true" className="h-4 w-4" /> {copy.login}
+              <Bug aria-hidden="true" className="h-4 w-4" /> <ShortLabel text={copy.login} />
             </button>
             <button
               type="button"
@@ -205,7 +206,7 @@ export default function WebApplicationLab() {
               onClick={() => setState((s) => update(s, inspectOtherFixtureProfile))}
               className={buttonClass}
             >
-              <ShieldAlert aria-hidden="true" className="h-4 w-4" /> {copy.profile}
+              <ShieldAlert aria-hidden="true" className="h-4 w-4" /> <ShortLabel text={copy.profile} />
             </button>
           </div>
           <p className="rounded-lg bg-slate-50 p-3 text-sm text-slate-700" role="status" aria-live="polite">
@@ -229,7 +230,7 @@ export default function WebApplicationLab() {
               onClick={() => setState((s) => applyWebFixtureRemediations(s))}
               className={`${buttonClass} ds-btn--block mt-3`}
             >
-              <CheckCircle2 aria-hidden="true" className="h-4 w-4" /> {copy.remediate}
+              <CheckCircle2 aria-hidden="true" className="h-4 w-4" /> <ShortLabel text={copy.remediate} />
             </button>
             <button
               type="button"
@@ -237,14 +238,14 @@ export default function WebApplicationLab() {
               onClick={() => setState((s) => runWebFixtureRegressions(s))}
               className={`${buttonClass} ds-btn--block mt-2`}
             >
-              <ClipboardCheck aria-hidden="true" className="h-4 w-4" /> {copy.runRegression}
+              <ClipboardCheck aria-hidden="true" className="h-4 w-4" /> <ShortLabel text={copy.runRegression} />
             </button>
             <button
               type="button"
               onClick={() => setState((s) => resetWebLab(s))}
               className={`${buttonClass} ds-btn--block mt-2`}
             >
-              <Trash2 aria-hidden="true" className="h-4 w-4" /> {copy.reset}
+              <Trash2 aria-hidden="true" className="h-4 w-4" /> <ShortLabel text={copy.reset} />
             </button>
           </div>
         </article>

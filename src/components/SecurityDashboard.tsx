@@ -1,6 +1,7 @@
 import { Shield, Cpu, Network, Radio, Zap, Swords, ArrowRight } from 'lucide-react';
 import { useStore } from '../store';
 import { useShallow } from 'zustand/react/shallow';
+import { ShortLabel } from './ShortLabel';
 
 export default function SecurityDashboard() {
   const { language, setActiveView } = useStore(
@@ -178,7 +179,7 @@ export default function SecurityDashboard() {
           </p>
         </div>
         <button onClick={() => setActiveView('attacklab')} className="ds-btn shrink-0">
-          {language === 'en' ? 'Open the Lab' : 'Apri il Laboratorio'}
+          <ShortLabel text={language === 'en' ? 'Open the Lab' : 'Apri il Laboratorio'} />
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>

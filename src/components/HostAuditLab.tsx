@@ -12,6 +12,7 @@ import {
   type AuditTransferDirection
 } from '../content/auditEvidenceLab';
 import { useStore } from '../store';
+import { ShortLabel } from './ShortLabel';
 
 const CATEGORY_ORDER: AuditCategory[] = ['network', 'system', 'accounts', 'sensitive-metadata'];
 
@@ -114,7 +115,9 @@ export default function HostAuditLab() {
           </div>
           <button type="button" onClick={reset} aria-label={copy.cleanup} className="ds-btn shrink-0">
             <Trash2 aria-hidden="true" className="h-4 w-4" />
-            <span className="hidden sm:inline">{copy.cleanup}</span>
+            <span className="hidden sm:inline">
+              <ShortLabel text={copy.cleanup} />
+            </span>
           </button>
         </div>
         <div className="mt-5 grid gap-3 md:grid-cols-2">
@@ -192,7 +195,7 @@ export default function HostAuditLab() {
               onClick={() => void collect()}
               className="ds-btn ds-btn-primary"
             >
-              {copy.collect}
+              <ShortLabel text={copy.collect} />
             </button>
             <button
               type="button"
@@ -200,7 +203,7 @@ export default function HostAuditLab() {
               onClick={() => void transfer()}
               className="ds-btn ds-btn-primary"
             >
-              {copy.transfer}
+              <ShortLabel text={copy.transfer} />
             </button>
           </div>
           {message && (
