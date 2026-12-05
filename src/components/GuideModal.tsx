@@ -89,23 +89,29 @@ export default function GuideModal({ isOpen, onClose, language }: GuideModalProp
       </button>
 
       {/* Cyberpunk Repository Banner */}
-      <div className="relative w-full h-44 md:h-52 rounded-lg overflow-hidden mb-6 border border-slate-100">
-        <img src={guideTerminalUrl} alt="" className="w-full h-full object-cover brightness-[0.75] contrast-[1.15]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/30 to-transparent flex items-end p-6">
-          <div>
-            <span
-              aria-hidden="true"
-              className="text-[9px] font-semibold uppercase text-indigo-400 tracking-[0.25em] block mb-1"
-            >
-              OSI_CYBER_LAB // SECURITY_REPOSITORY_MANUAL_v2.5
-            </span>
-            <h2 id={titleId} className="text-lg md:text-2xl font-semibold uppercase tracking-tight text-white">
-              {language === 'en' ? 'Laboratory Directory & Guide' : 'Manuale & Repository di Rete'}
-            </h2>
-            <p id={descriptionId} className="mt-1 text-xs md:text-sm text-slate-200">
-              {content.title}
-            </p>
-          </div>
+      <div className="relative mb-6 flex min-h-44 w-full items-end overflow-hidden rounded-lg border border-slate-100 md:min-h-52">
+        <img
+          src={guideTerminalUrl}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover brightness-[0.75] contrast-[1.15]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/60 to-transparent" />
+        <div className="relative min-w-0 p-5 pt-16 md:p-6">
+          <span
+            aria-hidden="true"
+            className="mb-1 block break-words text-xs font-semibold uppercase tracking-[0.12em] text-[#7dd3fc]"
+          >
+            OSI_CYBER_LAB // SECURITY_REPOSITORY_MANUAL_v2.5
+          </span>
+          <h2
+            id={titleId}
+            className="break-words text-lg font-semibold uppercase tracking-tight text-[#ffffff] md:text-2xl"
+          >
+            {language === 'en' ? 'Laboratory Directory & Guide' : 'Manuale & Repository di Rete'}
+          </h2>
+          <p id={descriptionId} className="mt-1 text-sm text-[#e2e8f0] md:text-sm">
+            {content.title}
+          </p>
         </div>
       </div>
 
@@ -119,7 +125,7 @@ export default function GuideModal({ isOpen, onClose, language }: GuideModalProp
               <h3 className="font-semibold text-slate-900 text-sm md:text-base uppercase mb-0.5 md:mb-1">
                 {step.title}
               </h3>
-              <p className="text-slate-500 text-xs md:text-base leading-relaxed">{step.desc}</p>
+              <p className="text-slate-500 text-sm md:text-base leading-relaxed">{step.desc}</p>
             </div>
           </div>
         ))}

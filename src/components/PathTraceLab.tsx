@@ -129,7 +129,7 @@ export default function PathTraceLab() {
             {heading}
           </h3>
           <span
-            className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide ${result.delivered ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}`}
+            className={`rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide ${result.delivered ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}`}
           >
             {result.delivered ? t.delivered : t.dropped}
           </span>
@@ -143,7 +143,7 @@ export default function PathTraceLab() {
               <li key={`${step.kind}-${index}`} className={`rounded-lg border p-3 ${style.row}`}>
                 <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                   <span
-                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${style.badge}`}
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${style.badge}`}
                   >
                     {index + 1}
                   </span>
@@ -151,9 +151,9 @@ export default function PathTraceLab() {
                   <span className="text-xs font-semibold text-slate-900">{step.title[language]}</span>
                   <code className="eyebrow min-w-0">{step.device}</code>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">{step.detail[language]}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.detail[language]}</p>
                 {step.evidence ? (
-                  <p className="mt-2 text-[11px] text-slate-500">
+                  <p className="mt-2 text-sm text-slate-500">
                     <span className="eyebrow">{t.evidence}</span>{' '}
                     <code className="text-indigo-700">{step.evidence}</code>
                   </p>
@@ -164,12 +164,12 @@ export default function PathTraceLab() {
         </ol>
 
         {result.dropReason ? (
-          <p className="mt-3 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs font-medium leading-relaxed text-rose-900">
+          <p className="mt-3 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm font-medium leading-relaxed text-rose-900">
             {result.dropReason[language]}
           </p>
         ) : null}
         {result.layer2Only ? (
-          <p className="mt-3 rounded-lg border border-sky-100 bg-sky-50 p-3 text-xs leading-relaxed text-sky-900">
+          <p className="mt-3 rounded-lg border border-sky-100 bg-sky-50 p-3 text-sm leading-relaxed text-sky-900">
             {t.l2note}
           </p>
         ) : null}
@@ -179,7 +179,7 @@ export default function PathTraceLab() {
 
   return (
     <div className="space-y-6">
-      <header className="rounded-xl border border-slate-200 bg-white p-6 md:p-8">
+      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         <div className="flex items-start gap-4">
           <div className="rounded-xl bg-indigo-50 p-3 text-indigo-700">
             <Split className="h-6 w-6" aria-hidden="true" />
@@ -201,7 +201,7 @@ export default function PathTraceLab() {
           <div className="rounded-lg border border-slate-200 p-3">
             <p className="eyebrow">VLAN 10 · 20</p>
             {TOPO_HOSTS.filter((host) => host.device === 'sw-access').map((host) => (
-              <p key={host.id} className="mt-1 font-mono text-[11px] text-slate-700">
+              <p key={host.id} className="mt-1 font-mono text-sm text-slate-700">
                 {host.name} {host.ip}
               </p>
             ))}
@@ -209,7 +209,7 @@ export default function PathTraceLab() {
           <ArrowRight className="hidden h-4 w-4 justify-self-center text-slate-300 lg:block" aria-hidden="true" />
           <div className="rounded-lg border border-slate-200 p-3">
             <p className="eyebrow">SW-ACCESS</p>
-            <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
+            <p className="mt-1 text-sm leading-relaxed text-slate-600">
               {language === 'it' ? 'Trunk' : 'Trunk'} {TOPO_LINKS.accessTrunk.port} · native{' '}
               {TOPO_LINKS.accessTrunk.nativeVlan}
             </p>
@@ -218,7 +218,7 @@ export default function PathTraceLab() {
           <div className="rounded-lg border border-indigo-200 bg-indigo-50/50 p-3">
             <p className="eyebrow">SW-CORE</p>
             {TOPO_VLANS.map((vlan) => (
-              <p key={vlan.id} className="mt-1 font-mono text-[11px] text-indigo-900">
+              <p key={vlan.id} className="mt-1 font-mono text-sm text-indigo-900">
                 SVI {vlan.id} {vlan.gateway}
               </p>
             ))}
@@ -226,8 +226,8 @@ export default function PathTraceLab() {
           <ArrowRight className="hidden h-4 w-4 justify-self-center text-slate-300 lg:block" aria-hidden="true" />
           <div className="rounded-lg border border-slate-200 p-3">
             <p className="eyebrow">R-EDGE</p>
-            <p className="mt-1 font-mono text-[11px] text-slate-700">{TOPO_LINKS.edgeOutside.ip}</p>
-            <p className="mt-1 text-[11px] text-slate-500">NAT overload → {TOPO_INTERNET.ip}</p>
+            <p className="mt-1 font-mono text-sm text-slate-700">{TOPO_LINKS.edgeOutside.ip}</p>
+            <p className="mt-1 text-sm text-slate-500">NAT overload → {TOPO_INTERNET.ip}</p>
           </div>
         </div>
       </section>
@@ -325,7 +325,7 @@ export default function PathTraceLab() {
           <summary className="cursor-pointer p-3 text-xs font-semibold text-slate-700">{t.aclRef}</summary>
           <pre
             tabIndex={0}
-            className="overflow-x-auto border-t border-slate-200 p-3 text-[11px] leading-relaxed text-slate-700"
+            className="overflow-x-auto border-t border-slate-200 p-3 text-sm leading-relaxed text-slate-700"
           >
             <code>{TOPO_ACL_TEXT.join('\n')}</code>
           </pre>
@@ -337,7 +337,7 @@ export default function PathTraceLab() {
         role="status"
       >
         <p className="text-sm font-semibold text-slate-900">{trip.asymmetric ? t.asymmetric : t.symmetric}</p>
-        <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{trip.note[language]}</p>
+        <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{trip.note[language]}</p>
       </div>
 
       <div className="grid gap-5 xl:grid-cols-2">

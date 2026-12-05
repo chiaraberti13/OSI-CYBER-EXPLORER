@@ -276,7 +276,7 @@ export default function IpServicesLab() {
 
   return (
     <div className="space-y-8">
-      <header className="rounded-xl border border-slate-200 bg-white p-6 md:p-8">
+      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         <p className="eyebrow">CCNA 4.1 · 4.2 · 4.3 · 4.4 · 4.5 · 4.6 · 4.7 · 4.8 · 4.9</p>
         <h1 className="mt-2 text-2xl font-semibold text-slate-900">{t.title}</h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{t.subtitle}</p>
@@ -287,15 +287,15 @@ export default function IpServicesLab() {
         <ol className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
           {DHCP_STEPS.map((step, index) => (
             <li key={step.acronym} className="rounded-lg border border-slate-200 p-4">
-              <span className="font-mono text-[10px] text-indigo-600">
+              <span className="font-mono text-xs text-indigo-600">
                 {index + 1} · {step.direction}
               </span>
               <h3 className="mt-2 text-sm font-semibold text-slate-900">{step.acronym}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">{step.detail[language]}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.detail[language]}</p>
             </li>
           ))}
         </ol>
-        <p className="mt-4 rounded-lg border border-sky-100 bg-sky-50 p-3 text-xs leading-relaxed text-sky-900">
+        <p className="mt-4 rounded-lg border border-sky-100 bg-sky-50 p-3 text-sm leading-relaxed text-sky-900">
           {t.relay}
         </p>
       </section>
@@ -304,12 +304,12 @@ export default function IpServicesLab() {
 
       <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6" aria-labelledby="dns-title">
         <SectionTitle icon={Database} title={t.dns} id="dns-title" />
-        <p className="mt-3 text-xs leading-relaxed text-slate-600">{t.dnsFlow}</p>
+        <p className="mt-3 text-sm leading-relaxed text-slate-600">{t.dnsFlow}</p>
         <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {DNS_RECORDS.map((record) => (
             <article key={record.type} className="rounded-lg border border-slate-200 p-3">
               <h3 className="font-mono text-sm font-semibold text-indigo-700">{record.type}</h3>
-              <p className="mt-1.5 text-xs text-slate-600">{record.purpose[language]}</p>
+              <p className="mt-1.5 text-sm text-slate-600">{record.purpose[language]}</p>
             </article>
           ))}
         </div>
@@ -317,7 +317,7 @@ export default function IpServicesLab() {
 
       <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6" aria-labelledby="client-roles-title">
         <SectionTitle icon={Database} title={t.clientRoles} id="client-roles-title" />
-        <p className="mt-3 max-w-4xl text-xs leading-relaxed text-slate-600">{t.clientRolesNote}</p>
+        <p className="mt-3 max-w-4xl text-sm leading-relaxed text-slate-600">{t.clientRolesNote}</p>
         <div className="mt-4">
           <ResponsiveTable
             rows={CLIENT_SERVICE_ROLES}
@@ -377,13 +377,13 @@ export default function IpServicesLab() {
           </div>
         </div>
         <div className="mt-4 rounded-lg border border-indigo-100 bg-indigo-50/60 p-3" aria-live="polite">
-          <p className="text-xs font-semibold text-indigo-900">{t.translation}</p>
+          <p className="text-sm font-semibold text-indigo-900">{t.translation}</p>
           {'failure' in natAddress ? (
-            <p className="mt-1 text-xs text-rose-800" role="status">
+            <p className="mt-1 text-sm text-rose-800" role="status">
               {t.natFailure[natAddress.failure as keyof typeof t.natFailure] ?? t.noTranslation}
             </p>
           ) : (
-            <p className="mt-1 font-mono text-xs text-slate-800">
+            <p className="mt-1 font-mono text-sm text-slate-800">
               {natAddress.insideLocal} → {natAddress.insideGlobal}
             </p>
           )}
@@ -448,21 +448,21 @@ export default function IpServicesLab() {
         ) : (
           <dl className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <div className="rounded-lg bg-slate-50 p-3">
-              <dt className="text-[10px] uppercase text-slate-400">{t.localTuple}</dt>
+              <dt className="text-xs uppercase text-slate-400">{t.localTuple}</dt>
               <dd className="mt-1 font-mono text-sm">{pat.value?.insideLocal}</dd>
             </div>
             <div className="rounded-lg bg-slate-50 p-3">
-              <dt className="text-[10px] uppercase text-slate-400">{t.globalTuple}</dt>
+              <dt className="text-xs uppercase text-slate-400">{t.globalTuple}</dt>
               <dd className="mt-1 font-mono text-sm">{pat.value?.insideGlobal}</dd>
             </div>
             <div className="rounded-lg bg-slate-50 p-3">
-              <dt className="text-[10px] uppercase text-slate-400">{t.portRange}</dt>
+              <dt className="text-xs uppercase text-slate-400">{t.portRange}</dt>
               <dd className="mt-1 font-mono text-sm">
                 {pat.value ? `${pat.value.portRange[0]}-${pat.value.portRange[1]}` : '—'}
               </dd>
             </div>
             <div className="rounded-lg bg-slate-50 p-3">
-              <dt className="text-[10px] uppercase text-slate-400">{t.preserved}</dt>
+              <dt className="text-xs uppercase text-slate-400">{t.preserved}</dt>
               <dd className="mt-1 text-sm font-semibold">
                 {pat.value?.preservedPort ? (
                   <Check className="h-4 w-4" aria-label={language === 'it' ? 'Sì' : 'Yes'} role="img" />
@@ -473,7 +473,7 @@ export default function IpServicesLab() {
             </div>
           </dl>
         )}
-        <p className="mt-4 text-xs leading-relaxed text-slate-600">{t.natNote}</p>
+        <p className="mt-4 text-sm leading-relaxed text-slate-600">{t.natNote}</p>
       </section>
 
       <section className="grid gap-6 xl:grid-cols-2">
@@ -504,7 +504,7 @@ export default function IpServicesLab() {
               </span>
             </div>
           ) : (
-            <p id={ntpErrorId} className="mt-4 text-xs text-rose-700" role="alert">
+            <p id={ntpErrorId} className="mt-4 text-sm text-rose-700" role="alert">
               {t.invalidTime}
             </p>
           )}
@@ -546,7 +546,7 @@ export default function IpServicesLab() {
           >
             {syslogSent ? t.forwarded : t.discarded}
           </p>
-          <p className="mt-3 text-xs leading-relaxed text-slate-600">{t.syslogRule}</p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">{t.syslogRule}</p>
         </article>
       </section>
 
@@ -611,13 +611,13 @@ export default function IpServicesLab() {
                   <dd className="font-mono">{ntpStatus.selectedSource ?? '—'}</dd>
                 </div>
               </dl>
-              <p className="mt-2 text-xs">{ntpStatus.servesClients ? t.ntpServes : t.ntpDoesNotServe}</p>
+              <p className="mt-2 text-sm">{ntpStatus.servesClients ? t.ntpServes : t.ntpDoesNotServe}</p>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-slate-600">{t.ntpTimestampImpact}</p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">{t.ntpTimestampImpact}</p>
           </div>
           <pre
             tabIndex={0}
-            className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300"
+            className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-sm leading-relaxed text-emerald-300"
           >
             <code>{NTP_CONFIG[language]}</code>
           </pre>
@@ -633,7 +633,7 @@ export default function IpServicesLab() {
           {SERVICE_CONCEPTS.map((item) => (
             <article key={item.title} className="rounded-lg border border-slate-200 p-4">
               <h3 className="text-sm font-semibold text-slate-900">{item.title}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.detail[language]}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.detail[language]}</p>
             </article>
           ))}
         </div>
@@ -654,16 +654,16 @@ export default function IpServicesLab() {
             />
           </label>
           <div className="rounded-lg bg-indigo-50 px-4 py-3">
-            <p className="text-[10px] uppercase text-indigo-500">{t.qosName}</p>
+            <p className="text-sm uppercase text-indigo-500">{t.qosName}</p>
             <p className="mt-1 font-mono text-sm font-semibold text-indigo-800">{dscpLabel}</p>
           </div>
         </div>
-        <p className="mt-4 text-xs leading-relaxed text-slate-600">{t.qosText}</p>
+        <p className="mt-4 text-sm leading-relaxed text-slate-600">{t.qosText}</p>
         <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {QOS_MECHANISMS.map((item) => (
             <article key={item.title} className="rounded-lg border border-slate-200 p-3">
               <h3 className="text-xs font-semibold text-slate-900">{item.title}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{item.detail[language]}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{item.detail[language]}</p>
             </article>
           ))}
         </div>
@@ -699,7 +699,7 @@ export default function IpServicesLab() {
               {
                 id: 'verify',
                 header: t.verify,
-                cell: (row) => <code className="text-[11px] text-slate-700">{row.verify}</code>
+                cell: (row) => <code className="text-xs text-slate-700">{row.verify}</code>
               }
             ]}
           />
@@ -711,17 +711,17 @@ export default function IpServicesLab() {
         aria-labelledby="services-config-title"
       >
         <SectionTitle icon={Terminal} title={t.config} id="services-config-title" />
-        <p className="mt-3 text-xs leading-relaxed text-slate-600">{t.configNote}</p>
+        <p className="mt-3 text-sm leading-relaxed text-slate-600">{t.configNote}</p>
         <div className="mt-4 grid gap-4 xl:grid-cols-2">
           <pre
             tabIndex={0}
-            className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300"
+            className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-sm leading-relaxed text-emerald-300"
           >
             <code>{DHCP_NAT_CONFIG[language]}</code>
           </pre>
           <pre
             tabIndex={0}
-            className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-sky-300"
+            className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-sm leading-relaxed text-sky-300"
           >
             <code>{MANAGEMENT_CONFIG}</code>
           </pre>

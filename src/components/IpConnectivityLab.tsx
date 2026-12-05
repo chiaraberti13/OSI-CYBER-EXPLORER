@@ -222,7 +222,7 @@ export default function IpConnectivityLab() {
 
   return (
     <div className="space-y-8">
-      <header className="rounded-xl border border-slate-200 bg-white p-6 md:p-8">
+      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         <p className="eyebrow">CCNA 3.1 · 3.2 · 3.3 · 3.4 · 3.5</p>
         <h1 className="mt-2 text-2xl font-semibold text-slate-900">{t.title}</h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{t.subtitle}</p>
@@ -230,10 +230,10 @@ export default function IpConnectivityLab() {
 
       <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6" aria-labelledby="route-read-title">
         <SectionTitle icon={Route} title={t.readTable} id="route-read-title" />
-        <p className="mt-3 max-w-4xl text-xs leading-relaxed text-slate-600">{t.readTableNote}</p>
+        <p className="mt-3 max-w-4xl text-sm leading-relaxed text-slate-600">{t.readTableNote}</p>
         <pre
           tabIndex={0}
-          className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300"
+          className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-sm leading-relaxed text-emerald-300"
         >
           <code>{ROUTE_TABLE_OUTPUT}</code>
         </pre>
@@ -249,7 +249,7 @@ export default function IpConnectivityLab() {
                 id: 'token',
                 header: t.legend,
                 heading: true,
-                cell: (item) => <code className="text-[11px] font-semibold text-indigo-700">{item.token}</code>
+                cell: (item) => <code className="text-xs font-semibold text-indigo-700">{item.token}</code>
               },
               { id: 'detail', header: t.legendDetail, cell: (item) => item.detail[language] }
             ]}
@@ -281,7 +281,7 @@ export default function IpConnectivityLab() {
           </p>
         ) : (
           <>
-            <p className="lg:hidden mt-2 text-[11px] text-slate-400" role="note">
+            <p className="lg:hidden mt-2 text-sm text-slate-400" role="note">
               {uiMessages(language).shared.horizontalScrollHint}
             </p>
             <div tabIndex={0} className="mt-5 overflow-x-auto">
@@ -328,11 +328,11 @@ export default function IpConnectivityLab() {
         <div className="mt-5 grid gap-4 lg:grid-cols-2">
           <article className="rounded-lg border border-indigo-100 bg-indigo-50/50 p-4">
             <h3 className="text-sm font-semibold text-indigo-900">{t.logic}</h3>
-            <p className="mt-2 text-xs leading-relaxed text-indigo-900/80">{t.logicText}</p>
+            <p className="mt-2 text-sm leading-relaxed text-indigo-900/80">{t.logicText}</p>
           </article>
           <article className="rounded-lg border border-sky-100 bg-sky-50/50 p-4">
             <h3 className="text-sm font-semibold text-sky-900">{t.fib}</h3>
-            <p className="mt-2 text-xs leading-relaxed text-sky-900/80">{t.fibText}</p>
+            <p className="mt-2 text-sm leading-relaxed text-sky-900/80">{t.fibText}</p>
           </article>
         </div>
       </section>
@@ -367,7 +367,7 @@ export default function IpConnectivityLab() {
             <p className="mt-4 text-sm font-semibold text-indigo-700">
               {t.result}: {ospfCost ?? '—'}
             </p>
-            <p className="mt-2 text-xs leading-relaxed text-slate-600">{t.costNote}</p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">{t.costNote}</p>
           </article>
           <article className="rounded-lg border border-slate-200 p-4">
             <h3 className="text-sm font-semibold text-slate-900">{t.election}</h3>
@@ -407,25 +407,25 @@ export default function IpConnectivityLab() {
               </span>
             </div>
             {election.preemptionBlocked ? (
-              <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
+              <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
                 {t.blocked}
               </p>
             ) : null}
             {election.promotedBdr ? (
-              <p className="mt-3 rounded-lg border border-sky-100 bg-sky-50 p-3 text-xs leading-relaxed text-sky-900">
+              <p className="mt-3 rounded-lg border border-sky-100 bg-sky-50 p-3 text-sm leading-relaxed text-sky-900">
                 {t.promoted}
               </p>
             ) : null}
-            <p className="mt-3 text-xs leading-relaxed text-slate-600">{t.electionNote}</p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">{t.electionNote}</p>
           </article>
         </div>
         <h3 className="mt-6 text-sm font-semibold text-slate-900">{t.states}</h3>
         <ol className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
           {OSPF_STATES.map((item, index) => (
             <li key={item.state} className="rounded-lg border border-slate-200 p-3">
-              <span className="font-mono text-[10px] text-indigo-600">{index + 1}</span>
+              <span className="font-mono text-xs text-indigo-600">{index + 1}</span>
               <h4 className="mt-1 text-xs font-semibold text-slate-900">{item.state}</h4>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{item.detail[language]}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{item.detail[language]}</p>
             </li>
           ))}
         </ol>
@@ -448,12 +448,12 @@ export default function IpConnectivityLab() {
             ]}
           />
         </div>
-        <p className="mt-4 rounded-lg border border-sky-100 bg-sky-50 p-3 text-xs leading-relaxed text-sky-900">
+        <p className="mt-4 rounded-lg border border-sky-100 bg-sky-50 p-3 text-sm leading-relaxed text-sky-900">
           {t.fhrpNote}
         </p>
         <pre
           tabIndex={0}
-          className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300"
+          className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-sm leading-relaxed text-emerald-300"
         >
           <code>
             show standby brief{`\n`}show vrrp brief{`\n`}show track
@@ -491,7 +491,7 @@ export default function IpConnectivityLab() {
               {
                 id: 'evidence',
                 header: t.evidence,
-                cell: (item) => <code className="text-[11px] text-indigo-700">{item.evidence}</code>
+                cell: (item) => <code className="text-xs text-indigo-700">{item.evidence}</code>
               }
             ]}
           />
@@ -533,7 +533,7 @@ export default function IpConnectivityLab() {
             {ipv6Result.administrativeDistance}]
           </p>
           <p className="mt-2 text-sm text-slate-700">{ipv6Result.backupActive ? t.ipv6Backup : t.ipv6Primary}</p>
-          <p className="mt-2 text-xs leading-relaxed text-slate-600">{t.ipv6Verification}</p>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">{t.ipv6Verification}</p>
         </div>
       </section>
 
@@ -542,17 +542,17 @@ export default function IpConnectivityLab() {
         aria-labelledby="routing-config-title"
       >
         <SectionTitle icon={Gauge} title={t.config} id="routing-config-title" />
-        <p className="mt-3 text-xs leading-relaxed text-slate-600">{t.configNote}</p>
+        <p className="mt-3 text-sm leading-relaxed text-slate-600">{t.configNote}</p>
         <div className="mt-4 grid gap-4 xl:grid-cols-2">
           <pre
             tabIndex={0}
-            className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300"
+            className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-sm leading-relaxed text-emerald-300"
           >
             <code>{STATIC_CONFIG[language]}</code>
           </pre>
           <pre
             tabIndex={0}
-            className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-sky-300"
+            className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-sm leading-relaxed text-sky-300"
           >
             <code>{OSPF_CONFIG}</code>
           </pre>

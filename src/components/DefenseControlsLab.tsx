@@ -34,7 +34,7 @@ export default function DefenseControlsLab() {
 
   return (
     <div className="space-y-6">
-      <header className="rounded-xl border border-slate-200 bg-white p-6 md:p-8">
+      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         <div className="flex items-start gap-4">
           <div className="rounded-xl bg-emerald-50 p-3 text-emerald-700">
             <ShieldCheck className="h-6 w-6" aria-hidden="true" />
@@ -64,7 +64,7 @@ export default function DefenseControlsLab() {
         ].map((item) => (
           <div key={item.en} className="rounded-xl border border-slate-200 bg-white p-4">
             <p className="text-2xl font-semibold text-slate-900">{item.v}</p>
-            <p className="text-xs text-slate-500">{item[language]}</p>
+            <p className="text-sm text-slate-500">{item[language]}</p>
           </div>
         ))}
       </section>
@@ -127,7 +127,7 @@ export default function DefenseControlsLab() {
           >
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-600">
+                <p className="text-sm font-semibold uppercase tracking-wider text-emerald-600">
                   {control.planes.join(' · ')}
                 </p>
                 <h3 className="mt-1 text-base font-semibold text-slate-900">{control.name[language]}</h3>
@@ -136,7 +136,7 @@ export default function DefenseControlsLab() {
                 {control.functions.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-semibold text-emerald-800"
+                    className="rounded-full bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-800"
                   >
                     {FUNCTION_LABELS[item][language]}
                   </span>
@@ -169,7 +169,7 @@ export default function DefenseControlsLab() {
                 tone="orange"
               />
             </div>
-            <div className="mt-3 border-t border-slate-100 pt-3 text-[10px] text-slate-500">
+            <div className="mt-3 border-t border-slate-100 pt-3 text-xs text-slate-500">
               <p>
                 {uiMessages(language).shared.domains}:{' '}
                 {control.domains.map((id) => DOMAIN_BY_ID.get(id)?.title[language]).join(' · ')}
@@ -205,11 +205,11 @@ function Info({
 }) {
   return (
     <div className={`rounded-lg border p-3 ${TONES[tone]}`}>
-      <h4 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider">
+      <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider">
         <Icon className="h-3.5 w-3.5" aria-hidden="true" />
         {label}
       </h4>
-      <p className="mt-2 text-xs leading-relaxed">{text}</p>
+      <p className="mt-2 text-sm leading-relaxed">{text}</p>
     </div>
   );
 }

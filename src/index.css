@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './ds/tokens.css';
 @import './ds/components.css' layer(components);
+@import './ds/content.css';
 
 @theme {
   /* Product design tokens — approved "OSI Cyber Explorer v2" visual system.
@@ -477,21 +478,23 @@ body {
 
 .manual-support-copy {
   max-inline-size: var(--manual-reading-measure);
-  font-size: 0.875rem;
+  font-size: 14px;
   line-height: 1.5rem;
 }
 
 /* UX-08: WCAG 2.2 target-size and readability floor. Native controls are the
    primary touch surface throughout the labs; flex links are card/menu targets,
    while inline links keep the WCAG exception for links inside running text. */
-button,
-select,
-textarea,
-input:not([type='checkbox']):not([type='radio']),
-a[href].flex,
-a[href].inline-flex {
-  min-block-size: 44px;
-  min-inline-size: 44px;
+@layer base {
+  button,
+  select,
+  textarea,
+  input:not([type='checkbox']):not([type='radio']),
+  a[href].flex,
+  a[href].inline-flex {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
 }
 
 /* Legacy micro-labels were repeated across the educational cards. Preserve their
@@ -501,7 +504,7 @@ a[href].inline-flex {
 .text-\[9px\],
 .text-\[10px\],
 .text-\[11px\] {
-  font-size: 0.75rem;
+  font-size: 12px;
   line-height: 1rem;
 }
 

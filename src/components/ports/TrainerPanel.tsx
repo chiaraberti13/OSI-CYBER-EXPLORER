@@ -57,7 +57,7 @@ export default function TrainerPanel({
                 className="ds-btn ds-btn-link"
               >
                 <RefreshCw className="w-3.5 h-3.5 animate-spin-hover" />
-                <span className="text-[10px] font-bold uppercase tracking-wide font-mono">
+                <span className="text-xs font-bold uppercase tracking-wide font-mono">
                   {language === 'en' ? 'Shuffle Deck' : 'Mischia'}
                 </span>
               </button>
@@ -97,7 +97,7 @@ export default function TrainerPanel({
                       </div>
                     </div>
 
-                    <div className="text-center text-[10px] text-indigo-200 uppercase font-semibold tracking-wider bg-indigo-800/20 py-1 rounded-lg">
+                    <div className="text-center text-xs text-indigo-200 uppercase font-semibold tracking-wider bg-indigo-800/20 py-1 rounded-lg">
                       {language === 'en' ? 'Click / Tap to reveal details' : 'Clicca / Tocca per girare'}
                     </div>
                   </motion.div>
@@ -117,18 +117,18 @@ export default function TrainerPanel({
                           <span className="px-2.5 py-1 bg-indigo-600 text-white font-mono font-semibold text-xs rounded-lg select-all">
                             Port {flashcardsList[currentFlashcardIdx]?.ports.join(' / ')}
                           </span>
-                          <span className="px-2 py-0.5 bg-indigo-50 border border-indigo-100 text-indigo-700 font-mono text-[10px] uppercase font-bold rounded-lg">
+                          <span className="px-2 py-0.5 bg-indigo-50 border border-indigo-100 text-indigo-700 font-mono text-xs uppercase font-bold rounded-lg">
                             {flashcardsList[currentFlashcardIdx]?.transports.join(' / ')}
                           </span>
                         </span>
 
                         <span className="flex items-center gap-1">
                           {flashcardsList[currentFlashcardIdx]?.isSecure ? (
-                            <span className="text-[9px] font-semibold text-emerald-600 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-lg uppercase">
+                            <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-lg uppercase">
                               {language === 'en' ? 'Secure' : 'Sicuro'}
                             </span>
                           ) : (
-                            <span className="text-[9px] font-semibold text-amber-600 bg-amber-50 border border-amber-100 px-2 py-0.5 rounded-lg uppercase">
+                            <span className="text-xs font-semibold text-amber-600 bg-amber-50 border border-amber-100 px-2 py-0.5 rounded-lg uppercase">
                               {language === 'en' ? 'Insecure' : 'Insicuro'}
                             </span>
                           )}
@@ -137,22 +137,22 @@ export default function TrainerPanel({
 
                       <div className="space-y-2 text-left">
                         <div>
-                          <h2 className="text-[9px] font-semibold text-slate-400 uppercase tracking-wider block">
+                          <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
                             {language === 'en' ? 'Service Name' : 'Nome Servizio'}
                           </h2>
-                          <p className="text-xs font-semibold text-slate-800 leading-tight">
+                          <p className="text-sm font-semibold text-slate-800 leading-tight">
                             {flashcardsList[currentFlashcardIdx]?.service} &bull;{' '}
-                            <span className="text-slate-400 text-[11px] font-medium font-sans">
+                            <span className="text-slate-400 text-xs font-medium font-sans">
                               {flashcardsList[currentFlashcardIdx]?.name}
                             </span>
                           </p>
                         </div>
 
                         <div>
-                          <h2 className="text-[9px] font-semibold text-slate-400 uppercase tracking-wider block">
+                          <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
                             {language === 'en' ? 'Base Description' : 'Descrizione di Base'}
                           </h2>
-                          <p className="text-[11px] text-slate-600 leading-normal font-semibold">
+                          <p className="text-sm text-slate-600 leading-normal font-semibold">
                             {flashcardsList[currentFlashcardIdx]?.description[language]}
                           </p>
                         </div>
@@ -175,7 +175,7 @@ export default function TrainerPanel({
                       </div>
                     </div>
 
-                    <div className="text-center text-[9px] text-slate-300 font-bold uppercase tracking-wider mt-2 border-t border-slate-50 pt-1.5">
+                    <div className="text-center text-xs text-slate-300 font-bold uppercase tracking-wider mt-2 border-t border-slate-50 pt-1.5">
                       {language === 'en' ? 'Click / Tap card to flip back' : 'Clicca / Tocca per girare di nuovo'}
                     </div>
                   </motion.div>

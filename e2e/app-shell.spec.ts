@@ -292,23 +292,30 @@ test.describe('WCAG reflow and touch targets', () => {
     // Chromium can expose a declared 44 px box as 43.99994 because of device-scale
     // floating-point conversion; normalising to 0.01 CSS px absorbs that transport
     // noise without accepting a genuine 43.99 px target.
-    const meetsTarget = async (control: ReturnType<Page['getByRole']>) => {
+    // The shared header keeps one 36 px outer height for every control and the brand mark
+    // (segmented buttons are 32 px inside); WCAG 2.2 AA 2.5.8 requires 24 px. Everything
+    // else keeps the 44 px target.
+    const HEADER_MIN = 32;
+    const meetsTarget = async (control: ReturnType<Page['getByRole']>, min = 44) => {
       await expect(control).toBeVisible();
       const box = await control.boundingBox();
       expect(box, 'control must have a measurable box').not.toBeNull();
-      expect(Math.round(box!.width * 100) / 100).toBeGreaterThanOrEqual(44);
-      expect(Math.round(box!.height * 100) / 100).toBeGreaterThanOrEqual(44);
+      expect(Math.round(box!.width * 100) / 100).toBeGreaterThanOrEqual(min);
+      expect(Math.round(box!.height * 100) / 100).toBeGreaterThanOrEqual(min);
     };
 
     // IA-13: on mobile the fixed top bar carries the language selector, the theme selector
     // and the hamburger (always the rightmost control). Search and guide move into the drawer
     // (checked below) so the bar stays within 320 px; copy-link is a desktop-only convenience.
-    const topBarControls = [
+    const headerControls = [
       page.getByRole('button', { name: 'Apri il menu' }),
       page.getByRole('button', { name: /IT · Italiano/ }),
       page.getByRole('button', { name: /EN · English/ }),
       page.getByRole('button', { name: 'Modalità chiara' }),
-      page.getByRole('button', { name: 'Modalità scura' }),
+      page.getByRole('button', { name: 'Modalità scura' })
+    ];
+    for (const control of headerControls) await meetsTarget(control, HEADER_MIN);
+    const topBarControls = [
       page.getByRole('button', { name: 'Velocità 0.5x' }),
       page.getByRole('button', { name: 'Velocità 1x' }),
       page.getByRole('button', { name: 'Velocità 2x' }),
@@ -320,17 +327,20 @@ test.describe('WCAG reflow and touch targets', () => {
 
     const undersizedControls = await page
       .locator('button:visible, select:visible, textarea:visible, input:visible')
-      .evaluateAll((controls) =>
-        controls.flatMap((control) => {
-          const rect = control.getBoundingClientRect();
-          const width = Math.round(rect.width * 100) / 100;
-          const height = Math.round(rect.height * 100) / 100;
-          return width < 44 || height < 44
-            ? [
-                `${control.tagName.toLowerCase()}[${control.getAttribute('aria-label') ?? control.textContent?.trim() ?? ''}]: ${width}×${height}`
-              ]
-            : [];
-        })
+      .evaluateAll(
+        (controls, headerMin) =>
+          controls.flatMap((control) => {
+            const rect = control.getBoundingClientRect();
+            const width = Math.round(rect.width * 100) / 100;
+            const height = Math.round(rect.height * 100) / 100;
+            const min = control.closest('.ds-header') ? headerMin : 44;
+            return width < min || height < min
+              ? [
+                  `${control.tagName.toLowerCase()}[${control.getAttribute('aria-label') ?? control.textContent?.trim() ?? ''}]: ${width}×${height}`
+                ]
+              : [];
+          }),
+        HEADER_MIN
       );
     expect(undersizedControls).toEqual([]);
 

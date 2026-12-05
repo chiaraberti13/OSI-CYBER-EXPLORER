@@ -39,7 +39,7 @@ export default function SecureAccessPanel({
           <Lock className="w-64 h-64" />
         </div>
         <div className="max-w-2xl relative z-10 space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/20 text-emerald-300 rounded-full text-[10px] font-bold uppercase tracking-wider border border-emerald-500/30">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/20 text-emerald-300 rounded-full text-xs font-bold uppercase tracking-wider border border-emerald-500/30">
             <Lock className="w-3 h-3" />
             {language === 'en' ? 'Enterprise Access Integrity' : 'Integrità degli Accessi Aziendali'}
           </span>

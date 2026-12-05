@@ -443,7 +443,7 @@ export default function AutomationLab() {
 
   return (
     <div className="space-y-8">
-      <header className="rounded-xl border border-slate-200 bg-white p-6 md:p-8">
+      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         <p className="eyebrow">CCNA 6.1 · 6.2 · 6.3 · 6.4 · 6.5 · 6.6 · 6.7</p>
         <h1 className="mt-2 text-2xl font-semibold text-slate-900">{t.title}</h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{t.subtitle}</p>
@@ -455,7 +455,7 @@ export default function AutomationLab() {
           {ARCHITECTURE_ROWS.map((row) => (
             <article key={row.title} className="rounded-lg border border-slate-200 p-4">
               <h3 className="text-sm font-semibold text-slate-900">{row.title}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">{row.detail[language]}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{row.detail[language]}</p>
             </article>
           ))}
         </div>
@@ -506,36 +506,36 @@ export default function AutomationLab() {
             {inputErrorMessage(validatedResource.error ?? validatedStatus.error, language)}
           </p>
         ) : null}
-        <p className="mt-4 break-all rounded-lg bg-slate-950 p-3 font-mono text-xs text-emerald-300">
+        <p className="mt-4 break-all rounded-lg bg-slate-950 p-3 font-mono text-sm text-emerald-300">
           {validatedResource.value ? `${method} https://controller.example${validatedResource.value}` : '—'}
         </p>
-        <p className="mt-2 text-xs font-medium text-indigo-700" role="note">
+        <p className="mt-2 text-sm font-medium text-indigo-700" role="note">
           {t.simulationOnly}
         </p>
         <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <div className="rounded-lg bg-slate-50 p-3">
-            <dt className="text-[10px] uppercase text-slate-400">{t.crud}</dt>
-            <dd className="mt-1 font-mono text-xs font-semibold">{profile.crud}</dd>
+            <dt className="text-xs uppercase text-slate-400">{t.crud}</dt>
+            <dd className="mt-1 font-mono text-sm font-semibold">{profile.crud}</dd>
           </div>
           <div className="rounded-lg bg-slate-50 p-3">
-            <dt className="text-[10px] uppercase text-slate-400">{t.safe}</dt>
-            <dd className="mt-1 text-xs font-semibold">{profile.safe ? t.yes : t.no}</dd>
+            <dt className="text-xs uppercase text-slate-400">{t.safe}</dt>
+            <dd className="mt-1 text-sm font-semibold">{profile.safe ? t.yes : t.no}</dd>
           </div>
           <div className="rounded-lg bg-slate-50 p-3">
-            <dt className="text-[10px] uppercase text-slate-400">{t.idempotent}</dt>
-            <dd className="mt-1 text-xs font-semibold">{profile.idempotent ? t.yes : t.no}</dd>
+            <dt className="text-xs uppercase text-slate-400">{t.idempotent}</dt>
+            <dd className="mt-1 text-sm font-semibold">{profile.idempotent ? t.yes : t.no}</dd>
           </div>
           <div className="rounded-lg bg-slate-50 p-3">
-            <dt className="text-[10px] uppercase text-slate-400">{t.success}</dt>
-            <dd className="mt-1 font-mono text-xs font-semibold">{profile.typicalSuccess.join(' · ')}</dd>
+            <dt className="text-xs uppercase text-slate-400">{t.success}</dt>
+            <dd className="mt-1 font-mono text-sm font-semibold">{profile.typicalSuccess.join(' · ')}</dd>
           </div>
           <div className="rounded-lg bg-slate-50 p-3">
-            <dt className="text-[10px] uppercase text-slate-400">HTTP {validatedStatus.value ?? '—'}</dt>
-            <dd className="mt-1 font-mono text-xs font-semibold">{statusFamily ?? '—'}</dd>
+            <dt className="text-xs uppercase text-slate-400">HTTP {validatedStatus.value ?? '—'}</dt>
+            <dd className="mt-1 font-mono text-sm font-semibold">{statusFamily ?? '—'}</dd>
           </div>
         </dl>
-        <p className="mt-4 text-xs leading-relaxed text-slate-600">{t.restNote}</p>
-        <p className="mt-2 text-xs leading-relaxed text-slate-600">{t.statusHelp}</p>
+        <p className="mt-4 text-sm leading-relaxed text-slate-600">{t.restNote}</p>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">{t.statusHelp}</p>
       </section>
 
       <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6" aria-labelledby="json-title">
@@ -547,7 +547,7 @@ export default function AutomationLab() {
           aria-label={t.json}
           aria-invalid={jsonInspection.error !== null}
           aria-describedby={jsonInspection.error ? jsonErrorId : undefined}
-          className="mt-4 h-52 w-full rounded-lg border border-slate-200 p-3 font-mono text-xs leading-relaxed outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+          className="mt-4 h-52 w-full rounded-lg border border-slate-200 p-3 font-mono text-sm leading-relaxed outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
         />
         {jsonInspection.error ? (
           <p id={jsonErrorId} className="mt-3 flex items-center gap-2 text-sm text-rose-700" role="alert">
@@ -556,7 +556,7 @@ export default function AutomationLab() {
           </p>
         ) : (
           <>
-            <p className="md:hidden mt-2 text-[11px] text-slate-400" role="note">
+            <p className="md:hidden mt-2 text-sm text-slate-400" role="note">
               {uiMessages(language).shared.horizontalScrollHint}
             </p>
             <div tabIndex={0} className="mt-4 max-h-80 overflow-auto rounded-lg border border-slate-200">
@@ -573,7 +573,7 @@ export default function AutomationLab() {
                     <tr key={node.path} className="border-t border-slate-100">
                       <td className="p-3 font-mono text-indigo-700">{node.path}</td>
                       <td className="p-3 font-mono text-slate-500">{node.type}</td>
-                      <td className="max-w-sm truncate p-3 font-mono text-slate-700">{node.value}</td>
+                      <td className="max-w-sm min-w-0 break-words p-3 font-mono text-slate-700">{node.value}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -597,7 +597,7 @@ export default function AutomationLab() {
           {DATA_FORMATS.map((row) => (
             <article key={row.name} className="rounded-lg border border-slate-200 p-4">
               <h3 className="font-mono text-sm font-semibold text-indigo-700">{row.name}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">{row.detail[language]}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{row.detail[language]}</p>
             </article>
           ))}
         </div>
@@ -630,10 +630,10 @@ export default function AutomationLab() {
           {AI_ML_ROWS.map((row) => (
             <article key={row.title.en} className="rounded-lg border border-slate-200 p-4">
               <h3 className="text-sm font-semibold text-slate-900">{row.title[language]}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-emerald-800">
+              <p className="mt-2 text-sm leading-relaxed text-emerald-800">
                 <strong>{t.benefit}:</strong> {row.benefit[language]}
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-rose-800">
+              <p className="mt-2 text-sm leading-relaxed text-rose-800">
                 <strong>{t.risk}:</strong> {row.risk[language]}
               </p>
             </article>
@@ -679,7 +679,7 @@ export default function AutomationLab() {
         <SectionTitle icon={GitBranch} title={t.examples} id="automation-examples-title" />
         <pre
           tabIndex={0}
-          className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300"
+          className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-sm leading-relaxed text-emerald-300"
         >
           <code>{AUTOMATION_EXAMPLES[language]}</code>
         </pre>

@@ -35,12 +35,12 @@ function SecurityCoverageMatrix({ language, onOpenLab, onSelect }: SecurityCover
       </summary>
 
       <div className="border-t border-slate-100 p-4">
-        <p className="mb-4 max-w-4xl text-xs leading-relaxed text-slate-600">
+        <p className="mb-4 max-w-4xl text-sm leading-relaxed text-slate-600">
           {language === 'it'
             ? 'Il numero indica quante tecniche collegano il dominio alla famiglia. Seleziona una cella per filtrare il catalogo; il pulsante del dominio apre il laboratorio CCNA corrispondente.'
             : 'The number shows how many techniques link a domain to a family. Select a cell to filter the catalog; the domain button opens the corresponding CCNA lab.'}
         </p>
-        <p className="xl:hidden mt-2 text-[11px] text-slate-400" role="note">
+        <p className="xl:hidden mt-2 text-sm text-slate-400" role="note">
           {uiMessages(language).shared.horizontalScrollHint}
         </p>
         <div tabIndex={0} className="mt-2 overflow-x-auto">
@@ -57,7 +57,7 @@ function SecurityCoverageMatrix({ language, onOpenLab, onSelect }: SecurityCover
                 </th>
                 {ATTACK_FAMILIES.map((family) => (
                   <th key={family.id} scope="col" className="max-w-24 p-2 align-bottom font-semibold text-slate-500">
-                    <span className="line-clamp-3">{family.name[language]}</span>
+                    <span className="break-words">{family.name[language]}</span>
                   </th>
                 ))}
               </tr>

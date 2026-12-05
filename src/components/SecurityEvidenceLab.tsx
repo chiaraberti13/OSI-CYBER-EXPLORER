@@ -27,7 +27,7 @@ export default function SecurityEvidenceLab() {
 
   return (
     <div className="space-y-6">
-      <header className="rounded-xl border border-slate-200 bg-white p-6 md:p-8">
+      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         <div className="flex items-start gap-4">
           <div className="rounded-xl bg-sky-50 p-3 text-sky-700">
             <Terminal className="h-6 w-6" aria-hidden="true" />
@@ -66,7 +66,7 @@ export default function SecurityEvidenceLab() {
       <section className="rounded-xl border border-slate-200 bg-white p-5" aria-labelledby="evidence-case-title">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-sky-600">
+            <p className="text-sm font-semibold uppercase tracking-wider text-sky-600">
               {selected.source} · {selected.plane} plane
             </p>
             <h2 id="evidence-case-title" className="mt-1 text-xl font-semibold text-slate-900">
@@ -76,7 +76,7 @@ export default function SecurityEvidenceLab() {
           </div>
           <div className="flex flex-wrap gap-1.5">
             {selected.domains.map((id) => (
-              <span key={id} className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-600">
+              <span key={id} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
                 {DOMAIN_BY_ID.get(id)?.number}. {DOMAIN_BY_ID.get(id)?.title[language]}
               </span>
             ))}
@@ -87,7 +87,7 @@ export default function SecurityEvidenceLab() {
           <div className="overflow-hidden rounded-xl bg-slate-950 text-slate-200 shadow-inner">
             <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
               <span className="font-mono text-xs text-emerald-300">{selected.command}</span>
-              <span className="text-[10px] uppercase tracking-wider text-slate-500">{selected.source}</span>
+              <span className="text-xs uppercase tracking-wider text-slate-500">{selected.source}</span>
             </div>
             <ol tabIndex={0} className="overflow-x-auto p-3 font-mono text-xs leading-6">
               {selected.output.map((line, index) => {
@@ -114,12 +114,12 @@ export default function SecurityEvidenceLab() {
                     {annotation.label[language]}
                   </h3>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[9px] font-semibold uppercase ${BADGE_STYLES[annotation.severity]}`}
+                    className={`rounded-full px-2 py-0.5 text-xs font-semibold uppercase ${BADGE_STYLES[annotation.severity]}`}
                   >
                     {annotation.severity}
                   </span>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">{annotation.meaning[language]}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{annotation.meaning[language]}</p>
               </article>
             ))}
           </aside>
@@ -131,7 +131,7 @@ export default function SecurityEvidenceLab() {
               <Link2 className="h-4 w-4" aria-hidden="true" />
               {language === 'it' ? 'Fonti da correlare' : 'Sources to correlate'}
             </h3>
-            <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-indigo-900">
+            <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-indigo-900">
               {selected.correlate.map((item) => (
                 <li key={item.en}>• {item[language]}</li>
               ))}
@@ -142,12 +142,12 @@ export default function SecurityEvidenceLab() {
               <AlertTriangle className="h-4 w-4" aria-hidden="true" />
               {language === 'it' ? 'Limite dell’evidenza' : 'Evidence limitation'}
             </h3>
-            <p className="mt-2 text-xs leading-relaxed text-orange-900">{selected.limitation[language]}</p>
+            <p className="mt-2 text-sm leading-relaxed text-orange-900">{selected.limitation[language]}</p>
           </div>
         </div>
       </section>
 
-      <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 text-xs leading-relaxed text-slate-600">
+      <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm leading-relaxed text-slate-600">
         <BookOpenCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
         <p>
           {language === 'it'

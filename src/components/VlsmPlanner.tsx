@@ -353,7 +353,7 @@ export default function VlsmPlanner() {
                 style={{ width: `${Math.min(100, plan.utilisationPercent)}%` }}
               />
             </div>
-            <p className="mt-3 text-xs text-slate-600">
+            <p className="mt-3 text-sm text-slate-600">
               {copy.nextFree}: <span className="font-mono">{plan.nextFreeAddress ?? copy.full}</span>
             </p>
           </div>
@@ -361,11 +361,11 @@ export default function VlsmPlanner() {
           <div className="grid gap-3 md:grid-cols-2">
             <div className="rounded-lg border border-sky-200 bg-sky-50 p-4">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-sky-700">{copy.why}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-sky-900">{copy.whyBody}</p>
+              <p className="mt-2 text-sm leading-relaxed text-sky-900">{copy.whyBody}</p>
             </div>
             <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-amber-700">{copy.trap}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-amber-900">{copy.trapBody}</p>
+              <p className="mt-2 text-sm leading-relaxed text-amber-900">{copy.trapBody}</p>
             </div>
           </div>
         </div>

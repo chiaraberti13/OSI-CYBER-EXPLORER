@@ -146,7 +146,7 @@ export default function WildcardBuilder() {
       </div>
 
       <div className="mt-4">
-        <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{copy.presets}</p>
+        <p className="text-sm font-semibold uppercase tracking-wide text-slate-400">{copy.presets}</p>
         <div className="mt-2 flex flex-wrap gap-2">
           {PRESETS.map((preset) => (
             <button
@@ -176,7 +176,7 @@ export default function WildcardBuilder() {
       ) : (
         <div className="mt-5 space-y-4">
           <div className="rounded-lg bg-slate-950 p-4">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{copy.ace}</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">{copy.ace}</p>
             <code className="mt-2 block break-words font-mono text-sm text-emerald-300">
               permit ip {match.address} {match.wildcard} any
             </code>
@@ -184,17 +184,15 @@ export default function WildcardBuilder() {
 
           <dl className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-lg border border-slate-100 bg-slate-50 p-3">
-              <dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{copy.wildcard}</dt>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">{copy.wildcard}</dt>
               <dd className="mt-1 font-mono text-sm font-semibold text-slate-800">{match.wildcard}</dd>
             </div>
             <div className="rounded-lg border border-slate-100 bg-slate-50 p-3">
-              <dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
-                {copy.prefixEquivalent}
-              </dt>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">{copy.prefixEquivalent}</dt>
               <dd className="mt-1 font-mono text-sm font-semibold text-slate-800">/{match.prefix}</dd>
             </div>
             <div className="rounded-lg border border-slate-100 bg-slate-50 p-3">
-              <dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{copy.extra}</dt>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">{copy.extra}</dt>
               <dd
                 className={`mt-1 font-mono text-sm font-semibold ${match.exact ? 'text-emerald-700' : 'text-amber-700'}`}
               >
@@ -204,24 +202,24 @@ export default function WildcardBuilder() {
           </dl>
 
           {match.exact ? (
-            <p className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs leading-relaxed text-emerald-800">
+            <p className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm leading-relaxed text-emerald-800">
               {copy.exact}
             </p>
           ) : (
             <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
-              <p className="text-xs font-semibold text-amber-900">{copy.inexact}</p>
-              <p className="mt-2 text-xs leading-relaxed text-amber-900">{copy.inexactWhy}</p>
+              <p className="text-sm font-semibold text-amber-900">{copy.inexact}</p>
+              <p className="mt-2 text-sm leading-relaxed text-amber-900">{copy.inexactWhy}</p>
             </div>
           )}
 
           <div className="grid gap-3 md:grid-cols-2">
             <div className="rounded-lg border border-sky-200 bg-sky-50 p-4">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-sky-700">{copy.rules}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-sky-900">{copy.rulesBody}</p>
+              <p className="mt-2 text-sm leading-relaxed text-sky-900">{copy.rulesBody}</p>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{copy.trap}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-700">{copy.trapBody}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-700">{copy.trapBody}</p>
             </div>
           </div>
         </div>

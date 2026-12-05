@@ -45,59 +45,59 @@ export default function DevicesPanel({
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 p-6 bg-slate-50/70 border-b border-slate-100">
         <div className="p-3 bg-white rounded-xl border border-slate-100 flex flex-col justify-between">
           <div>
-            <span className="text-[9px] font-bold text-rose-600 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block">
               {language === 'en' ? 'Layer 3, 4, 7' : 'Livello 3, 4, 7'}
             </span>
             <span className="text-xs font-semibold text-slate-800">
               {language === 'en' ? 'Security Gateways' : 'Gateway di sicurezza'}
             </span>
           </div>
-          <p className="text-[10px] text-slate-400 mt-2 leading-tight">
+          <p className="text-sm text-slate-400 mt-2 leading-tight">
             {language === 'en' ? 'Firewall, application gateway' : 'Firewall, gateway applicativo'}
           </p>
         </div>
         <div className="p-3 bg-white rounded-xl border border-slate-100 flex flex-col justify-between">
           <div>
-            <span className="text-[9px] font-bold text-indigo-600 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider block">
               {language === 'en' ? 'Layer 3' : 'Livello 3'}
             </span>
             <span className="text-xs font-semibold text-slate-800">
               {language === 'en' ? 'Network Layer' : 'Livello di rete'}
             </span>
           </div>
-          <p className="text-[10px] text-slate-400 mt-2 leading-tight">
+          <p className="text-sm text-slate-400 mt-2 leading-tight">
             {language === 'en' ? 'Router, Layer 3 switch' : 'Router, switch di livello 3'}
           </p>
         </div>
         <div className="p-3 bg-white rounded-xl border border-slate-100 flex flex-col justify-between">
           <div>
-            <span className="text-[9px] font-bold text-blue-600 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-blue-600 uppercase tracking-wider block">
               {language === 'en' ? 'Layer 2' : 'Livello 2'}
             </span>
             <span className="text-xs font-semibold text-slate-800">
               {language === 'en' ? 'Data Link' : 'Collegamento dati'}
             </span>
           </div>
-          <p className="text-[10px] text-slate-400 mt-2 leading-tight">
+          <p className="text-sm text-slate-400 mt-2 leading-tight">
             {language === 'en' ? 'Ethernet switch, wireless AP, bridge' : 'Switch Ethernet, AP wireless, bridge'}
           </p>
         </div>
         <div className="p-3 bg-white rounded-xl border border-slate-100 flex flex-col justify-between">
           <div>
-            <span className="text-[9px] font-bold text-amber-600 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-amber-600 uppercase tracking-wider block">
               {language === 'en' ? 'Layer 1' : 'Livello 1'}
             </span>
             <span className="text-xs font-semibold text-slate-800">
               {language === 'en' ? 'Physical Layer' : 'Livello fisico'}
             </span>
           </div>
-          <p className="text-[10px] text-slate-400 mt-2 leading-tight">
+          <p className="text-sm text-slate-400 mt-2 leading-tight">
             {language === 'en' ? 'Hub, cables, repeater' : 'Hub, cavi, ripetitore'}
           </p>
         </div>
       </div>
 
-      <p className="px-6 py-3 text-xs text-slate-600">
+      <p className="px-6 py-3 text-sm text-slate-600">
         {language === 'en'
           ? 'Layers indicate primary functions, not strict boundaries. Software and combined products may span layers; protection requires configuration and verification.'
           : 'I livelli indicano funzioni prevalenti, non confini rigidi. Software e prodotti integrati possono coprire più livelli; la protezione richiede configurazione e verifica.'}
@@ -127,7 +127,7 @@ export default function DevicesPanel({
               id={statusId}
               role="status"
               aria-live="polite"
-              className="text-[10px] uppercase font-bold text-slate-400 tracking-wider mr-1 font-mono"
+              className="text-xs uppercase font-bold text-slate-400 tracking-wider mr-1 font-mono"
             >
               {language === 'en' ? 'Total' : 'Totale'}: {filteredDevices.length}
             </span>
@@ -141,7 +141,7 @@ export default function DevicesPanel({
 
         {/* Category Filter Pills */}
         <div className="flex flex-wrap items-center gap-2 pt-1 font-sans">
-          <span className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider mr-1 self-center font-mono">
+          <span className="text-xs uppercase font-semibold text-slate-400 tracking-wider mr-1 self-center font-mono">
             {language === 'en' ? 'Filter by Type:' : 'Filtra per Tipologia:'}
           </span>
           <button
@@ -245,30 +245,30 @@ export default function DevicesPanel({
 
                     <div>
                       <div className="text-slate-800 text-xs font-semibold mb-1">{item.fullName}</div>
-                      <p className="text-[11px] text-slate-500 leading-normal mb-3 font-medium">
+                      <p className="text-sm text-slate-500 leading-normal mb-3 font-medium">
                         {language === 'en' ? item.role.en : item.role.it}
                       </p>
                     </div>
 
                     <div className="space-y-2 bg-slate-50/50 p-3 rounded-xl border border-slate-100/85 overflow-hidden flex flex-col justify-between">
                       <div>
-                        <strong className="text-[9px] text-slate-400 uppercase tracking-wider block mb-0.5">
+                        <strong className="text-xs text-slate-400 uppercase tracking-wider block mb-0.5">
                           {language === 'en' ? 'How it Works' : 'Come Funziona'}
                         </strong>
-                        <p className="text-[11px] text-slate-600 leading-normal">
+                        <p className="text-sm text-slate-600 leading-normal">
                           {language === 'en' ? item.howItWorks.en : item.howItWorks.it}
                         </p>
                       </div>
                       <div className="pt-2 border-t border-slate-100">
-                        <strong className="text-[9px] text-indigo-500 uppercase tracking-wider block mb-0.5">
+                        <strong className="text-xs text-indigo-500 uppercase tracking-wider block mb-0.5">
                           {language === 'en' ? 'Security contribution' : 'Contributo alla sicurezza'}
                         </strong>
-                        <p className="text-[11px] text-slate-600 leading-normal">
+                        <p className="text-sm text-slate-600 leading-normal">
                           {language === 'en' ? item.securityAttacks.en : item.securityAttacks.it}
                         </p>
                       </div>
                       <div className="pt-2 border-t border-slate-100 bg-rose-50/40 -mx-3 -mb-3 px-3 pb-3 pt-2 rounded-b-xl border-dashed border-rose-100/70 mt-1">
-                        <strong className="text-[9px] text-red-600 uppercase tracking-wider block mb-1 flex items-center gap-1">
+                        <strong className="text-xs text-red-600 uppercase tracking-wider block mb-1 flex items-center gap-1">
                           <ShieldAlert className="w-3.5 h-3.5 text-red-500 shrink-0" />
                           {language === 'en' ? 'Limits and residual risks' : 'Limiti e rischi residui'}
                         </strong>
@@ -279,10 +279,10 @@ export default function DevicesPanel({
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-slate-50 flex items-start gap-2 text-[11px]">
+                  <div className="mt-4 pt-3 border-t border-slate-50 flex items-start gap-2 text-xs">
                     <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                     <div className="leading-snug text-slate-500 font-medium">
-                      <strong className="text-[9px] uppercase font-semibold tracking-wider block mb-0.5 text-slate-400">
+                      <strong className="text-xs uppercase font-semibold tracking-wider block mb-0.5 text-slate-400">
                         {language === 'en' ? 'Strategic Mitigation' : 'Mitigazione & Difesa'}:
                       </strong>
                       {language === 'en' ? item.mitigation.en : item.mitigation.it}
@@ -298,7 +298,7 @@ export default function DevicesPanel({
             <h2 className="font-bold text-slate-700 text-sm">
               {language === 'en' ? 'No devices match your search' : 'Nessun apparato trovato'}
             </h2>
-            <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
+            <p className="text-sm text-slate-400 mt-1 max-w-md mx-auto">
               {language === 'en'
                 ? 'Try searching by physical terms like firewall, router, switch or hub.'
                 : 'Prova a cercare termini come firewall, router, switch o hub.'}

@@ -75,10 +75,10 @@ function SecurityResponsePlaybooks({ language, onOpenDomain, onTechniqueSelect }
           <Siren className="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
-          <h2 id="response-playbooks-title" className="text-base font-semibold text-slate-900">
+          <h2 id="response-playbooks-title" className="text-lg font-semibold text-slate-900">
             {language === 'it' ? 'Playbook di risposta operativa' : 'Operational response playbooks'}
           </h2>
-          <p className="mt-1 max-w-4xl text-xs leading-relaxed text-slate-600">
+          <p className="mt-1 max-w-4xl text-sm leading-relaxed text-slate-600">
             {language === 'it'
               ? 'Procedure didattiche evidence-first: stabilizzare senza distruggere il contesto, contenere il minimo necessario e dichiarare il ripristino solo dopo una verifica indipendente.'
               : 'Evidence-first learning procedures: stabilize without destroying context, contain only what is necessary, and declare recovery only after independent verification.'}
@@ -109,7 +109,7 @@ function SecurityResponsePlaybooks({ language, onOpenDomain, onTechniqueSelect }
       <article className="mt-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-rose-600">
+            <p className="text-sm font-semibold uppercase tracking-wider text-rose-600">
               {language === 'it' ? 'Segnali iniziali' : 'Initial signals'}
             </p>
             <h3 className="mt-1 text-lg font-semibold text-slate-900">{selected.title[language]}</h3>
@@ -137,11 +137,11 @@ function SecurityResponsePlaybooks({ language, onOpenDomain, onTechniqueSelect }
             const Icon = phase.icon;
             return (
               <section key={phase.field} className={`rounded-lg border p-3 ${phase.style}`}>
-                <h4 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider">
+                <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider">
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                   {phase[language]}
                 </h4>
-                <ul className="mt-2 space-y-2 text-xs leading-relaxed">
+                <ul className="mt-2 space-y-2 text-sm leading-relaxed">
                   {selected[phase.field].map((item) => (
                     <li key={item.en}>• {item[language]}</li>
                   ))}
@@ -152,11 +152,11 @@ function SecurityResponsePlaybooks({ language, onOpenDomain, onTechniqueSelect }
         </div>
 
         <div className="mt-3 rounded-lg border border-orange-200 bg-orange-50 p-3 text-orange-950">
-          <h4 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider">
+          <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider">
             <CircleAlert className="h-3.5 w-3.5" aria-hidden="true" />
             {language === 'it' ? 'Errori operativi da evitare' : 'Operational mistakes to avoid'}
           </h4>
-          <ul className="mt-2 grid gap-2 text-xs leading-relaxed md:grid-cols-2">
+          <ul className="mt-2 grid gap-2 text-sm leading-relaxed md:grid-cols-2">
             {selected.pitfalls.map((item) => (
               <li key={item.en}>• {item[language]}</li>
             ))}
@@ -164,7 +164,7 @@ function SecurityResponsePlaybooks({ language, onOpenDomain, onTechniqueSelect }
         </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+          <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
             <Search className="h-3.5 w-3.5" aria-hidden="true" />
             {language === 'it' ? 'Tecniche correlate' : 'Related techniques'}
           </span>

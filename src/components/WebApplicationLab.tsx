@@ -137,16 +137,16 @@ export default function WebApplicationLab() {
             <p className="mt-1 break-words font-mono text-sm text-indigo-900">
               {WEB_LAB_SCOPE.host} · {WEB_LAB_SCOPE.address}
             </p>
-            <p className="mt-2 text-xs leading-relaxed text-indigo-950">{WEB_LAB_SCOPE.authorization[language]}</p>
-            <p className="mt-1 text-xs leading-relaxed text-indigo-950">{WEB_LAB_SCOPE.rules[language]}</p>
+            <p className="mt-2 text-sm leading-relaxed text-indigo-950">{WEB_LAB_SCOPE.authorization[language]}</p>
+            <p className="mt-1 text-sm leading-relaxed text-indigo-950">{WEB_LAB_SCOPE.rules[language]}</p>
           </section>
           <aside className="rounded-lg border border-amber-200 bg-amber-50 p-4" role="note">
             <div className="flex items-start gap-2">
               <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-800" />
               <div>
                 <h2 className="text-sm font-semibold text-amber-950">{copy.guard}</h2>
-                <p className="mt-1 text-xs leading-relaxed text-amber-950">{copy.noNetwork}</p>
-                <p className="mt-2 text-xs text-amber-900">{copy.reviewDate}</p>
+                <p className="mt-1 text-sm leading-relaxed text-amber-950">{copy.noNetwork}</p>
+                <p className="mt-2 text-sm text-amber-900">{copy.reviewDate}</p>
               </div>
             </div>
           </aside>
@@ -270,19 +270,19 @@ export default function WebApplicationLab() {
                   <h3 className="font-semibold text-slate-900">{evidence.title[language]}</h3>
                   <div className="mt-2 grid min-w-0 gap-2 lg:grid-cols-2">
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{copy.request}</p>
+                      <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">{copy.request}</p>
                       <pre
                         tabIndex={0}
-                        className="mt-1 overflow-x-auto rounded-md bg-slate-950 p-3 text-xs leading-relaxed text-slate-100"
+                        className="mt-1 overflow-x-auto rounded-md bg-slate-950 p-3 text-sm leading-relaxed text-slate-100"
                       >
                         <code>{evidence.request}</code>
                       </pre>
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{copy.response}</p>
+                      <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">{copy.response}</p>
                       <pre
                         tabIndex={0}
-                        className="mt-1 overflow-x-auto rounded-md bg-slate-950 p-3 text-xs leading-relaxed text-slate-100"
+                        className="mt-1 overflow-x-auto rounded-md bg-slate-950 p-3 text-sm leading-relaxed text-slate-100"
                       >
                         <code>{evidence.response}</code>
                       </pre>

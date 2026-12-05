@@ -161,7 +161,7 @@ export default function PivotingLab() {
           <p className="mt-1 break-words font-mono text-sm text-indigo-900">
             {PIVOTING_TOPOLOGY.target.address}/32 · TCP/443 · ≤ 10 min
           </p>
-          <p className="mt-2 text-xs leading-relaxed text-indigo-950">{model.authorization}</p>
+          <p className="mt-2 text-sm leading-relaxed text-indigo-950">{model.authorization}</p>
           <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-indigo-200 bg-white px-3 py-2 text-sm text-slate-800">
             <input
               type="checkbox"
@@ -376,7 +376,7 @@ export default function PivotingLab() {
             </p>
           </div>
         )}
-        <p className="mt-4 text-xs leading-relaxed text-slate-600">{copy.noNetwork}</p>
+        <p className="mt-4 text-sm leading-relaxed text-slate-600">{copy.noNetwork}</p>
       </section>
     </div>
   );
@@ -385,9 +385,9 @@ export default function PivotingLab() {
 function TopologyNode({ title, address, subnet }: { title: string; address: string; subnet: string }) {
   return (
     <div className="min-w-0 rounded-lg border border-slate-200 bg-slate-50 p-3 text-center">
-      <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">{title}</p>
-      <p className="mt-1 break-words font-mono text-xs text-slate-900">{address}</p>
-      <p className="mt-1 break-words text-xs text-slate-600">{subnet}</p>
+      <p className="text-sm font-semibold uppercase tracking-wide text-slate-600">{title}</p>
+      <p className="mt-1 break-words font-mono text-sm text-slate-900">{address}</p>
+      <p className="mt-1 break-words text-sm text-slate-600">{subnet}</p>
     </div>
   );
 }
@@ -405,11 +405,11 @@ function Comparison({
     <dl className="grid gap-2 sm:grid-cols-2">
       <div className="rounded-lg bg-slate-50 p-3">
         <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">{copy.before}</dt>
-        <dd className="mt-1 break-words font-mono text-xs text-slate-800">{before}</dd>
+        <dd className="mt-1 break-words font-mono text-sm text-slate-800">{before}</dd>
       </div>
       <div className="rounded-lg bg-indigo-50/70 p-3">
         <dt className="text-xs font-semibold uppercase tracking-wide text-indigo-700">{copy.after}</dt>
-        <dd className="mt-1 break-words font-mono text-xs text-indigo-950">{after}</dd>
+        <dd className="mt-1 break-words font-mono text-sm text-indigo-950">{after}</dd>
       </div>
     </dl>
   );

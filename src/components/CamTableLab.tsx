@@ -181,7 +181,7 @@ export default function CamTableLab() {
             </button>
           ))}
         </div>
-        <p className="mt-3 rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs leading-relaxed text-sky-900">
+        <p className="mt-3 rounded-lg border border-sky-200 bg-sky-50 p-3 text-sm leading-relaxed text-sky-900">
           <span className="font-semibold uppercase tracking-wide">{copy.lesson}: </span>
           {scenario.lesson[language]}
         </p>
@@ -207,17 +207,17 @@ export default function CamTableLab() {
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-mono text-xs font-semibold text-slate-900">{port.name}</span>
-                  <span className="rounded-full bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-600">
+                  <span className="rounded-full bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-600">
                     {port.mode === 'trunk' ? `trunk ${(port.trunkVlans ?? []).join(',')}` : `VLAN ${port.vlan}`}
                   </span>
                 </div>
-                <p className="mt-1 font-mono text-[10px] text-slate-500">
+                <p className="mt-1 font-mono text-sm text-slate-500">
                   {host ? `${host.name} · ${host.mac}` : port.mode === 'trunk' ? `native ${port.vlan}` : '—'}
                 </p>
                 {isIngress ? (
-                  <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-indigo-600">in</p>
+                  <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-indigo-600">in</p>
                 ) : null}
-                {isEgress ? <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide">out</p> : null}
+                {isEgress ? <p className="mt-1 text-sm font-semibold uppercase tracking-wide">out</p> : null}
               </div>
             );
           })}
@@ -249,25 +249,25 @@ export default function CamTableLab() {
                     }`}
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[10px] text-slate-400">t={item.frame.at}s</span>
+                      <span className="font-mono text-xs text-slate-400">t={item.frame.at}s</span>
                       <span className="font-mono text-xs text-slate-700">
                         {formatMac(item.frame.srcMac)} → {formatMac(item.frame.dstMac)}
                       </span>
-                      <span className="font-mono text-[10px] text-slate-500">
+                      <span className="font-mono text-xs text-slate-500">
                         {portName(item.frame.ingressPort)} · VLAN {item.frame.vlan}
                       </span>
                       <span
-                        className={`ml-auto rounded-full px-2 py-0.5 text-[10px] font-semibold ${ACTION_STYLES[item.action].badge}`}
+                        className={`ml-auto rounded-full px-2 py-0.5 text-xs font-semibold ${ACTION_STYLES[item.action].badge}`}
                       >
                         {copy.actions[item.action]}
                       </span>
                     </div>
-                    <p className="mt-1.5 font-mono text-[10px] text-slate-500">
+                    <p className="mt-1.5 font-mono text-sm text-slate-500">
                       {copy.egress}:{' '}
                       {item.egressPorts.length > 0 ? item.egressPorts.map(portName).join(', ') : copy.nowhere}
                     </p>
                     {index === selected ? (
-                      <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.reason[language]}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.reason[language]}</p>
                     ) : null}
                   </button>
                 </li>
@@ -291,7 +291,7 @@ export default function CamTableLab() {
                 ) : null}
               </div>
               <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-                <label className="min-w-0 space-y-1 text-[11px] text-slate-600">
+                <label className="min-w-0 space-y-1 text-xs text-slate-600">
                   {copy.source}
                   <select
                     value={draft.srcMac}
@@ -305,7 +305,7 @@ export default function CamTableLab() {
                     ))}
                   </select>
                 </label>
-                <label className="min-w-0 space-y-1 text-[11px] text-slate-600">
+                <label className="min-w-0 space-y-1 text-xs text-slate-600">
                   {copy.destination}
                   <select
                     value={draft.dstMac}
@@ -319,7 +319,7 @@ export default function CamTableLab() {
                     ))}
                   </select>
                 </label>
-                <label className="min-w-0 space-y-1 text-[11px] text-slate-600">
+                <label className="min-w-0 space-y-1 text-xs text-slate-600">
                   {copy.ingress}
                   <select
                     value={draft.ingressPort}
@@ -333,7 +333,7 @@ export default function CamTableLab() {
                     ))}
                   </select>
                 </label>
-                <label className="min-w-0 space-y-1 text-[11px] text-slate-600">
+                <label className="min-w-0 space-y-1 text-xs text-slate-600">
                   {copy.vlan}
                   <select
                     value={draft.vlan}
@@ -358,22 +358,22 @@ export default function CamTableLab() {
             <div className="rounded-lg border border-slate-200 p-4">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{copy.table}</h3>
               {step && step.learned ? (
-                <p className="mt-2 text-[11px] text-emerald-700">
+                <p className="mt-2 text-sm text-emerald-700">
                   {copy.learned}: <span className="font-mono">{step.learned.mac}</span> → {portName(step.learned.port)}
                   {step.learned.moved ? ` (${copy.moved} ${portName(step.learned.movedFrom ?? '')})` : ''}
                 </p>
               ) : step ? (
-                <p className="mt-2 text-[11px] text-slate-500">{copy.noLearn}</p>
+                <p className="mt-2 text-sm text-slate-500">{copy.noLearn}</p>
               ) : null}
               {step && step.agedOut.length > 0 ? (
-                <p className="mt-1 text-[11px] text-amber-700">
+                <p className="mt-1 text-sm text-amber-700">
                   {copy.aged}: <span className="font-mono">{step.agedOut.join(', ')}</span>
                 </p>
               ) : null}
 
               <div tabIndex={0} className="mt-3 overflow-x-auto rounded-lg bg-slate-950 p-3">
-                <p className="font-mono text-[10px] text-slate-500">{copy.cliOutput}</p>
-                <pre className="mt-2 font-mono text-[11px] leading-relaxed text-emerald-300">
+                <p className="font-mono text-sm text-slate-500">{copy.cliOutput}</p>
+                <pre className="mt-2 font-mono text-sm leading-relaxed text-emerald-300">
                   <code>
                     {[
                       'Switch# show mac address-table',
@@ -398,7 +398,7 @@ export default function CamTableLab() {
 
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{copy.decisions}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-700">{copy.decisionsBody}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-700">{copy.decisionsBody}</p>
             </div>
           </div>
         </div>
@@ -407,11 +407,11 @@ export default function CamTableLab() {
       <div className="mt-5 grid gap-3 md:grid-cols-2">
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-amber-700">{copy.trap}</h3>
-          <p className="mt-2 text-xs leading-relaxed text-amber-900">{copy.trapBody}</p>
+          <p className="mt-2 text-sm leading-relaxed text-amber-900">{copy.trapBody}</p>
         </div>
         <div className="rounded-lg border border-rose-200 bg-rose-50 p-4">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-rose-700">{copy.security}</h3>
-          <p className="mt-2 text-xs leading-relaxed text-rose-900">{copy.securityBody}</p>
+          <p className="mt-2 text-sm leading-relaxed text-rose-900">{copy.securityBody}</p>
         </div>
       </div>
     </section>

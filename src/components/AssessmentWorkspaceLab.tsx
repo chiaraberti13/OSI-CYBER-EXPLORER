@@ -152,15 +152,15 @@ export default function AssessmentWorkspaceLab() {
             <p className="mt-1 break-words font-mono text-sm text-indigo-900">
               {ASSESSMENT_SCOPE.hostname} · {ASSESSMENT_SCOPE.target}
             </p>
-            <p className="mt-2 text-xs leading-relaxed text-indigo-950">{ASSESSMENT_SCOPE.authorization[language]}</p>
-            <p className="mt-1 text-xs leading-relaxed text-indigo-950">{ASSESSMENT_SCOPE.rules[language]}</p>
+            <p className="mt-2 text-sm leading-relaxed text-indigo-950">{ASSESSMENT_SCOPE.authorization[language]}</p>
+            <p className="mt-1 text-sm leading-relaxed text-indigo-950">{ASSESSMENT_SCOPE.rules[language]}</p>
           </section>
           <aside className="rounded-lg border border-amber-200 bg-amber-50 p-4" role="note">
             <div className="flex items-start gap-2">
               <LockKeyhole aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-800" />
               <div>
                 <h2 className="text-sm font-semibold text-amber-950">{copy.guardTitle}</h2>
-                <p className="mt-1 text-xs leading-relaxed text-amber-950">{copy.noNetwork}</p>
+                <p className="mt-1 text-sm leading-relaxed text-amber-950">{copy.noNetwork}</p>
               </div>
             </div>
           </aside>
@@ -243,7 +243,7 @@ export default function AssessmentWorkspaceLab() {
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-mono text-xs font-bold text-slate-900">{item.id}</span>
-                        <span className="rounded-full bg-white px-2 py-1 text-[11px] font-semibold text-slate-700">
+                        <span className="rounded-full bg-white px-2 py-1 text-xs font-semibold text-slate-700">
                           {item.kind === 'hypothesis' ? copy.hypothesis : copy.observation} ·{' '}
                           {copy.confidencePercent(confidencePercent(item.confidence))}
                         </span>
@@ -276,7 +276,7 @@ export default function AssessmentWorkspaceLab() {
               {phase.id === 'assessment' && complete ? (
                 <div className="mt-4">
                   <h3 className="text-sm font-semibold text-slate-900">{copy.triage}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{copy.noCvss}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{copy.noCvss}</p>
                   <ul className="mt-3 grid gap-3 lg:grid-cols-2">
                     {[...ASSESSMENT_FINDINGS]
                       .sort((left, right) => calculateTriageIndex(right) - calculateTriageIndex(left))
@@ -290,17 +290,17 @@ export default function AssessmentWorkspaceLab() {
                                 {triagePriority(indexScore)} · {indexScore}/125
                               </span>
                             </div>
-                            <p className="mt-2 text-xs leading-relaxed text-slate-700">{finding.rationale[language]}</p>
+                            <p className="mt-2 text-sm leading-relaxed text-slate-700">{finding.rationale[language]}</p>
                             <dl className="mt-3 grid grid-cols-3 gap-2 text-xs">
                               <Metric label={copy.exposure} value={finding.exposure} />
                               <Metric label={copy.impact} value={finding.impact} />
                               <Metric label={copy.confidence} value={finding.confidence} />
                             </dl>
-                            <p className="mt-2 text-xs leading-relaxed text-slate-700">
+                            <p className="mt-2 text-sm leading-relaxed text-slate-700">
                               {finding.validation[language]}
                             </p>
                             {finding.confidence <= 2 ? (
-                              <p className="mt-2 flex items-start gap-1.5 text-xs font-semibold text-amber-900">
+                              <p className="mt-2 flex items-start gap-1.5 text-sm font-semibold text-amber-900">
                                 <AlertTriangle aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                                 {copy.validateFirst}
                               </p>
@@ -333,14 +333,14 @@ export default function AssessmentWorkspaceLab() {
           <pre
             aria-label={copy.reportTitle}
             tabIndex={0}
-            className="mt-4 max-h-[32rem] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-emerald-200 bg-white p-4 text-xs leading-relaxed text-slate-800"
+            className="mt-4 max-h-[32rem] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-emerald-200 bg-white p-4 text-sm leading-relaxed text-slate-800"
           >
             {report}
           </pre>
         </section>
       ) : null}
 
-      <p className="text-xs text-slate-600">
+      <p className="text-sm text-slate-600">
         {completedPhases.length}/5 {copy.stageCount} · {evidence.length} {copy.evidenceCount}
       </p>
     </div>
@@ -350,7 +350,7 @@ export default function AssessmentWorkspaceLab() {
 function Metric({ label, value }: { label: string; value: number }) {
   return (
     <div className="rounded-md border border-slate-200 bg-white p-2">
-      <dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-600">{label}</dt>
+      <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">{label}</dt>
       <dd className="mt-0.5 font-mono text-sm font-bold text-slate-900">{value}/5</dd>
     </div>
   );

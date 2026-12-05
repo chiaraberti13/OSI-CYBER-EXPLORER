@@ -107,7 +107,7 @@ export default function GlossaryModal({
             <Title id={titleId} className="text-xl font-semibold tracking-tight text-slate-900">
               {language === 'en' ? 'Network Glossary' : 'Glossario di Rete'}
             </Title>
-            <p id={descriptionId} className="text-[13px] font-medium text-slate-500">
+            <p id={descriptionId} className="text-sm font-medium text-slate-500">
               {language === 'en' ? 'Key concepts of the OSI world' : 'Concetti chiave del mondo OSI'}
             </p>
           </div>
@@ -202,10 +202,10 @@ export default function GlossaryModal({
             <dl className="divide-y divide-slate-100">
               {filteredTerms.map((item) => (
                 <div key={item.term} className="py-3 first:pt-0">
-                  <dt className="text-[15px] font-semibold tracking-tight text-slate-900">
+                  <dt className="text-base font-semibold tracking-tight text-slate-900">
                     <SearchHighlight text={item.term} query={searchTerm} />
                   </dt>
-                  <dd className="mt-1 text-[13px] leading-relaxed text-slate-600">
+                  <dd className="mt-1 text-sm leading-relaxed text-slate-600">
                     <SearchHighlight text={item.definition[language]} query={searchTerm} />
                   </dd>
                 </div>
@@ -217,17 +217,17 @@ export default function GlossaryModal({
                 <div key={group.letter}>
                   <div
                     aria-hidden="true"
-                    className="sticky top-0 z-[1] -mx-1 mb-2 bg-white/95 px-1 py-1 text-[13px] font-bold tracking-wide text-indigo-500 backdrop-blur-sm"
+                    className="sticky top-0 z-[1] -mx-1 mb-2 bg-white/95 px-1 py-1 text-sm font-bold tracking-wide text-indigo-500 backdrop-blur-sm"
                   >
                     {group.letter}
                   </div>
                   <dl className="divide-y divide-slate-100">
                     {group.items.map((item) => (
                       <div key={item.term} className="py-3 first:pt-0">
-                        <dt className="text-[15px] font-semibold tracking-tight text-slate-900">
+                        <dt className="text-base font-semibold tracking-tight text-slate-900">
                           <SearchHighlight text={item.term} query={searchTerm} />
                         </dt>
-                        <dd className="mt-1 text-[13px] leading-relaxed text-slate-600">
+                        <dd className="mt-1 text-sm leading-relaxed text-slate-600">
                           <SearchHighlight text={item.definition[language]} query={searchTerm} />
                         </dd>
                       </div>
@@ -249,7 +249,7 @@ export default function GlossaryModal({
 
       {/* Footer */}
       <div className="shrink-0 border-t border-slate-100 bg-slate-50/30 p-4 text-center">
-        <p className="text-[11px] font-medium text-slate-400">
+        <p className="text-sm font-medium text-slate-400">
           {GLOSSARY_TERMS.length} {language === 'en' ? 'terms' : 'termini'} · CCNA 200-301 + eJPT · IT/EN
         </p>
       </div>

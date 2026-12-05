@@ -204,10 +204,10 @@ export default function MtuLab() {
           />
           {copy.df}
         </label>
-        {version === 6 ? <span className="text-[11px] text-slate-500">{copy.dfIpv6}</span> : null}
+        {version === 6 ? <span className="text-xs text-slate-500">{copy.dfIpv6}</span> : null}
       </div>
 
-      <p className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
+      <p className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm leading-relaxed text-slate-700">
         {encapsulation.detail[language]}
       </p>
 
@@ -229,7 +229,7 @@ export default function MtuLab() {
               [copy.packet, `${analysis.packetBytes} B`]
             ].map(([label, value]) => (
               <div key={label} className="rounded-lg border border-slate-100 bg-slate-50 p-3">
-                <dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{label}</dt>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">{label}</dt>
                 <dd className="mt-1 font-mono text-sm font-semibold text-slate-800">{value}</dd>
               </div>
             ))}
@@ -237,9 +237,9 @@ export default function MtuLab() {
 
           <div className={`rounded-lg border p-4 ${OUTCOME_STYLES[analysis.outcome]}`}>
             <p className="text-sm font-semibold">{copy.outcomes[analysis.outcome]}</p>
-            <p className="mt-2 text-xs leading-relaxed">{analysis.explanation[language]}</p>
+            <p className="mt-2 text-sm leading-relaxed">{analysis.explanation[language]}</p>
             {analysis.icmp ? (
-              <p className="mt-2 font-mono text-[11px]">
+              <p className="mt-2 font-mono text-sm">
                 {copy.icmp}: {analysis.icmp.name} · type {analysis.icmp.type} code {analysis.icmp.code} ·{' '}
                 {copy.reportedMtu} {analysis.icmp.reportedMtu} B
               </p>
@@ -254,7 +254,7 @@ export default function MtuLab() {
               <div tabIndex={0} className="mt-3 overflow-x-auto">
                 <table className="w-full min-w-[440px] text-left text-xs">
                   <thead>
-                    <tr className="text-[10px] uppercase tracking-wide text-slate-400">
+                    <tr className="text-xs uppercase tracking-wide text-slate-400">
                       <th className="pb-2 pr-3 font-semibold">{copy.colIndex}</th>
                       <th className="pb-2 pr-3 font-semibold">{copy.colTotal}</th>
                       <th className="pb-2 pr-3 font-semibold">{copy.colPayload}</th>
@@ -282,8 +282,8 @@ export default function MtuLab() {
 
           {analysis.overheadBytes > 0 ? (
             <div tabIndex={0} className="overflow-x-auto rounded-lg bg-slate-950 p-3">
-              <p className="font-mono text-[10px] text-slate-500">{copy.adjust}</p>
-              <pre className="mt-2 font-mono text-[11px] leading-relaxed text-emerald-300">
+              <p className="font-mono text-sm text-slate-500">{copy.adjust}</p>
+              <pre className="mt-2 font-mono text-sm leading-relaxed text-emerald-300">
                 <code>
                   {[
                     'interface Tunnel0',
@@ -300,15 +300,15 @@ export default function MtuLab() {
       <div className="mt-5 grid gap-3 md:grid-cols-3">
         <div className="rounded-lg border border-sky-200 bg-sky-50 p-4">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-sky-700">{copy.alignment}</h3>
-          <p className="mt-2 text-xs leading-relaxed text-sky-900">{copy.alignmentBody}</p>
+          <p className="mt-2 text-sm leading-relaxed text-sky-900">{copy.alignmentBody}</p>
         </div>
         <div className="rounded-lg border border-rose-200 bg-rose-50 p-4">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-rose-700">{copy.blackhole}</h3>
-          <p className="mt-2 text-xs leading-relaxed text-rose-900">{copy.blackholeBody}</p>
+          <p className="mt-2 text-sm leading-relaxed text-rose-900">{copy.blackholeBody}</p>
         </div>
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-amber-700">{copy.trap}</h3>
-          <p className="mt-2 text-xs leading-relaxed text-amber-900">{copy.trapBody}</p>
+          <p className="mt-2 text-sm leading-relaxed text-amber-900">{copy.trapBody}</p>
         </div>
       </div>
     </section>

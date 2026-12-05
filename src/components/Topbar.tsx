@@ -310,10 +310,10 @@ export default function Topbar() {
                     >
                       <EntryIcon className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[13px] font-medium text-slate-800">
+                        <span className="block min-w-0 break-words text-sm font-medium text-slate-800">
                           {item.entry[language]}
                         </span>
-                        <span className="block truncate text-[11px] text-slate-600">
+                        <span className="block min-w-0 break-words text-xs text-slate-600">
                           {language === 'it' ? item.entry.hintIt : item.entry.hintEn}
                         </span>
                       </span>
@@ -349,7 +349,7 @@ export default function Topbar() {
         <div className="ds-drawer-extra">
           <button
             type="button"
-            className="ds-btn ds-btn--block"
+            className="ds-drawer-link"
             onClick={() => {
               close();
               setIsSearchOpen(true);
@@ -360,7 +360,7 @@ export default function Topbar() {
           </button>
           <button
             type="button"
-            className="ds-btn ds-btn--block"
+            className="ds-drawer-link"
             aria-haspopup="dialog"
             onClick={() => {
               close();

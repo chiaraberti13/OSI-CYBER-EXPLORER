@@ -23,7 +23,7 @@ export default function LabManualLink({ lab }: { lab: AppView }) {
         <BookOpen className="h-4 w-4" aria-hidden="true" />
         {copy.label}
       </p>
-      <p className="mt-1 text-xs leading-relaxed text-indigo-900/90">{copy.intro}</p>
+      <p className="mt-1 text-sm leading-relaxed text-indigo-900/90">{copy.intro}</p>
       <ul className="mt-3 flex flex-wrap gap-2">
         {chapters.map((chapter) => (
           <li key={chapter.id}>

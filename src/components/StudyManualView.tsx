@@ -348,12 +348,12 @@ export default function StudyManualView() {
           onClick={() => {
             focusChapterTitleAfterChange.current = true;
           }}
-          className="group flex h-full min-h-11 flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          className="group flex h-full min-h-11 flex-col gap-3 rounded-xl border border-slate-200/80 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
         >
           <div className="flex items-start justify-between gap-2">
             <span
               aria-hidden="true"
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[13px] font-bold ${
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-bold ${
                 isCompleted ? 'bg-emerald-600 text-white' : 'bg-indigo-50 text-indigo-700'
               }`}
             >
@@ -361,7 +361,7 @@ export default function StudyManualView() {
             </span>
             {entryDomain ? (
               <span
-                className="shrink-0 rounded-full bg-slate-900 px-2 py-0.5 text-[10px] font-semibold text-white"
+                className="shrink-0 rounded-full bg-slate-900 px-2 py-0.5 text-xs font-semibold text-white"
                 aria-label={`${t.examWeight}: ${entryDomain.weight}%`}
               >
                 {entryDomain.weight}%
@@ -369,10 +369,10 @@ export default function StudyManualView() {
             ) : null}
           </div>
           <div className="min-w-0 flex-1">
-            <h3 className="text-[15px] font-semibold leading-snug tracking-tight text-slate-900 group-hover:text-indigo-800">
+            <h3 className="text-base font-semibold leading-snug tracking-tight text-slate-900 group-hover:text-indigo-800">
               {entry.order}. {entry.title[language]}
             </h3>
-            <p className="mt-1.5 line-clamp-2 text-[13px] leading-snug text-slate-500">{entry.summary[language]}</p>
+            <p className="mt-1.5 text-sm leading-snug text-slate-500">{entry.summary[language]}</p>
           </div>
           <div className="flex items-center gap-1.5 text-[12px] font-medium text-slate-400">
             <BookOpen aria-hidden="true" className="h-3.5 w-3.5" />
@@ -404,7 +404,7 @@ export default function StudyManualView() {
       <div className="flex flex-wrap items-center gap-2">
         <FlaskConical aria-hidden="true" className="h-4 w-4 text-indigo-600" />
         <span className="eyebrow text-indigo-700">{t.guidedLab}</span>
-        <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-slate-500 border border-slate-200">
+        <span className="rounded-full bg-white px-2 py-0.5 text-xs font-medium text-slate-500 border border-slate-200">
           {difficultyLabel[lab.difficulty]}
         </span>
       </div>
@@ -473,7 +473,7 @@ export default function StudyManualView() {
         <h1 id={headingId} className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-[28px]">
           {t.heading}
         </h1>
-        <p className="mt-1.5 text-[15px] text-slate-500">{t.intro}</p>
+        <p className="mt-1.5 text-base text-slate-500">{t.intro}</p>
         {/* A single, compact meta row: the dataset counts, the overall progress and the
             per-route progress sit on one wrapping line instead of four stacked blocks, so
             the reading pane starts higher. Every text node and aria-label is unchanged
@@ -513,7 +513,7 @@ export default function StudyManualView() {
               {t.resetProgress}
             </button>
           ) : null}
-          <span className="w-full text-[11px] text-slate-400">{t.progressStoredLocally}</span>
+          <span className="w-full text-xs text-slate-400">{t.progressStoredLocally}</span>
         </div>
       </header>
 
@@ -524,7 +524,7 @@ export default function StudyManualView() {
           <div className="mb-5">
             <ViewLink
               view="manual"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium text-indigo-700 transition-colors hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-indigo-700 transition-colors hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
             >
               <ArrowLeft aria-hidden="true" className="h-4 w-4" />
               {t.backToIndex}
@@ -543,13 +543,16 @@ export default function StudyManualView() {
           >
             <div className="hidden min-w-0 lg:flex lg:items-center lg:gap-2">
               <TrackMark track={chapterTrack} className="h-3.5 w-3.5" />
-              <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-indigo-700">
+              <span className="shrink-0 text-xs font-semibold uppercase tracking-wider text-indigo-700">
                 {chapterAlignment}
               </span>
               <span aria-hidden="true" className="text-slate-300">
                 /
               </span>
-              <span className="truncate text-[13px] font-semibold text-slate-800" title={chapter.title[language]}>
+              <span
+                className="min-w-0 break-words text-sm font-semibold text-slate-800"
+                title={chapter.title[language]}
+              >
                 {chapter.title[language]}
               </span>
             </div>
@@ -563,7 +566,7 @@ export default function StudyManualView() {
                   id={mobileChapterSelectId}
                   value={chapter.id}
                   onChange={(event) => selectChapter(event.target.value)}
-                  className="min-h-11 min-w-0 flex-1 truncate rounded-lg border border-slate-300 bg-white px-3 pr-8 text-[13px] font-semibold text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                  className="min-h-11 min-w-0 flex-1 min-w-0 break-words rounded-lg border border-slate-300 bg-white px-3 pr-8 text-sm font-semibold text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
                 >
                   {/* UX-32: when a filter hides the open chapter, keep a matching (hidden)
                     option so the controlled select stays valid and routing is preserved. */}
@@ -613,7 +616,7 @@ export default function StudyManualView() {
                     data-testid="mobile-topic-index"
                     value={activeTopic ?? ''}
                     onChange={(event) => jumpToTopic(event.target.value)}
-                    className="min-h-11 w-full truncate rounded-lg border border-slate-300 bg-white px-3 pr-8 text-[13px] font-medium text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                    className="min-h-11 w-full min-w-0 break-words rounded-lg border border-slate-300 bg-white px-3 pr-8 text-sm font-medium text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
                   >
                     {/* Until a topic is anchored the field shows the table-of-contents label
                       as a disabled placeholder, so the control reads as "jump to a topic". */}
@@ -675,7 +678,7 @@ export default function StudyManualView() {
               className="manual-reading-column min-w-0 space-y-6 xl:col-start-1 xl:row-start-1"
             >
               {/* Chapter overview card: alignment, title, summary and an in-chapter table of contents. */}
-              <div className="rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm md:p-6">
+              <div className="rounded-xl border border-slate-200/70 bg-white p-5 md:p-6">
                 <div className="flex flex-col items-start justify-between gap-4 sm:flex-row">
                   <div className="min-w-0">
                     <span className="flex items-center gap-1.5">
@@ -757,10 +760,10 @@ export default function StudyManualView() {
                   id={`topic-${topic.id}`}
                   aria-labelledby={`topic-h-${topic.id}`}
                   data-manual-topic={topic.id}
-                  className="scroll-mt-[13.5rem] rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm md:p-6 lg:scroll-mt-40"
+                  className="scroll-mt-[13.5rem] rounded-xl border border-slate-200/70 bg-white p-5 md:p-6 lg:scroll-mt-40"
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 id={`topic-h-${topic.id}`} className="text-lg font-semibold leading-7 text-slate-900">
+                  <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between">
+                    <h3 id={`topic-h-${topic.id}`} className="min-w-0 text-lg font-semibold leading-7 text-slate-900">
                       {idx + 1}. {topic.title[language]}
                     </h3>
                     {/* EDU-PROG: a formative "studied" toggle per topic — not a score or
@@ -905,7 +908,7 @@ export default function StudyManualView() {
                         className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-slate-600"
                       />
                       <span>
-                        <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                        <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
                           {t.previousChapter}
                         </span>
                         <span className="font-medium">
@@ -919,7 +922,7 @@ export default function StudyManualView() {
                   {nextChapter ? (
                     <button type="button" onClick={() => selectChapter(nextChapter.id)} className="ds-btn">
                       <span className="sm:text-right">
-                        <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                        <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
                           {t.nextChapter}
                         </span>
                         <span className="font-medium">
@@ -960,7 +963,7 @@ export default function StudyManualView() {
             <section
               data-testid="resume-summary"
               aria-label={t.resumeStudying}
-              className="mb-6 rounded-2xl border border-indigo-100 bg-indigo-50/50 p-5"
+              className="mb-6 rounded-xl border border-indigo-100 bg-indigo-50/50 p-5"
             >
               <h2 className="flex items-center gap-1.5 text-sm font-semibold text-indigo-800">
                 <History aria-hidden="true" className="h-4 w-4" />
@@ -969,7 +972,7 @@ export default function StudyManualView() {
               {/* Chapter progress is already shown in the header meta row and the route
                   group headers, so the summary adds only the topics-studied aggregate. */}
               <p
-                className="mt-2 text-[13px] text-slate-600"
+                className="mt-2 text-sm text-slate-600"
                 aria-label={`${t.topicProgress}: ${overallTopics.completed}/${overallTopics.total}`}
               >
                 {t.topicProgress}: {overallTopics.completed}/{overallTopics.total}
@@ -988,7 +991,7 @@ export default function StudyManualView() {
                   <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
                 </ViewLink>
               ) : (
-                <p className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-emerald-700">
+                <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700">
                   <CircleCheck aria-hidden="true" className="h-4 w-4" />
                   {t.allChaptersComplete}
                 </p>
@@ -1004,10 +1007,12 @@ export default function StudyManualView() {
                   <div className="mb-4 flex items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-2">
                       <TrackMark track={group.key} className="h-5 w-5" />
-                      <h2 className="truncate text-xl font-semibold tracking-tight text-slate-900">{groupLabel}</h2>
+                      <h2 className="min-w-0 break-words text-xl font-semibold tracking-tight text-slate-900">
+                        {groupLabel}
+                      </h2>
                     </div>
                     <span
-                      className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-500"
+                      className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-500"
                       aria-label={`${groupLabel} · ${t.chapterProgress}: ${groupCompletion.completed}/${groupCompletion.total}`}
                     >
                       {groupCompletion.completed}/{groupCompletion.total}

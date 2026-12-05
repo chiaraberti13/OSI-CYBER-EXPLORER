@@ -95,7 +95,7 @@ export default function PortsExplorer({
   return renderWrapper(
     <>
       {/* Modal Header */}
-      <div className="p-4 sm:p-6 border-b border-slate-100 bg-white flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10">
+      <div className="p-4 sm:p-6 border-b border-slate-100 bg-white flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10 shrink-0">
         <div className="flex items-center gap-3">
           <div className="rounded-xl bg-indigo-50 p-2.5">
             <Hash className="h-5 w-5 text-indigo-600" />
@@ -104,7 +104,7 @@ export default function PortsExplorer({
             <Title className="text-xl font-semibold tracking-tight text-slate-900">
               {language === 'en' ? 'Network Ports & Protocols' : 'Porte & Protocolli di Rete'}
             </Title>
-            <p className="text-[13px] font-medium text-slate-500">
+            <p className="text-sm font-medium text-slate-500">
               {language === 'en'
                 ? 'IANA port ranges, protocol associations, standard definitions and security'
                 : 'Intervalli di porte IANA, associazioni dei protocolli, definizioni standard e sicurezza'}
@@ -223,8 +223,8 @@ export default function PortsExplorer({
       </div>
 
       {/* Modal Footer */}
-      <div className="p-4 border-t border-slate-100 text-center bg-slate-50/30">
-        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
+      <div className="shrink-0 p-4 border-t border-slate-100 text-center bg-slate-50/30">
+        <p className="text-sm leading-snug text-slate-500 font-bold uppercase tracking-wider break-words">
           {language === 'en'
             ? 'IANA Port Ranges • Standard Protocol Mappings'
             : 'Intervalli di porte IANA • Associazioni standard dei protocolli'}

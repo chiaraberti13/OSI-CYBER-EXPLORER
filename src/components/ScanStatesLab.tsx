@@ -100,19 +100,19 @@ export default function ScanStatesLab() {
               </span>
               <dl className="mt-3 space-y-3 text-sm">
                 <div>
-                  <dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{copy.probe}</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">{copy.probe}</dt>
                   <dd className="mt-0.5 text-slate-700">{scanCase.probe[language]}</dd>
                 </div>
                 <div>
-                  <dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{copy.response}</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">{copy.response}</dt>
                   <dd className="mt-0.5 font-medium text-slate-900">{scanCase.response[language]}</dd>
                 </div>
                 <div>
-                  <dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{copy.deduction}</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">{copy.deduction}</dt>
                   <dd className="mt-0.5 text-slate-700">{scanCase.deduction[language]}</dd>
                 </div>
                 <div className="rounded-lg border border-indigo-100 bg-indigo-50/60 p-2.5">
-                  <dt className="text-[10px] font-semibold uppercase tracking-wide text-indigo-700">{copy.defender}</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-indigo-700">{copy.defender}</dt>
                   <dd className="mt-0.5 text-slate-700">{scanCase.defenderNote[language]}</dd>
                 </div>
               </dl>
@@ -121,7 +121,7 @@ export default function ScanStatesLab() {
         })}
       </ul>
 
-      <p className="mt-4 text-[11px] text-slate-500">{copy.note}</p>
+      <p className="mt-4 text-sm text-slate-500">{copy.note}</p>
     </section>
   );
 }

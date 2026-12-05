@@ -266,8 +266,8 @@ export default function PasswordHashLab() {
                 <Metric label={copy.lockoutBlocked} value={onlineResult.lockoutBlocked} />
                 <Metric label={copy.lockedAccounts} value={onlineResult.lockedAccounts} />
                 <div className="rounded-md bg-white p-2">
-                  <dt className="text-xs leading-relaxed text-slate-600">{copy.sprayDetected}</dt>
-                  <dd className="mt-1 text-xs font-semibold text-slate-900">
+                  <dt className="text-sm leading-relaxed text-slate-600">{copy.sprayDetected}</dt>
+                  <dd className="mt-1 text-sm font-semibold text-slate-900">
                     {onlineResult.sprayDetected ? copy.sprayDetectedYes : copy.sprayDetectedNo}
                   </dd>
                 </div>
@@ -311,12 +311,12 @@ export default function PasswordHashLab() {
               ))}
             </div>
           )}
-          <p className="mt-4 rounded-lg border border-indigo-200 bg-indigo-50 p-3 text-xs leading-relaxed text-indigo-950">
+          <p className="mt-4 rounded-lg border border-indigo-200 bg-indigo-50 p-3 text-sm leading-relaxed text-indigo-950">
             {model.costDisclaimer}
           </p>
         </article>
       </section>
-      <p className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
+      <p className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm leading-relaxed text-slate-700">
         {model.noNetwork}
       </p>
     </div>
@@ -340,7 +340,7 @@ function Toggle({ checked, label, onChange }: { checked: boolean; label: string;
 function Metric({ label, value }: { label: string; value: number }) {
   return (
     <div className="rounded-md bg-white p-2">
-      <dt className="text-xs leading-relaxed text-slate-600">{label}</dt>
+      <dt className="text-sm leading-relaxed text-slate-600">{label}</dt>
       <dd className="mt-1 font-mono text-sm font-semibold text-slate-900">{value}</dd>
     </div>
   );
@@ -409,10 +409,10 @@ function OfflineProfile({
           <dd className="mt-0.5 font-mono text-slate-800">{profile.totalUnits.toLocaleString()}</dd>
         </div>
       </dl>
-      <p className="mt-3 text-xs font-semibold text-slate-900">
+      <p className="mt-3 text-sm font-semibold text-slate-900">
         {profile.sampleFound ? copy.recovered : copy.notRecovered}
       </p>
-      <p className="mt-2 text-xs leading-relaxed text-slate-700">
+      <p className="mt-2 text-sm leading-relaxed text-slate-700">
         {profile.explanation[language]} {isFast ? model.fastExplanation : model.kdfExplanation}
       </p>
     </section>

@@ -59,7 +59,7 @@ export default function ConfigurationHardeningLab() {
 
   return (
     <div className="space-y-6">
-      <header className="rounded-xl border border-slate-200 bg-white p-6 md:p-8">
+      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         <div className="flex items-start gap-4">
           <div className="rounded-xl bg-indigo-50 p-3 text-indigo-700">
             <FileCode2 className="h-6 w-6" aria-hidden="true" />
@@ -93,7 +93,7 @@ export default function ConfigurationHardeningLab() {
         ].map((item) => (
           <div key={item.en} className="rounded-xl border border-slate-200 bg-white p-4">
             <p className="text-2xl font-semibold text-slate-900">{item.value}</p>
-            <p className="text-xs text-slate-500">{item[language]}</p>
+            <p className="text-sm text-slate-500">{item[language]}</p>
           </div>
         ))}
       </section>
@@ -155,22 +155,19 @@ export default function ConfigurationHardeningLab() {
         <article className="rounded-xl border border-slate-200 bg-white p-4 md:p-6">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-indigo-600">
+              <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600">
                 {AREA_LABELS[selected.area][language]}
               </p>
               <h2 className="mt-1 text-xl font-semibold text-slate-900">{selected.title[language]}</h2>
             </div>
             <div className="flex flex-wrap justify-end gap-1.5">
               <span
-                className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold ${RISK_LABELS[selected.changeRisk].style}`}
+                className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${RISK_LABELS[selected.changeRisk].style}`}
               >
                 {RISK_LABELS[selected.changeRisk][language]}
               </span>
               {selected.domains.map((id) => (
-                <span
-                  key={id}
-                  className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-600"
-                >
+                <span key={id} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
                   {DOMAIN_BY_ID.get(id)?.title[language]}
                 </span>
               ))}
@@ -220,10 +217,10 @@ export default function ConfigurationHardeningLab() {
             <div className="mt-3 grid gap-4 lg:grid-cols-2">
               <CodeBlock lines={selected.verifyCommands} label={language === 'it' ? 'Comandi show' : 'Show commands'} />
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-sky-800">
+                <p className="text-sm font-semibold uppercase tracking-wider text-sky-800">
                   {language === 'it' ? 'Evidenza attesa' : 'Expected evidence'}
                 </p>
-                <p className="mt-2 text-xs leading-relaxed text-sky-950">{selected.expectedEvidence[language]}</p>
+                <p className="mt-2 text-sm leading-relaxed text-sky-950">{selected.expectedEvidence[language]}</p>
               </div>
             </div>
           </section>
@@ -233,14 +230,14 @@ export default function ConfigurationHardeningLab() {
             aria-label={language === 'it' ? 'Sicurezza del cambiamento' : 'Change safety'}
           >
             <div className="rounded-xl border border-orange-200 bg-orange-50 p-4 text-orange-950">
-              <h3 className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider">
+              <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider">
                 <AlertTriangle className="h-4 w-4" aria-hidden="true" />
                 {language === 'it' ? 'Avvertenza prima del change' : 'Pre-change warning'}
               </h3>
-              <p className="mt-2 text-xs leading-relaxed">{selected.changeWarning[language]}</p>
+              <p className="mt-2 text-sm leading-relaxed">{selected.changeWarning[language]}</p>
             </div>
             <div className="rounded-xl border border-violet-100 bg-violet-50/60 p-4 text-violet-950">
-              <h3 className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider">
+              <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider">
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
                 Rollback
               </h3>
@@ -250,7 +247,7 @@ export default function ConfigurationHardeningLab() {
             </div>
           </section>
 
-          <div className="mt-4 border-t border-slate-100 pt-4 text-[10px] leading-relaxed text-slate-500">
+          <div className="mt-4 border-t border-slate-100 pt-4 text-sm leading-relaxed text-slate-500">
             <p>
               <strong>{language === 'it' ? 'Tecniche contrastate:' : 'Countered techniques:'}</strong>{' '}
               {selected.techniqueIds.map((id) => TECHNIQUE_BY_ID.get(id)?.name[language]).join(' · ')}
@@ -320,11 +317,11 @@ function Explanation({
       : 'border-emerald-100 bg-emerald-50/60 text-emerald-950';
   return (
     <div className={`rounded-lg border p-3 ${style}`}>
-      <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider">
+      <p className="flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider">
         <Icon className="h-3.5 w-3.5" aria-hidden="true" />
         {label}
       </p>
-      <p className="mt-2 text-xs leading-relaxed">{text}</p>
+      <p className="mt-2 text-sm leading-relaxed">{text}</p>
     </div>
   );
 }
@@ -334,7 +331,7 @@ function CodeBlock({ lines, label, compact = false }: { lines: string[]; label: 
     <pre
       aria-label={label}
       tabIndex={0}
-      className={`overflow-x-auto rounded-lg bg-slate-950 text-slate-100 ${compact ? 'p-2.5 text-[10px]' : 'p-3 text-xs'} leading-relaxed`}
+      className={`overflow-x-auto rounded-lg bg-slate-950 text-slate-100 ${compact ? 'p-2.5 text-sm' : 'p-3 text-sm'} leading-relaxed`}
     >
       <code>{lines.join('\n')}</code>
     </pre>

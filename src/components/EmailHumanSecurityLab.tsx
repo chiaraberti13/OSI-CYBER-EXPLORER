@@ -55,7 +55,7 @@ export default function EmailHumanSecurityLab() {
 
   return (
     <div className="space-y-6">
-      <header className="rounded-xl border border-slate-200 bg-white p-6 md:p-8">
+      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         <div className="flex items-start gap-4">
           <div className="rounded-xl bg-orange-50 p-3 text-orange-800">
             <MailWarning className="h-6 w-6" aria-hidden="true" />
@@ -94,7 +94,7 @@ export default function EmailHumanSecurityLab() {
         ].map((item) => (
           <div key={item.en} className="rounded-xl border border-slate-200 bg-white p-4">
             <p className="text-2xl font-semibold text-slate-900">{item.value}</p>
-            <p className="text-xs text-slate-500">{item[language]}</p>
+            <p className="text-sm text-slate-500">{item[language]}</p>
           </div>
         ))}
       </section>
@@ -103,7 +103,7 @@ export default function EmailHumanSecurityLab() {
           <ShieldCheck className="h-4 w-4" aria-hidden="true" />
           {language === 'it' ? 'Principio defense-in-depth' : 'Defense-in-depth principle'}
         </p>
-        <p className="mt-2 text-xs leading-relaxed">
+        <p className="mt-2 text-sm leading-relaxed">
           {language === 'it'
             ? 'Mail autenticata, sandbox clean, MFA o formazione descrivono controlli diversi e fallibili. La prova correla consegna, interazione, identità, endpoint, token e processo aziendale.'
             : 'Authenticated mail, a clean sandbox, MFA, or training describe different fallible controls. Proof correlates delivery, interaction, identity, endpoints, tokens, and the business process.'}
@@ -151,7 +151,7 @@ export default function EmailHumanSecurityLab() {
             >
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-orange-800">
+                  <p className="text-sm font-semibold uppercase tracking-wider text-orange-800">
                     {AREA_LABELS[item.area][language]}
                   </p>
                   <h3 className="mt-1 text-base font-semibold text-slate-900">{item.title[language]}</h3>
@@ -160,7 +160,7 @@ export default function EmailHumanSecurityLab() {
                   {item.planes.map((value) => (
                     <span
                       key={value}
-                      className="rounded-full bg-indigo-50 px-2 py-1 text-[9px] font-semibold text-indigo-800"
+                      className="rounded-full bg-indigo-50 px-2 py-1 text-xs font-semibold text-indigo-800"
                     >
                       {PLANE_LABELS[value][language]}
                     </span>
@@ -171,7 +171,7 @@ export default function EmailHumanSecurityLab() {
                 <ol className="space-y-2">
                   {item.deliveryPath.map((step, index) => (
                     <li key={step.en} className="flex gap-2">
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-200 text-[9px] font-bold text-sky-900">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-200 text-xs font-bold text-sky-900">
                         {index + 1}
                       </span>
                       <span>{step[language]}</span>
@@ -194,12 +194,12 @@ export default function EmailHumanSecurityLab() {
                 <List items={item.verification.map((value) => value[language])} />
               </Info>
               <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-slate-700">
-                <p className="text-[10px] font-semibold uppercase tracking-wider">
+                <p className="text-sm font-semibold uppercase tracking-wider">
                   {uiMessages(language).shared.technicalCaveat}
                 </p>
-                <p className="mt-2 text-xs leading-relaxed">{item.caveat[language]}</p>
+                <p className="mt-2 text-sm leading-relaxed">{item.caveat[language]}</p>
               </div>
-              <div className="mt-3 border-t border-slate-100 pt-3 text-[10px] leading-relaxed text-slate-500">
+              <div className="mt-3 border-t border-slate-100 pt-3 text-sm leading-relaxed text-slate-500">
                 <p>
                   <strong>{uiMessages(language).shared.techniques}</strong>{' '}
                   {item.techniqueIds.map((id) => TECHNIQUE_BY_ID.get(id)?.name[language]).join(' · ')}
@@ -244,11 +244,11 @@ function Info({
 }) {
   return (
     <section className={`mt-3 rounded-lg border p-3 ${TONES[tone]}`}>
-      <h4 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider">
+      <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider">
         <Icon className="h-3.5 w-3.5" aria-hidden="true" />
         {label}
       </h4>
-      <div className="mt-2 text-xs leading-relaxed">{children}</div>
+      <div className="mt-2 text-sm leading-relaxed">{children}</div>
     </section>
   );
 }

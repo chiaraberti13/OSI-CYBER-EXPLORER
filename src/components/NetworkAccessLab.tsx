@@ -184,7 +184,7 @@ export default function NetworkAccessLab() {
 
   return (
     <div className="space-y-8">
-      <header className="rounded-xl border border-slate-200 bg-white p-6 md:p-8">
+      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         <p className="eyebrow">CCNA 1.11 · 2.1 · 2.2 · 2.3 · 2.4 · 2.5 · 2.6 · 2.7 · 2.8 · 2.9</p>
         <h1 className="mt-2 text-2xl font-semibold text-slate-900">{t.title}</h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{t.subtitle}</p>
@@ -244,10 +244,10 @@ export default function NetworkAccessLab() {
             className={`mt-5 rounded-lg border p-4 text-sm ${trunk.result?.forwarded ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800'}`}
           >
             <p className="font-semibold">{trunkMessage}</p>
-            <p className="mt-2 font-mono text-xs opacity-80">allowed: {trunk.allowed.join(', ')}</p>
+            <p className="mt-2 font-mono text-sm opacity-80">allowed: {trunk.allowed.join(', ')}</p>
           </div>
         )}
-        <p className="mt-4 rounded-lg border border-sky-100 bg-sky-50 p-3 text-xs leading-relaxed text-sky-900">
+        <p className="mt-4 rounded-lg border border-sky-100 bg-sky-50 p-3 text-sm leading-relaxed text-sky-900">
           {t.nativeWarning}
         </p>
       </section>
@@ -256,7 +256,7 @@ export default function NetworkAccessLab() {
 
       <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6" aria-labelledby="stp-title">
         <SectionTitle icon={Waypoints} title={t.stpTitle} id="stp-title" />
-        <p className="mt-3 text-xs leading-relaxed text-slate-600">{t.rootRule}</p>
+        <p className="mt-3 text-sm leading-relaxed text-slate-600">{t.rootRule}</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {[
             ['SW1', sw1Priority, setSw1Priority, '00:11:22:33:44:01'],
@@ -269,9 +269,7 @@ export default function NetworkAccessLab() {
               <div className="flex items-center justify-between">
                 <h3 className="font-semibold text-slate-900">{String(id)}</h3>
                 {rootBridge?.id === id ? (
-                  <span className="rounded-full bg-indigo-600 px-2 py-1 text-[10px] font-semibold text-white">
-                    ROOT
-                  </span>
+                  <span className="rounded-full bg-indigo-600 px-2 py-1 text-xs font-semibold text-white">ROOT</span>
                 ) : null}
               </div>
               <label className="mt-3 block space-y-1.5 text-xs text-slate-600">
@@ -288,7 +286,7 @@ export default function NetworkAccessLab() {
                   ))}
                 </select>
               </label>
-              <p className="mt-3 font-mono text-xs text-slate-500">MAC {String(mac)}</p>
+              <p className="mt-3 font-mono text-sm text-slate-500">MAC {String(mac)}</p>
             </article>
           ))}
         </div>
@@ -317,14 +315,14 @@ export default function NetworkAccessLab() {
             </div>
           </div>
         </div>
-        <p className="mt-4 rounded-lg border border-amber-100 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
+        <p className="mt-4 rounded-lg border border-amber-100 bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
           {t.costNote}
         </p>
         <div className="mt-5 grid gap-3 md:grid-cols-2">
           {STP_ROLES.map((item) => (
             <article key={item.name} className="rounded-lg border border-slate-200 p-3">
               <h3 className="text-xs font-semibold text-slate-900">{item.name}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{item.detail[language]}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{item.detail[language]}</p>
             </article>
           ))}
         </div>
@@ -362,8 +360,8 @@ export default function NetworkAccessLab() {
         >
           {etherChannelUp ? t.formed : t.notFormed}
         </p>
-        <p className="mt-3 text-xs leading-relaxed text-slate-600">{t.etherNote}</p>
-        <ul className="mt-4 space-y-2 rounded-lg bg-slate-50 p-4 text-xs leading-relaxed text-slate-600">
+        <p className="mt-3 text-sm leading-relaxed text-slate-600">{t.etherNote}</p>
+        <ul className="mt-4 space-y-2 rounded-lg bg-slate-50 p-4 text-sm leading-relaxed text-slate-600">
           {ETHERCHANNEL_REQUIREMENTS.map((item) => (
             <li key={item.en}>• {item[language]}</li>
           ))}
@@ -376,7 +374,7 @@ export default function NetworkAccessLab() {
           {WIRELESS_ROWS.map((row) => (
             <article key={row.topic.en} className="rounded-lg border border-slate-200 p-4">
               <h3 className="text-sm font-semibold text-slate-900">{row.topic[language]}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">{row.detail[language]}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{row.detail[language]}</p>
             </article>
           ))}
         </div>
@@ -385,7 +383,7 @@ export default function NetworkAccessLab() {
           {WIRELESS_PRINCIPLES.map((item) => (
             <article key={item.title.en} className="rounded-lg border border-slate-200 p-4">
               <h4 className="text-sm font-semibold text-slate-900">{item.title[language]}</h4>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.detail[language]}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.detail[language]}</p>
             </article>
           ))}
         </div>
@@ -404,7 +402,7 @@ export default function NetworkAccessLab() {
                 id: 'method',
                 header: t.method,
                 heading: true,
-                cellClassName: 'font-mono text-[11px] text-indigo-700',
+                cellClassName: 'font-mono text-xs text-indigo-700',
                 cell: (row) => (typeof row.method === 'string' ? row.method : row.method[language])
               },
               { id: 'detail', header: t.mgmtDetail, cell: (row) => row.detail[language] },
@@ -421,18 +419,18 @@ export default function NetworkAccessLab() {
 
       <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6" aria-labelledby="wlan-gui-title">
         <SectionTitle icon={Radio} title={t.guiTitle} id="wlan-gui-title" />
-        <p className="mt-3 max-w-4xl text-xs leading-relaxed text-slate-600">{t.guiIntro}</p>
+        <p className="mt-3 max-w-4xl text-sm leading-relaxed text-slate-600">{t.guiIntro}</p>
         <ol className="mt-4 space-y-3">
           {WLAN_GUI_STEPS.map((step, index) => (
             <li key={step.tab} className="rounded-lg border border-slate-200 p-4">
               <div className="flex flex-wrap items-baseline gap-2">
-                <span className="font-mono text-[10px] font-semibold text-indigo-600">{index + 1}</span>
+                <span className="font-mono text-xs font-semibold text-indigo-600">{index + 1}</span>
                 <code className="text-xs font-semibold text-slate-900">{step.tab}</code>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 <strong>{t.guiFields}:</strong> {step.fields[language]}
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-amber-900">
+              <p className="mt-2 text-sm leading-relaxed text-amber-900">
                 <strong>{t.guiNote}:</strong> {step.note[language]}
               </p>
             </li>
@@ -471,7 +469,7 @@ export default function NetworkAccessLab() {
               {
                 id: 'verify',
                 header: t.verify,
-                cell: (item) => <code className="text-[11px] text-indigo-700">{item.verify}</code>
+                cell: (item) => <code className="text-xs text-indigo-700">{item.verify}</code>
               }
             ]}
           />
@@ -480,17 +478,17 @@ export default function NetworkAccessLab() {
 
       <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6" aria-labelledby="config-title">
         <SectionTitle icon={Cable} title={t.configTitle} id="config-title" />
-        <p className="mt-3 text-xs leading-relaxed text-slate-600">{t.configNote}</p>
+        <p className="mt-3 text-sm leading-relaxed text-slate-600">{t.configNote}</p>
         <div className="mt-4 grid gap-4 xl:grid-cols-2">
           <pre
             tabIndex={0}
-            className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300"
+            className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-sm leading-relaxed text-emerald-300"
           >
             <code>{VLAN_CONFIG}</code>
           </pre>
           <pre
             tabIndex={0}
-            className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-sky-300"
+            className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-sm leading-relaxed text-sky-300"
           >
             <code>{L2_SECURITY_CONFIG}</code>
           </pre>

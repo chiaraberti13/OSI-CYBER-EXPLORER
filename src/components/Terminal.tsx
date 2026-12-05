@@ -49,7 +49,7 @@ export default function Terminal() {
   };
 
   return (
-    <div className="bg-code-bg border border-stroke rounded-2xl overflow-hidden flex flex-col h-full font-mono text-[13px] shadow-card">
+    <div className="bg-code-bg border border-stroke rounded-xl overflow-hidden flex flex-col h-full font-mono text-sm shadow-card">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
         <div className="flex items-center gap-2.5">
           <span className="select-none font-mono text-xs text-code-dim">$_</span>
@@ -76,10 +76,10 @@ export default function Terminal() {
               <span className="h-1.5 w-1.5 rounded-full bg-[#5fd39b]" />
             </div>
             <p className="mb-1.5 font-sans text-sm font-semibold not-italic text-[#eef1f6]">{labels.emptyTitle}</p>
-            <p className="mb-3 max-w-[240px] font-sans text-[13px] normal-case leading-relaxed tracking-normal text-code-ink">
+            <p className="mb-3 max-w-[240px] font-sans text-sm normal-case leading-relaxed tracking-normal text-code-ink">
               {labels.emptyBody}
             </p>
-            <p className="max-w-[240px] font-sans text-[13px] normal-case leading-relaxed tracking-normal text-[#f1bb5a]">
+            <p className="max-w-[240px] font-sans text-sm normal-case leading-relaxed tracking-normal text-[#f1bb5a]">
               {labels.emptyHint}
             </p>
           </div>

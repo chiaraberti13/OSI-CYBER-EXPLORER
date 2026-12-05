@@ -355,7 +355,7 @@ export default function StpConvergenceLab() {
             <dd className="mt-1 leading-relaxed text-indigo-950">{copy.modelBridge}</dd>
           </div>
         </dl>
-        <p className="mt-3 border-t border-indigo-200 pt-3 font-mono text-[11px] leading-relaxed text-indigo-900">
+        <p className="mt-3 border-t border-indigo-200 pt-3 font-mono text-sm leading-relaxed text-indigo-900">
           {copy.tieVector}
         </p>
       </div>
@@ -381,13 +381,13 @@ export default function StpConvergenceLab() {
                 <div className="flex items-center justify-between gap-2">
                   <h4 className="text-sm font-semibold text-slate-900">{item.name}</h4>
                   {isRoot ? (
-                    <span className="rounded-full bg-indigo-600 px-2 py-0.5 text-[10px] font-semibold text-white">
+                    <span className="rounded-full bg-indigo-600 px-2 py-0.5 text-xs font-semibold text-white">
                       ROOT
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-1 text-[11px] leading-snug text-slate-500">{item.role[language]}</p>
-                <label className="mt-2 block text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                <p className="mt-1 text-sm leading-snug text-slate-500">{item.role[language]}</p>
+                <label className="mt-2 block text-xs font-semibold uppercase tracking-wide text-slate-500">
                   {copy.configuredPriority}
                   <select
                     value={value}
@@ -404,7 +404,7 @@ export default function StpConvergenceLab() {
                     ))}
                   </select>
                 </label>
-                <p className="mt-2 text-[10px] text-slate-500">
+                <p className="mt-2 text-sm text-slate-500">
                   <span className="font-semibold uppercase tracking-wide">{copy.effectivePriority}: </span>
                   <span className="font-mono">{converged ? converged.bridgeIds[item.id].text : item.mac}</span>
                 </p>
@@ -429,7 +429,7 @@ export default function StpConvergenceLab() {
               <div className="mt-3">
                 <TopologyDiagram result={converged} label={copy.diagram} />
               </div>
-              <div className="mt-2 flex flex-wrap gap-3 text-[11px] text-slate-500">
+              <div className="mt-2 flex flex-wrap gap-3 text-xs text-slate-500">
                 {(['root', 'designated', 'alternate'] as StpPortRole[]).map((role) => (
                   <span key={role} className="inline-flex items-center gap-1.5">
                     <span className={`inline-block h-2 w-2 rounded-full ${ROLE_STYLES[role].dot}`} />
@@ -441,23 +441,21 @@ export default function StpConvergenceLab() {
 
             <div className="space-y-3">
               <div className="rounded-lg border border-indigo-200 bg-indigo-50 p-4">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-indigo-600">{copy.root}</p>
+                <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600">{copy.root}</p>
                 <p className="mt-1 text-sm font-semibold text-indigo-900">{nameOf(converged.rootId)}</p>
-                <p className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-indigo-600">
-                  {copy.bridgeId}
-                </p>
-                <p className="font-mono text-xs text-indigo-900">{converged.bridgeIds[converged.rootId].text}</p>
+                <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-indigo-600">{copy.bridgeId}</p>
+                <p className="font-mono text-sm text-indigo-900">{converged.bridgeIds[converged.rootId].text}</p>
               </div>
               <div className="rounded-lg border border-slate-200 p-4">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{copy.blocked}</p>
+                <p className="text-sm font-semibold uppercase tracking-wide text-slate-400">{copy.blocked}</p>
                 <ul className="mt-2 space-y-1.5 text-xs text-slate-700">
                   {converged.blockedLinkIds.length === 0 ? (
                     <li>{copy.none}</li>
                   ) : (
                     converged.blockedLinkIds.map((id) => (
                       <li key={id}>
-                        <span className="font-mono text-[11px] text-rose-700">{id}</span>
-                        <span className="block text-[11px] leading-snug text-slate-500">
+                        <span className="font-mono text-xs text-rose-700">{id}</span>
+                        <span className="block text-xs leading-snug text-slate-500">
                           {STP_LINK_LABELS[id]?.[language]}
                         </span>
                       </li>
@@ -524,7 +522,7 @@ export default function StpConvergenceLab() {
                     header: copy.colRole,
                     cell: (port) => (
                       <span
-                        className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${ROLE_STYLES[port.role].badge}`}
+                        className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${ROLE_STYLES[port.role].badge}`}
                       >
                         {copy.roles[port.role]}
                       </span>
@@ -550,7 +548,7 @@ export default function StpConvergenceLab() {
                     id: 'why',
                     header: copy.colWhy,
                     cell: (port) => (
-                      <span className="text-xs leading-relaxed text-slate-600">{port.reason[language]}</span>
+                      <span className="text-sm leading-relaxed text-slate-600">{port.reason[language]}</span>
                     )
                   }
                 ]}
@@ -561,15 +559,15 @@ export default function StpConvergenceLab() {
           <div className="grid gap-3 md:grid-cols-3">
             <div className="rounded-lg border border-sky-200 bg-sky-50 p-4">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-sky-700">{copy.order}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-sky-900">{copy.orderBody}</p>
+              <p className="mt-2 text-sm leading-relaxed text-sky-900">{copy.orderBody}</p>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{copy.pvst}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-700">{copy.pvstBody}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-700">{copy.pvstBody}</p>
             </div>
             <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-amber-700">{copy.trap}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-amber-900">{copy.trapBody}</p>
+              <p className="mt-2 text-sm leading-relaxed text-amber-900">{copy.trapBody}</p>
             </div>
           </div>
 
@@ -588,12 +586,12 @@ export default function StpConvergenceLab() {
                   <div className="flex items-center justify-between gap-2">
                     <h4 className="text-sm font-semibold text-slate-900">{modeOption.name}</h4>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${modeOption.active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}`}
+                      className={`rounded-full px-2 py-0.5 text-xs font-semibold ${modeOption.active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}`}
                     >
                       {modeOption.active ? copy.currentModel : copy.notModelled}
                     </span>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">{modeOption.body}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{modeOption.body}</p>
                 </article>
               ))}
             </div>

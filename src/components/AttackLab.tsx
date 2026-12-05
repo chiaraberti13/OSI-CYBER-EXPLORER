@@ -256,14 +256,14 @@ export default function AttackLab() {
         <div className="relative">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 mb-3">
             <Target className="w-3.5 h-3.5 text-red-400" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-200">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-200">
               {language === 'it' ? 'Attacco → Difesa' : 'Attack → Defense'}
             </span>
           </div>
           <h1 className="text-2xl md:text-3xl font-semibold tracking-tight uppercase">{t.title}</h1>
           <p className="text-slate-300 text-sm mt-2 max-w-2xl leading-relaxed">{t.subtitle}</p>
           <div
-            className="mt-4 flex max-w-3xl items-start gap-2 rounded-lg border border-amber-300/30 bg-amber-300/10 px-3 py-2 text-xs leading-relaxed text-amber-100"
+            className="mt-4 flex max-w-3xl items-start gap-2 rounded-lg border border-amber-300/30 bg-amber-300/10 px-3 py-2 text-sm leading-relaxed text-amber-100"
             role="note"
           >
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -278,7 +278,7 @@ export default function AttackLab() {
         {/* Left: attack picker */}
         <aside className="lg:col-span-4 xl:col-span-3 border-b lg:border-b-0 lg:border-r border-slate-100 bg-slate-50/40">
           <div className="p-4 border-b border-slate-100">
-            <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-2 px-1">{t.pick}</p>
+            <p className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2 px-1">{t.pick}</p>
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
@@ -298,7 +298,7 @@ export default function AttackLab() {
                     className="w-1.5 h-1.5 rounded-full"
                     style={{ backgroundColor: OSI_LAYERS.find((l) => l.id === group.layer)?.color }}
                   />
-                  <span className="text-[9px] font-semibold text-slate-500 uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
                     L{group.layer} · {group.name}
                   </span>
                 </div>
@@ -316,9 +316,9 @@ export default function AttackLab() {
                             : 'bg-transparent border-transparent text-slate-500 hover:bg-white hover:border-slate-200'
                         }`}
                       >
-                        <span className="truncate">{nameOf(w.scenarioId)}</span>
+                        <span className="min-w-0 break-words">{nameOf(w.scenarioId)}</span>
                         <span
-                          className={`text-[8px] font-semibold uppercase px-1.5 py-0.5 rounded border shrink-0 ${SEVERITY_STYLE[w.severity]}`}
+                          className={`text-xs font-semibold uppercase px-1.5 py-0.5 rounded border shrink-0 ${SEVERITY_STYLE[w.severity]}`}
                         >
                           {w.severity}
                         </span>
@@ -338,13 +338,13 @@ export default function AttackLab() {
             <div>
               <div className="flex items-center gap-2 flex-wrap mb-2">
                 <span
-                  className="text-[10px] font-semibold uppercase px-2 py-1 rounded-md text-slate-950"
+                  className="text-xs font-semibold uppercase px-2 py-1 rounded-md text-slate-950"
                   style={{ backgroundColor: layerColor }}
                 >
                   {t.layer} {wt.layer}
                 </span>
                 <span
-                  className={`text-[10px] font-semibold uppercase px-2 py-1 rounded-md border ${SEVERITY_STYLE[wt.severity]}`}
+                  className={`text-xs font-semibold uppercase px-2 py-1 rounded-md border ${SEVERITY_STYLE[wt.severity]}`}
                 >
                   {t.severity}: {wt.severity}
                 </span>
@@ -382,7 +382,7 @@ export default function AttackLab() {
                 <div className="w-12 h-12 rounded-xl bg-red-600 text-white flex items-center justify-center shadow-red-500/20">
                   <Skull className="w-6 h-6" />
                 </div>
-                <span className="text-[9px] font-semibold uppercase tracking-wider text-slate-500">{t.attacker}</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">{t.attacker}</span>
               </div>
 
               {/* Path */}
@@ -420,7 +420,7 @@ export default function AttackLab() {
                 >
                   <Server className="w-6 h-6" />
                 </div>
-                <span className="text-[9px] font-semibold uppercase tracking-wider text-slate-500">{t.target}</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">{t.target}</span>
               </div>
             </div>
           </div>
@@ -438,18 +438,18 @@ export default function AttackLab() {
             <button onClick={handleReset} aria-label={t.reset} className="ds-btn">
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
-            <span className="text-[10px] font-mono text-slate-400 ml-1">
+            <span className="text-xs font-mono text-slate-400 ml-1">
               {Math.min(revealed, timeline.length)}/{timeline.length}
             </span>
           </div>
 
           {/* Kill chain */}
-          <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-3">{t.killchain}</p>
+          <p className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3">{t.killchain}</p>
 
           {revealed === 0 && (
             <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/50 p-6 text-center">
               <p className="text-sm text-slate-500 font-medium">{t.hint}</p>
-              <p className="text-xs text-slate-400 mt-2">{t.tip}</p>
+              <p className="text-sm text-slate-400 mt-2">{t.tip}</p>
             </div>
           )}
 
@@ -468,23 +468,23 @@ export default function AttackLab() {
                         <div className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
                           <ShieldCheck className="w-4 h-4" />
                         </div>
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
                           {t.defenseCard}
                         </span>
                         <span className="text-sm font-semibold text-emerald-900">· {wt.defense.name[language]}</span>
                       </div>
                       <div className="grid sm:grid-cols-2 gap-3 pl-9">
                         <div>
-                          <p className="text-[9px] font-semibold uppercase tracking-wider text-emerald-600 mb-0.5">
+                          <p className="text-sm font-semibold uppercase tracking-wider text-emerald-600 mb-0.5">
                             {t.how}
                           </p>
-                          <p className="text-xs text-slate-700 leading-relaxed">{wt.defense.action[language]}</p>
+                          <p className="text-sm text-slate-700 leading-relaxed">{wt.defense.action[language]}</p>
                         </div>
                         <div>
-                          <p className="text-[9px] font-semibold uppercase tracking-wider text-emerald-600 mb-0.5">
+                          <p className="text-sm font-semibold uppercase tracking-wider text-emerald-600 mb-0.5">
                             {t.why}
                           </p>
-                          <p className="text-xs text-slate-700 leading-relaxed">{wt.defense.mechanism[language]}</p>
+                          <p className="text-sm text-slate-700 leading-relaxed">{wt.defense.mechanism[language]}</p>
                         </div>
                       </div>
                     </motion.div>
@@ -513,7 +513,7 @@ export default function AttackLab() {
                         >
                           {ok ? t.outcomeOK : t.outcomeKO}
                         </p>
-                        <p className="text-xs text-slate-700 leading-relaxed mt-0.5">
+                        <p className="text-sm text-slate-700 leading-relaxed mt-0.5">
                           {ok ? wt.outcomeBlocked[language] : wt.outcomeSuccess[language]}
                         </p>
                       </div>
@@ -537,12 +537,12 @@ export default function AttackLab() {
                       <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-white ${actor.dot}`}>
                         <ActorIcon className="w-4 h-4" />
                       </div>
-                      <span className="text-[8px] font-mono text-slate-400">{entry.index + 1}</span>
+                      <span className="text-xs font-mono text-slate-400">{entry.index + 1}</span>
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span
-                          className={`text-[8px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded border ${actor.badge}`}
+                          className={`text-xs font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded border ${actor.badge}`}
                         >
                           {actor.label[language]}
                         </span>
@@ -552,15 +552,15 @@ export default function AttackLab() {
                           {entry.step.title[language]}
                         </h4>
                         {entry.blocked && (
-                          <span className="inline-flex items-center gap-1 text-[8px] font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">
                             <Ban className="w-2.5 h-2.5" />
                             {t.blocked}
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-slate-600 leading-relaxed mt-1">{entry.step.detail[language]}</p>
+                      <p className="text-sm text-slate-600 leading-relaxed mt-1">{entry.step.detail[language]}</p>
                       {entry.step.packet && (
-                        <div className="mt-2 inline-block bg-slate-900 text-emerald-300 font-mono text-[10px] px-2.5 py-1 rounded">
+                        <div className="mt-2 inline-block bg-slate-900 text-emerald-300 font-mono text-xs px-2.5 py-1 rounded">
                           {entry.step.packet}
                         </div>
                       )}

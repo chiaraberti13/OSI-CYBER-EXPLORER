@@ -70,13 +70,13 @@ export default function PortsPanel({
           }`}
         >
           <div className="flex justify-between items-center mb-1">
-            <span className="text-[10px] font-bold text-amber-600 uppercase tracking-wider leading-none">
+            <span className="text-xs font-bold text-amber-600 uppercase tracking-wider leading-none">
               {language === 'en' ? 'Well-Known' : 'Porte Ben Note'}
             </span>
             <Lock className="w-3.5 h-3.5 text-amber-500" />
           </div>
           <h2 className="font-mono text-xs font-bold text-slate-700">0 - 1023</h2>
-          <p className="text-[11px] text-slate-500 mt-1 lines-clamp-2">
+          <p className="text-sm text-slate-500 mt-1 lines-clamp-2">
             {language === 'en'
               ? 'System ports: include services such as HTTP, DNS and SSH; not every number is assigned.'
               : 'Porte di sistema: includono servizi come HTTP, DNS e SSH; non tutti i numeri sono assegnati.'}
@@ -94,13 +94,13 @@ export default function PortsPanel({
           }`}
         >
           <div className="flex justify-between items-center mb-1">
-            <span className="text-[10px] font-bold text-blue-600 uppercase tracking-wider leading-none">
+            <span className="text-xs font-bold text-blue-600 uppercase tracking-wider leading-none">
               {language === 'en' ? 'Registered' : 'Porte Registrate'}
             </span>
             <Unlock className="w-3.5 h-3.5 text-blue-500" />
           </div>
           <h2 className="font-mono text-xs font-bold text-slate-700">1024 - 49151</h2>
-          <p className="text-[11px] text-slate-500 mt-1 lines-clamp-2">
+          <p className="text-sm text-slate-500 mt-1 lines-clamp-2">
             {language === 'en'
               ? 'User ports: include registered application services. Registration does not certify security.'
               : 'Porte utente: includono servizi applicativi registrati. La registrazione non certifica la sicurezza.'}
@@ -118,13 +118,13 @@ export default function PortsPanel({
           }`}
         >
           <div className="flex justify-between items-center mb-1">
-            <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider leading-none">
+            <span className="text-xs font-bold text-emerald-600 uppercase tracking-wider leading-none">
               {language === 'en' ? 'Dynamic / Private' : 'Porte Dinamiche'}
             </span>
             <Activity className="w-3.5 h-3.5 text-emerald-500" />
           </div>
           <h2 className="font-mono text-xs font-bold text-slate-700">49152 - 65535</h2>
-          <p className="text-[11px] text-slate-500 mt-1 lines-clamp-2">
+          <p className="text-sm text-slate-500 mt-1 lines-clamp-2">
             {language === 'en'
               ? 'Private/dynamic range, not assigned by IANA. The operating system may use a different ephemeral range.'
               : 'Intervallo privato/dinamico, non assegnato da IANA. Il sistema operativo può usare un diverso intervallo effimero.'}
@@ -209,7 +209,7 @@ export default function PortsPanel({
         </div>
       </div>
 
-      <div className="px-6 py-2.5 border-b border-slate-100 bg-indigo-50/40 text-[10px] text-indigo-700 flex flex-wrap items-center justify-between gap-2">
+      <div className="px-6 py-2.5 border-b border-slate-100 bg-indigo-50/40 text-xs text-indigo-700 flex flex-wrap items-center justify-between gap-2">
         <span className="font-semibold">
           {IANA_PORT_REGISTRY_SOURCE} · {PORT_REGISTRY_METADATA.length}{' '}
           {language === 'en' ? 'curated services' : 'servizi selezionati'}
@@ -228,7 +228,7 @@ export default function PortsPanel({
               <h2 className="font-bold text-xs text-emerald-800 uppercase tracking-wider">
                 {language === 'en' ? 'Understanding Dynamic Ports' : 'Comprendere le porte dinamiche'}
               </h2>
-              <p className="text-[11px] text-emerald-700 leading-relaxed mt-1">
+              <p className="text-sm text-emerald-700 leading-relaxed mt-1">
                 {language === 'en'
                   ? 'IANA does not assign services in 49152–65535. Clients commonly use temporary source ports, but their range depends on the operating system and configuration. A connection is identified by protocol and both endpoint addresses and ports, not by one port alone.'
                   : 'IANA non assegna servizi in 49152–65535. I client usano comunemente porte sorgenti temporanee, ma il loro intervallo dipende dal sistema operativo e dalla configurazione. Una connessione è identificata da protocollo, indirizzi e porte di entrambi gli endpoint, non da una sola porta.'}
@@ -261,7 +261,7 @@ export default function PortsPanel({
                     </span>
 
                     <span className="flex items-center gap-1">
-                      <span className="text-[9px] font-mono font-semibold px-1.5 py-0.5 bg-slate-100 text-slate-500 rounded uppercase">
+                      <span className="text-xs font-mono font-semibold px-1.5 py-0.5 bg-slate-100 text-slate-500 rounded uppercase">
                         <SearchHighlight text={item.transports.join(' / ')} query={searchTerm} />
                       </span>
                       <span
@@ -285,11 +285,11 @@ export default function PortsPanel({
                   <div className="text-slate-800 text-xs font-semibold mb-1 group-hover:text-indigo-600 transition-colors">
                     <SearchHighlight text={item.name} query={searchTerm} />
                   </div>
-                  <p className="text-[11px] text-slate-500 leading-normal">
+                  <p className="text-sm text-slate-500 leading-normal">
                     <SearchHighlight text={item.description[language]} query={searchTerm} />
                   </p>
 
-                  <div className="mt-2 flex flex-wrap gap-1.5 text-[9px] font-semibold">
+                  <div className="mt-2 flex flex-wrap gap-1.5 text-xs font-semibold">
                     <span
                       className={`px-2 py-0.5 rounded-lg border uppercase ${
                         item.registrationStatus === 'assigned'
@@ -320,7 +320,7 @@ export default function PortsPanel({
                   </div>
 
                   {item.ambiguity && (
-                    <div className="mt-2 rounded-lg border border-amber-100 bg-amber-50/60 p-2 flex gap-1.5 text-[10px] text-amber-800 leading-snug">
+                    <div className="mt-2 rounded-lg border border-amber-100 bg-amber-50/60 p-2 flex gap-1.5 text-xs text-amber-800 leading-snug">
                       <ShieldAlert className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                       <span>
                         <strong>{language === 'en' ? 'Ambiguous use:' : 'Uso ambiguo:'}</strong>{' '}
@@ -330,7 +330,7 @@ export default function PortsPanel({
                   )}
 
                   {item.encryptedEquivalent && (
-                    <div className="mt-2 rounded-lg border border-indigo-100 bg-indigo-50/50 px-2 py-1.5 text-[10px] text-indigo-700">
+                    <div className="mt-2 rounded-lg border border-indigo-100 bg-indigo-50/50 px-2 py-1.5 text-xs text-indigo-700">
                       <strong>{language === 'en' ? 'Encrypted option' : 'Alternativa cifrata'}:</strong>{' '}
                       <SearchHighlight
                         text={`${item.encryptedEquivalent.service} · ${item.encryptedEquivalent.transports.join('/')} ${item.encryptedEquivalent.ports.join(' / ')}`}
@@ -341,14 +341,14 @@ export default function PortsPanel({
                 </div>
 
                 {/* Security Note at bottom of card */}
-                <div className="mt-3 pt-3 border-t border-slate-50/80 flex items-start gap-2 text-[11px]">
+                <div className="mt-3 pt-3 border-t border-slate-50/80 flex items-start gap-2 text-xs">
                   {item.isSecure ? (
                     <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                   ) : (
                     <ShieldAlert className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
                   )}
                   <p className={`leading-snug font-medium ${item.isSecure ? 'text-slate-500' : 'text-slate-500'}`}>
-                    <strong className="text-[10px] uppercase font-semibold tracking-wider block mb-0.5">
+                    <strong className="text-xs uppercase font-semibold tracking-wider block mb-0.5">
                       {language === 'en' ? 'Security Review' : 'Profilo di Sicurezza'}:
                     </strong>
                     <SearchHighlight text={item.security[language]} query={searchTerm} />
@@ -363,7 +363,7 @@ export default function PortsPanel({
             <h2 className="font-bold text-slate-700 text-sm">
               {language === 'en' ? 'No ports match your search' : 'Nessuna corrispondenza trovata'}
             </h2>
-            <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
+            <p className="text-sm text-slate-400 mt-1 max-w-md mx-auto">
               {language === 'en'
                 ? 'Try searching by numeric port (e.g., 22), protocol abbreviation (e.g., SSH), or search keyword.'
                 : 'Prova a cercare per numero di porta (es. 22), sigla del protocollo (es. SSH) o parole descrittive.'}

@@ -233,16 +233,16 @@ export default function PortSecurityLab() {
               {analysis.steps.map((step, index) => (
                 <li key={`${step.mac}-${index}`} className="rounded-lg border border-slate-200 p-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[10px] text-slate-400">t={step.at}s</span>
+                    <span className="font-mono text-xs text-slate-400">t={step.at}s</span>
                     <span className="font-mono text-xs text-slate-800">{step.mac}</span>
                     <span
-                      className={`ml-auto rounded-full px-2 py-0.5 text-[10px] font-semibold ${ACTION_STYLES[step.action]}`}
+                      className={`ml-auto rounded-full px-2 py-0.5 text-xs font-semibold ${ACTION_STYLES[step.action]}`}
                     >
                       {copy.actions[step.action]}
                     </span>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">{step.reason[language]}</p>
-                  <p className="mt-1.5 font-mono text-[10px] text-slate-400">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.reason[language]}</p>
+                  <p className="mt-1.5 font-mono text-sm text-slate-400">
                     {copy.secureMacs}:{' '}
                     {step.secureMacs.length > 0
                       ? step.secureMacs
@@ -264,29 +264,29 @@ export default function PortSecurityLab() {
             <div
               className={`rounded-lg border p-4 ${analysis.finalState === 'err-disabled' ? 'border-rose-200 bg-rose-50' : 'border-emerald-200 bg-emerald-50'}`}
             >
-              <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{copy.portState}</p>
+              <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">{copy.portState}</p>
               <p
                 className={`mt-1 font-mono text-sm font-semibold ${analysis.finalState === 'err-disabled' ? 'text-rose-800' : 'text-emerald-800'}`}
               >
                 {analysis.finalState === 'err-disabled' ? copy.errDisabled : copy.up}
               </p>
-              <p className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-slate-500">{copy.violations}</p>
+              <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-slate-500">{copy.violations}</p>
               <p className="font-mono text-sm text-slate-800">{analysis.violationCount}</p>
             </div>
 
             <div tabIndex={0} className="overflow-x-auto rounded-lg bg-slate-950 p-3">
-              <p className="font-mono text-[10px] text-slate-500">{copy.configuration}</p>
-              <pre className="mt-2 font-mono text-[11px] leading-relaxed text-emerald-300">
+              <p className="font-mono text-sm text-slate-500">{copy.configuration}</p>
+              <pre className="mt-2 font-mono text-sm leading-relaxed text-emerald-300">
                 <code>{analysis.configuration.join('\n')}</code>
               </pre>
             </div>
 
             {analysis.recovery ? (
               <div tabIndex={0} className="overflow-x-auto rounded-lg border border-amber-200 bg-amber-50 p-3">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-wide text-amber-700">
+                <p className="font-mono text-sm font-semibold uppercase tracking-wide text-amber-700">
                   {copy.recovery}
                 </p>
-                <pre className="mt-2 font-mono text-[11px] leading-relaxed text-amber-900">
+                <pre className="mt-2 font-mono text-sm leading-relaxed text-amber-900">
                   <code>{analysis.recovery.join('\n')}</code>
                 </pre>
               </div>
@@ -298,11 +298,11 @@ export default function PortSecurityLab() {
       <div className="mt-5 grid gap-3 md:grid-cols-2">
         <div className="rounded-lg border border-sky-200 bg-sky-50 p-4">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-sky-700">{copy.modes}</h3>
-          <p className="mt-2 text-xs leading-relaxed text-sky-900">{copy.modesBody}</p>
+          <p className="mt-2 text-sm leading-relaxed text-sky-900">{copy.modesBody}</p>
         </div>
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-amber-700">{copy.trap}</h3>
-          <p className="mt-2 text-xs leading-relaxed text-amber-900">{copy.trapBody}</p>
+          <p className="mt-2 text-sm leading-relaxed text-amber-900">{copy.trapBody}</p>
         </div>
       </div>
     </section>

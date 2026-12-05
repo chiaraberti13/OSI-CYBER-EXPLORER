@@ -29,7 +29,7 @@ export default function OsiLabView() {
       {/* Approved v2 page header: breadcrumb for orientation, then the title with a
           one-line summary of what the lab does. The theory back-link to the manual
           chapter is rendered once by App (LabManualLink), so it is not duplicated here. */}
-      <nav aria-label="Breadcrumb" className="mb-2 flex items-center gap-1.5 text-[13px] text-slate-500">
+      <nav aria-label="Breadcrumb" className="mb-2 flex items-center gap-1.5 text-sm text-slate-500">
         <span>{copy.labs}</span>
         <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-60" aria-hidden="true" />
         <span>{copy.category}</span>
@@ -39,7 +39,7 @@ export default function OsiLabView() {
         </span>
       </nav>
       <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-[2rem]">{copy.title}</h1>
-      <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-slate-600">{copy.subtitle}</p>
+      <p className="mt-2 max-w-[62ch] text-base leading-relaxed text-slate-600">{copy.subtitle}</p>
 
       {/* Approved layout: the simulator spans the full width on top, then the OSI stack
           sits beside the layer details, and the packet inspector beside the console.

@@ -35,14 +35,14 @@ export default function PacketInspector() {
   }[language];
 
   return (
-    <div className="bg-surface border border-stroke rounded-2xl shadow-card overflow-hidden flex flex-col">
+    <div className="bg-surface border border-stroke rounded-xl shadow-card overflow-hidden flex flex-col">
       <div className="px-3 py-2 flex justify-between items-center border-b border-slate-100">
         <div className="flex items-center gap-2">
           <Layers className="w-3.5 h-3.5 text-slate-400" />
           <span className="text-xs font-medium text-slate-500">{t.title}</span>
         </div>
         {packetHeaders.length > 0 && (
-          <span className="text-[10px] font-mono text-slate-400">
+          <span className="text-xs font-mono text-slate-400">
             {packetHeaders.length} {t.wraps}
           </span>
         )}
@@ -50,7 +50,7 @@ export default function PacketInspector() {
 
       <div className="p-3 max-h-[320px] overflow-y-auto custom-scrollbar" aria-live="polite">
         {packetHeaders.length === 0 ? (
-          <p className="text-xs text-slate-400 leading-relaxed text-center py-8 px-2">{t.empty}</p>
+          <p className="text-sm text-slate-400 leading-relaxed text-center py-8 px-2">{t.empty}</p>
         ) : (
           <div className="space-y-1.5">
             <AnimatePresence initial={false}>
@@ -75,11 +75,11 @@ export default function PacketInspector() {
                       }`}
                     >
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-slate-500">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500">
                           <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color }} />L{h.layer}
                         </span>
                         <span className="text-xs font-medium text-slate-800">{h.protocol}</span>
-                        <span className="text-[9px] font-mono text-slate-400 border border-slate-200/70 px-1.5 py-0.5 rounded">
+                        <span className="text-xs font-mono text-slate-400 border border-slate-200/70 px-1.5 py-0.5 rounded">
                           {h.pduName}
                         </span>
                       </div>
@@ -88,7 +88,7 @@ export default function PacketInspector() {
                           {h.fields.map((f, fi) => (
                             <span
                               key={fi}
-                              className="text-[10px] font-mono bg-slate-50 border border-slate-100 rounded px-1.5 py-0.5"
+                              className="text-xs font-mono bg-slate-50 border border-slate-100 rounded px-1.5 py-0.5"
                             >
                               <span className="text-slate-400">{f.key}:</span>{' '}
                               <span className="text-slate-700">{f.value}</span>

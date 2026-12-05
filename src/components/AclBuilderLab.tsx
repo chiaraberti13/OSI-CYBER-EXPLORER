@@ -191,7 +191,7 @@ export default function AclBuilderLab() {
             </button>
           ))}
         </div>
-        <p className="mt-3 rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs leading-relaxed text-sky-900">
+        <p className="mt-3 rounded-lg border border-sky-200 bg-sky-50 p-3 text-sm leading-relaxed text-sky-900">
           <span className="font-semibold uppercase tracking-wide">{copy.lesson}: </span>
           {preset.lesson[language]}
         </p>
@@ -203,10 +203,10 @@ export default function AclBuilderLab() {
           <ol className="mt-2 space-y-2">
             {chosen.map((intent, index) => (
               <li key={intent.id} className="flex min-w-0 items-start gap-2 rounded-lg border border-slate-200 p-2.5">
-                <span className="mt-0.5 font-mono text-[10px] text-slate-400">{(index + 1) * 10}</span>
+                <span className="mt-0.5 font-mono text-xs text-slate-400">{(index + 1) * 10}</span>
                 <span className="min-w-0 flex-1">
                   <span
-                    className={`inline-block rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${intent.action === 'deny' ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}`}
+                    className={`inline-block rounded-full px-1.5 py-0.5 text-xs font-semibold ${intent.action === 'deny' ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}`}
                   >
                     {intent.action}
                   </span>
@@ -246,7 +246,7 @@ export default function AclBuilderLab() {
 
           {available.length > 0 ? (
             <div className="mt-3">
-              <h4 className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{copy.add}</h4>
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-400">{copy.add}</h4>
               <div className="mt-2 flex flex-wrap gap-2">
                 {available.map((intent) => (
                   <button
@@ -266,14 +266,14 @@ export default function AclBuilderLab() {
         <div className="min-w-0">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{copy.acl}</h3>
           {!acl ? (
-            <p className="mt-2 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
+            <p className="mt-2 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-600">
               {copy.emptyAcl}
             </p>
           ) : (
             <>
               {acl.hasDeadRules ? (
                 <div className="mt-2 rounded-lg border border-rose-200 bg-rose-50 p-3">
-                  <p className="flex items-start gap-2 text-xs font-semibold text-rose-800">
+                  <p className="flex items-start gap-2 text-sm font-semibold text-rose-800">
                     <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {copy.deadWarning}
                   </p>
                   {acl.suggestedOrder ? (
@@ -301,31 +301,31 @@ export default function AclBuilderLab() {
                       className={`w-full rounded-lg border p-2.5 text-left transition hover:bg-slate-50 ${STATUS_STYLES[ace.status].row}`}
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <code className="min-w-0 break-all font-mono text-[11px] text-slate-800">{ace.text}</code>
+                        <code className="min-w-0 break-all font-mono text-xs text-slate-800">{ace.text}</code>
                         <span
-                          className={`ml-auto shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${STATUS_STYLES[ace.status].badge}`}
+                          className={`ml-auto shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_STYLES[ace.status].badge}`}
                         >
                           {copy.statuses[ace.status]}
                         </span>
                       </div>
                       {selectedLine === index ? (
-                        <p className="mt-2 text-[11px] leading-relaxed text-slate-600">{ace.note[language]}</p>
+                        <p className="mt-2 text-sm leading-relaxed text-slate-600">{ace.note[language]}</p>
                       ) : null}
                     </button>
                   </li>
                 ))}
                 <li className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-2.5">
-                  <code className="font-mono text-[11px] text-slate-500">deny ip any any (implicito)</code>
+                  <code className="font-mono text-xs text-slate-500">deny ip any any (implicito)</code>
                 </li>
               </ul>
 
-              <p className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-700">
+              <p className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm leading-relaxed text-slate-700">
                 {acl.implicitDeny[language]}
               </p>
 
               <div tabIndex={0} className="mt-3 overflow-x-auto rounded-lg bg-slate-950 p-3">
-                <p className="font-mono text-[10px] text-slate-500">{copy.configuration}</p>
-                <pre className="mt-2 font-mono text-[11px] leading-relaxed text-emerald-300">
+                <p className="font-mono text-sm text-slate-500">{copy.configuration}</p>
+                <pre className="mt-2 font-mono text-sm leading-relaxed text-emerald-300">
                   <code>{acl.configuration.join('\n')}</code>
                 </pre>
               </div>
@@ -338,7 +338,7 @@ export default function AclBuilderLab() {
         <div className="mt-6 rounded-lg border border-slate-200 p-4">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{copy.tester}</h3>
           <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            <label className="min-w-0 space-y-1 text-[11px] text-slate-600">
+            <label className="min-w-0 space-y-1 text-xs text-slate-600">
               {copy.protocol}
               <select
                 value={packet.protocol}
@@ -353,7 +353,7 @@ export default function AclBuilderLab() {
                 <option value="icmp">ICMP</option>
               </select>
             </label>
-            <label className="min-w-0 space-y-1 text-[11px] text-slate-600">
+            <label className="min-w-0 space-y-1 text-xs text-slate-600">
               {copy.sourceIp}
               <input
                 value={packet.sourceIp}
@@ -363,7 +363,7 @@ export default function AclBuilderLab() {
                 className={inputClass}
               />
             </label>
-            <label className="min-w-0 space-y-1 text-[11px] text-slate-600">
+            <label className="min-w-0 space-y-1 text-xs text-slate-600">
               {copy.destinationIp}
               <input
                 value={packet.destinationIp}
@@ -373,7 +373,7 @@ export default function AclBuilderLab() {
                 className={inputClass}
               />
             </label>
-            <label className="min-w-0 space-y-1 text-[11px] text-slate-600">
+            <label className="min-w-0 space-y-1 text-xs text-slate-600">
               {copy.port}
               <input
                 type="number"
@@ -390,7 +390,7 @@ export default function AclBuilderLab() {
           </div>
 
           {!decision ? (
-            <p id={packetErrorId} className="mt-3 flex items-center gap-2 text-xs text-rose-700" role="alert">
+            <p id={packetErrorId} className="mt-3 flex items-center gap-2 text-sm text-rose-700" role="alert">
               <TriangleAlert className="h-3.5 w-3.5" /> {copy.invalid}
             </p>
           ) : (
@@ -402,14 +402,14 @@ export default function AclBuilderLab() {
               >
                 {decision.action === 'permit' ? copy.permitted : copy.denied}
               </p>
-              <p className="mt-1 font-mono text-[11px] text-slate-600">
+              <p className="mt-1 font-mono text-sm text-slate-600">
                 {decision.implicit
                   ? copy.implicit
                   : `${copy.matched} ${decision.matchedSequence}: ${acl.aces.find((ace) => ace.rule.sequence === decision.matchedSequence)?.text ?? ''}`}
                 {decision.logged ? ` · ${copy.logged}` : ''}
               </p>
               {packet.protocol !== 'icmp' && packet.destinationPort ? (
-                <p className="mt-1 font-mono text-[10px] text-slate-500">
+                <p className="mt-1 font-mono text-sm text-slate-500">
                   {packet.protocol} {packet.sourceIp} → {packet.destinationIp} eq {portToken(packet.destinationPort)}
                 </p>
               ) : null}
@@ -421,15 +421,15 @@ export default function AclBuilderLab() {
       <div className="mt-5 grid gap-3 md:grid-cols-3">
         <div className="rounded-lg border border-sky-200 bg-sky-50 p-4">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-sky-700">{copy.firstMatch}</h3>
-          <p className="mt-2 text-xs leading-relaxed text-sky-900">{copy.firstMatchBody}</p>
+          <p className="mt-2 text-sm leading-relaxed text-sky-900">{copy.firstMatchBody}</p>
         </div>
         <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{copy.placement}</h3>
-          <p className="mt-2 text-xs leading-relaxed text-slate-700">{copy.placementBody}</p>
+          <p className="mt-2 text-sm leading-relaxed text-slate-700">{copy.placementBody}</p>
         </div>
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-amber-700">{copy.trap}</h3>
-          <p className="mt-2 text-xs leading-relaxed text-amber-900">{copy.trapBody}</p>
+          <p className="mt-2 text-sm leading-relaxed text-amber-900">{copy.trapBody}</p>
         </div>
       </div>
     </section>

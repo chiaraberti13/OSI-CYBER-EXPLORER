@@ -32,49 +32,49 @@ export default function ProtocolsPanel({
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 p-6 bg-slate-50/70 border-b border-slate-100">
         <div className="p-3 bg-white rounded-xl border border-slate-100 flex flex-col justify-between">
           <div>
-            <span className="text-[9px] font-bold text-rose-600 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block">
               {language === 'it' ? 'Livello 7' : 'Layer 7'}
             </span>
             <span className="text-xs font-semibold text-slate-800">
               {language === 'it' ? 'Applicazione' : 'Application'}
             </span>
           </div>
-          <p className="text-[10px] text-slate-400 mt-2 leading-tight">HTTP, DNS, SSH, SMTP, SNMP</p>
+          <p className="text-sm text-slate-400 mt-2 leading-tight">HTTP, DNS, SSH, SMTP, SNMP</p>
         </div>
         <div className="p-3 bg-white rounded-xl border border-slate-100 flex flex-col justify-between">
           <div>
-            <span className="text-[9px] font-bold text-indigo-600 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider block">
               {language === 'it' ? 'Livello 4' : 'Layer 4'}
             </span>
             <span className="text-xs font-semibold text-slate-800">
               {language === 'it' ? 'Trasporto' : 'Transport'}
             </span>
           </div>
-          <p className="text-[10px] text-slate-400 mt-2 leading-tight">
+          <p className="text-sm text-slate-400 mt-2 leading-tight">
             {language === 'it' ? 'TCP: flusso di byte · UDP: datagrammi' : 'TCP: byte stream · UDP: datagrams'}
           </p>
         </div>
         <div className="p-3 bg-white rounded-xl border border-slate-100 flex flex-col justify-between">
           <div>
-            <span className="text-[9px] font-bold text-emerald-600 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-emerald-600 uppercase tracking-wider block">
               {language === 'it' ? 'Livello 3' : 'Layer 3'}
             </span>
             <span className="text-xs font-semibold text-slate-800">{language === 'it' ? 'Rete' : 'Network'}</span>
           </div>
-          <p className="text-[10px] text-slate-400 mt-2 leading-tight">
+          <p className="text-sm text-slate-400 mt-2 leading-tight">
             {language === 'it' ? 'IP: instradamento · ICMP: controllo' : 'IP: routing · ICMP: control'}
           </p>
         </div>
         <div className="p-3 bg-white rounded-xl border border-slate-100 flex flex-col justify-between">
           <div>
-            <span className="text-[9px] font-bold text-amber-600 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-amber-600 uppercase tracking-wider block">
               {language === 'it' ? 'Livello 2' : 'Layer 2'}
             </span>
             <span className="text-xs font-semibold text-slate-800">
               {language === 'it' ? 'Collegamento dati' : 'Data Link'}
             </span>
           </div>
-          <p className="text-[10px] text-slate-400 mt-2 leading-tight">
+          <p className="text-sm text-slate-400 mt-2 leading-tight">
             {language === 'it' ? 'ARP: risoluzione locale IPv4' : 'ARP: local IPv4 resolution'}
           </p>
         </div>
@@ -138,7 +138,7 @@ export default function ProtocolsPanel({
                         </span>
                       </span>
                       {item.isSecure ? (
-                        <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-lg uppercase">
+                        <span className="text-xs font-bold text-emerald-600 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-lg uppercase">
                           {language === 'en' ? 'Configurable protection' : 'Protezione configurabile'}
                         </span>
                       ) : null}
@@ -147,17 +147,17 @@ export default function ProtocolsPanel({
                     <div className="text-slate-800 text-xs font-semibold mb-1 group-hover:text-indigo-600 transition-colors">
                       {item.fullName}
                     </div>
-                    <p className="text-[11px] text-slate-500 leading-normal">{item.description[language]}</p>
+                    <p className="text-sm text-slate-500 leading-normal">{item.description[language]}</p>
 
                     <div className="mt-3 bg-slate-50 p-2.5 rounded-xl border border-slate-150">
                       <strong className="text-[9.5px] text-slate-400 uppercase tracking-wider block mb-0.5">
                         {language === 'en' ? 'Core Use Case' : "Caso d'Uso Principale"}
                       </strong>
-                      <p className="text-[11px] text-slate-600 leading-normal">{item.useCase[language]}</p>
+                      <p className="text-sm text-slate-600 leading-normal">{item.useCase[language]}</p>
                     </div>
                   </div>
 
-                  <div className="mt-3 pt-3 border-t border-slate-50/80 flex items-start gap-2 text-[11px]">
+                  <div className="mt-3 pt-3 border-t border-slate-50/80 flex items-start gap-2 text-xs">
                     {item.isSecure ? (
                       <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                     ) : (
@@ -180,7 +180,7 @@ export default function ProtocolsPanel({
             <h2 className="font-bold text-slate-700 text-sm">
               {language === 'en' ? 'No protocols match your search' : 'Nessun protocollo trovato'}
             </h2>
-            <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
+            <p className="text-sm text-slate-400 mt-1 max-w-md mx-auto">
               {language === 'en'
                 ? 'Try searching by name, description key terms, or OSI layer acronym.'
                 : 'Prova a cercare per sigla, parole chiave della descrizione o livello OSI.'}

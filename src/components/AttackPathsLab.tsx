@@ -35,7 +35,7 @@ export default function AttackPathsLab() {
 
   return (
     <div className="space-y-6">
-      <header className="rounded-xl border border-slate-200 bg-white p-6 md:p-8">
+      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         <div className="flex items-start gap-4">
           <div className="rounded-xl bg-rose-50 p-3 text-rose-700">
             <GitBranch className="h-6 w-6" aria-hidden="true" />
@@ -51,7 +51,7 @@ export default function AttackPathsLab() {
                 : 'Follow how different techniques chain across layers, security planes, and CCNA domains. Each stage shows what is observable, the control that breaks the path, and the validation required to prove effectiveness.'}
             </p>
             <div
-              className="mt-4 flex max-w-4xl items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-950"
+              className="mt-4 flex max-w-4xl items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm leading-relaxed text-amber-950"
               role="note"
             >
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
@@ -81,7 +81,7 @@ export default function AttackPathsLab() {
         ].map((item) => (
           <div key={item.en} className="rounded-xl border border-slate-200 bg-white p-4">
             <p className="text-2xl font-semibold text-slate-900">{item.value}</p>
-            <p className="text-xs text-slate-500">{item[language]}</p>
+            <p className="text-sm text-slate-500">{item[language]}</p>
           </div>
         ))}
       </section>
@@ -131,27 +131,24 @@ export default function AttackPathsLab() {
         <article className="rounded-xl border border-slate-200 bg-white p-4 md:p-6">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-5">
             <div className="max-w-4xl">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-rose-600">
+              <p className="text-sm font-semibold uppercase tracking-wider text-rose-600">
                 {language === 'it' ? 'Contesto iniziale' : 'Initial context'}
               </p>
               <h2 className="mt-1 text-xl font-semibold text-slate-900">{selected.title[language]}</h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">{selected.context[language]}</p>
-              <p className="mt-3 rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-xs leading-relaxed text-orange-950">
+              <p className="mt-3 rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-sm leading-relaxed text-orange-950">
                 <strong>{language === 'it' ? 'Impatto potenziale:' : 'Potential impact:'}</strong>{' '}
                 {selected.impact[language]}
               </p>
             </div>
             <div className="flex max-w-sm flex-wrap justify-end gap-1.5">
               {selected.familyIds.map((id) => (
-                <span key={id} className="rounded-full bg-rose-50 px-2.5 py-1 text-[10px] font-semibold text-rose-800">
+                <span key={id} className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-800">
                   {FAMILY_BY_ID.get(id)?.name[language]}
                 </span>
               ))}
               {selected.domains.map((id) => (
-                <span
-                  key={id}
-                  className="rounded-full bg-indigo-50 px-2.5 py-1 text-[10px] font-semibold text-indigo-800"
-                >
+                <span key={id} className="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-800">
                   {DOMAIN_BY_ID.get(id)?.title[language]}
                 </span>
               ))}
@@ -178,11 +175,11 @@ export default function AttackPathsLab() {
                       {index + 1}
                     </span>
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                      <p className="text-sm font-semibold uppercase tracking-wider text-slate-500">
                         {language === 'it' ? `Fase ${index + 1}` : `Stage ${index + 1}`}
                       </p>
                       <h3 className="mt-0.5 text-base font-semibold text-slate-900">{stage.title[language]}</h3>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-600">{stage.objective[language]}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-slate-600">{stage.objective[language]}</p>
                     </div>
                   </div>
 
@@ -220,10 +217,10 @@ export default function AttackPathsLab() {
                   <div className="mt-3 flex items-start gap-2 rounded-lg border border-sky-100 bg-sky-50/70 p-3 text-sky-950">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-wider">
+                      <p className="text-sm font-semibold uppercase tracking-wider">
                         {language === 'it' ? 'Validazione della difesa' : 'Defense validation'}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed">{stage.validation[language]}</p>
+                      <p className="mt-1 text-sm leading-relaxed">{stage.validation[language]}</p>
                     </div>
                   </div>
                 </section>
@@ -232,7 +229,7 @@ export default function AttackPathsLab() {
           </ol>
           <div className="mx-auto mt-5 flex max-w-5xl items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-950">
             <Target className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-            <p className="text-xs leading-relaxed">
+            <p className="text-sm leading-relaxed">
               {language === 'it'
                 ? 'Un percorso è realmente interrotto solo quando la verifica mostra che il controllo agisce nel punto previsto e che il traffico o l’identità legittimi continuano a funzionare.'
                 : 'A path is truly broken only when validation shows that the control acts at the intended point and legitimate traffic or identities continue to work.'}
@@ -269,11 +266,11 @@ function StageBlock({
 }) {
   return (
     <div className={`rounded-lg border p-3 ${TONES[tone]}`}>
-      <h4 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider">
+      <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider">
         <Icon className="h-3.5 w-3.5" aria-hidden="true" />
         {label}
       </h4>
-      <div className="mt-2 text-xs leading-relaxed">{children}</div>
+      <div className="mt-2 text-sm leading-relaxed">{children}</div>
     </div>
   );
 }

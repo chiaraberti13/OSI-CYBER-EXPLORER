@@ -27,7 +27,7 @@ export function LabsList({ onNavigate }: { onNavigate?: () => void }) {
         return (
           <div key={category.id}>
             <p className="eyebrow px-1 pb-1">{language === 'it' ? category.it : category.en}</p>
-            <ul className="space-y-0.5">
+            <ul className="space-y-1">
               {entries.map((entry) => {
                 const Icon = entry.icon;
                 const isActive = activeView === entry.view;
@@ -37,13 +37,9 @@ export function LabsList({ onNavigate }: { onNavigate?: () => void }) {
                       view={entry.view}
                       onClick={onNavigate}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`flex min-h-10 items-center gap-2.5 rounded-xl px-2 py-1.5 text-[13px] ${
-                        isActive
-                          ? 'bg-accent-soft font-semibold text-accent-strong'
-                          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                      }`}
+                      className="ds-drawer-link"
                     >
-                      <Icon className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                      <Icon aria-hidden="true" />
                       <span className="min-w-0">{entry[language]}</span>
                     </ViewLink>
                   </li>
@@ -85,7 +81,7 @@ export function DrawerNav({ onNavigate }: { onNavigate: () => void }) {
   }
 
   return (
-    <nav aria-label={t.primary} className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2 py-2">
+    <nav aria-label={t.primary} className="ds-drawer-nav min-h-0 flex-1 overflow-y-auto">
       {PRIMARY.map((item) => {
         const Icon = item.icon;
         if (item.view) {
@@ -96,43 +92,31 @@ export function DrawerNav({ onNavigate }: { onNavigate: () => void }) {
               view={item.view}
               onClick={onNavigate}
               aria-current={isActive ? 'page' : undefined}
-              className={`flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium ${
-                isActive
-                  ? 'bg-accent-soft text-accent-strong'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-              }`}
+              className="ds-drawer-link"
             >
-              <Icon
-                className={`h-5 w-5 shrink-0 ${isActive ? 'text-accent-strong' : 'text-slate-400'}`}
-                aria-hidden="true"
-              />
+              <Icon aria-hidden="true" />
               <span className="min-w-0">{item[language]}</span>
             </ViewLink>
           );
         }
         return (
-          <div key="labs">
+          <div key="labs" className="flex flex-col gap-1">
             <button
-              aria-pressed={labsHoldsActive}
               type="button"
               onClick={() => setLabsOpen((open) => !open)}
               aria-expanded={labsOpen}
-              aria-current={labsHoldsActive ? 'true' : undefined}
               aria-label={item[language]}
-              className="ds-btn ds-btn--sm w-full"
+              className="ds-drawer-link"
             >
-              <Icon
-                className={`h-5 w-5 shrink-0 ${labsHoldsActive ? 'text-accent-strong' : 'text-slate-400'}`}
-                aria-hidden="true"
-              />
+              <Icon aria-hidden="true" />
               <span className="min-w-0 flex-1 text-left">{item[language]}</span>
               <ChevronRight
-                className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${labsOpen ? 'rotate-90' : ''}`}
+                className={`!h-4 !w-4 transition-transform ${labsOpen ? 'rotate-90' : ''}`}
                 aria-hidden="true"
               />
             </button>
             {labsOpen ? (
-              <div className="mt-0.5 border-l border-slate-200 pb-1 pl-3">
+              <div className="ml-3 border-l border-stroke pb-1 pl-3">
                 <LabsList onNavigate={onNavigate} />
               </div>
             ) : null}

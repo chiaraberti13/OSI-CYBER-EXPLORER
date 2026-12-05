@@ -42,10 +42,10 @@ export default function OsiStack() {
       : { title: 'OSI Stack', encap: 'Encapsulation', decap: 'Decapsulation' };
 
   return (
-    <div className="flex w-full flex-col overflow-hidden rounded-2xl border border-stroke bg-surface shadow-card">
+    <div className="flex w-full flex-col overflow-hidden rounded-xl border border-stroke bg-surface shadow-card">
       <div className="flex items-center justify-between gap-3 border-b border-stroke px-4 py-3.5">
-        <h2 className="text-[15px] font-semibold text-slate-900">{header.title}</h2>
-        <span className="flex gap-3 font-mono text-[11px] text-slate-400">
+        <h2 className="text-lg font-semibold text-slate-900">{header.title}</h2>
+        <span className="flex gap-3 font-mono text-xs text-slate-400">
           <span className={simulationState === 'encapsulating' ? 'text-cyan' : ''}>↓ {header.encap}</span>
           <span className={simulationState === 'decapsulating' ? 'text-cyan' : ''}>↑ {header.decap}</span>
         </span>
@@ -119,7 +119,7 @@ export default function OsiStack() {
 
                 <div className="min-w-0">
                   <h3
-                    className={`truncate text-[15px] font-medium leading-tight ${
+                    className={`min-w-0 break-words text-base font-medium leading-tight ${
                       isTargeted
                         ? 'text-danger'
                         : isActive
@@ -134,17 +134,17 @@ export default function OsiStack() {
                   <div className="mt-0.5 flex items-center gap-2">
                     <span className="font-mono text-[12.5px] text-slate-400">{layer.pdu}</span>
                     <span className="font-mono text-[12.5px] text-slate-300">·</span>
-                    <span className="truncate font-mono text-[12.5px] text-slate-400">
+                    <span className="min-w-0 break-words font-mono text-[12.5px] text-slate-400">
                       {layerInfo.protocols?.[0] || 'N/A'}
                     </span>
-                    {isActive && <span className="font-mono text-[11px] text-cyan">{stateLabels.transforming}</span>}
+                    {isActive && <span className="font-mono text-xs text-cyan">{stateLabels.transforming}</span>}
                     {isTargeted && (
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-danger">
+                      <span className="inline-flex items-center gap-1 font-mono text-xs text-danger">
                         <Skull aria-hidden="true" className="h-2.5 w-2.5" /> {stateLabels.compromised}
                       </span>
                     )}
                     {isMitigated && (
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-success">
+                      <span className="inline-flex items-center gap-1 font-mono text-xs text-success">
                         <ShieldCheck aria-hidden="true" className="h-2.5 w-2.5" /> {stateLabels.hardened}
                       </span>
                     )}

@@ -107,7 +107,7 @@ export default function ResponsiveTable<Row>({
               {fieldColumns.map((column) => (
                 <div key={column.id}>
                   <dt className="eyebrow">{column.header}</dt>
-                  <dd className={`mt-1 text-xs leading-relaxed text-slate-600 ${column.cellClassName ?? ''}`}>
+                  <dd className={`mt-1 text-sm leading-relaxed text-slate-600 ${column.cellClassName ?? ''}`}>
                     {column.cell(row)}
                   </dd>
                 </div>

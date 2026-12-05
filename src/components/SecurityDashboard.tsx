@@ -98,14 +98,14 @@ export default function SecurityDashboard() {
           <Shield className="w-80 h-80" />
         </div>
         <div className="max-w-2xl relative z-10 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-[10px] font-bold uppercase tracking-wider border border-blue-500/30">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs font-bold uppercase tracking-wider border border-blue-500/30">
             <Zap className="w-3.5 h-3.5 text-blue-400" />
             {language === 'en' ? 'Cybersecurity Architecture' : 'Architettura Cyber-Security'}
           </div>
           <h1 className="text-3xl font-semibold uppercase tracking-tight leading-none text-white">
             {language === 'en' ? 'IDS & IPS Detection Center' : 'Centro di Ispezione IDS / IPS'}
           </h1>
-          <p className="text-slate-300 text-[13px] leading-relaxed">
+          <p className="text-slate-300 text-sm leading-relaxed">
             {language === 'en'
               ? 'The defenders’ side: which appliances watch the network, where they sit, and whether each one only detects (IDS) or actively blocks (IPS). The full theory — passive out-of-band versus active in-line — is in the manual; to run attacks and defenses hands-on, use the Attack & Defense Lab.'
               : 'Il lato dei difensori: quali apparati sorvegliano la rete, dove si posizionano e se ciascuno solo rileva (IDS) o blocca attivamente (IPS). La teoria completa — passivo fuori linea rispetto ad attivo in linea — è nel manuale; per provare attacchi e difese in pratica, usa il Laboratorio Attacco & Difesa.'}
@@ -119,7 +119,7 @@ export default function SecurityDashboard() {
           <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
             {language === 'en' ? 'Defense Appliance Comparison' : 'Confronto degli Apparati di Difesa'}
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-sm text-slate-400">
             {language === 'en'
               ? 'Compare each appliance by scope (Network, Host, Wireless) and posture (detect-only or actively block).'
               : 'Confronta ogni apparato per ambito (rete, host, wireless) e postura (solo rilevamento o blocco attivo).'}
@@ -135,12 +135,12 @@ export default function SecurityDashboard() {
               <div className="flex items-start justify-between">
                 <div>
                   <span
-                    className={`inline-block px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase border ${sys.color}`}
+                    className={`inline-block px-2.5 py-1 rounded-lg text-xs font-bold uppercase border ${sys.color}`}
                   >
                     {sys.title}
                   </span>
                   <h3 className="font-bold text-slate-800 text-sm mt-2">{sys.fullName}</h3>
-                  <p className="text-[10px] font-mono font-bold text-slate-400 uppercase">{sys.nature}</p>
+                  <p className="text-sm font-mono font-bold text-slate-400 uppercase">{sys.nature}</p>
                 </div>
                 {sys.id.startsWith('N') ? (
                   <Network className="w-5 h-5 text-slate-400" />
@@ -151,7 +151,7 @@ export default function SecurityDashboard() {
                 )}
               </div>
 
-              <p className="text-slate-500 text-xs leading-relaxed border-t border-slate-50 pt-3">
+              <p className="text-slate-500 text-sm leading-relaxed border-t border-slate-50 pt-3">
                 {sys.description[language]}
               </p>
             </div>
@@ -164,7 +164,7 @@ export default function SecurityDashboard() {
         <div className="max-w-xl space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10">
             <Swords className="w-3.5 h-3.5 text-red-400" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-200">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-200">
               {language === 'en' ? 'Hands-on' : 'Pratica'}
             </span>
           </div>

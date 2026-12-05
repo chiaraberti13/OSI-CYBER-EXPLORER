@@ -80,7 +80,7 @@ export default function CurriculumView() {
 
   return (
     <div className="space-y-8">
-      <header className="bg-white border border-slate-200 rounded-xl p-6 md:p-8">
+      <header className="bg-white border border-slate-200 rounded-xl p-5 md:p-8">
         <div className="flex items-start gap-4">
           <div className="rounded-xl bg-indigo-50 p-3 text-indigo-600">
             <BookOpen className="h-6 w-6" />
@@ -95,7 +95,7 @@ export default function CurriculumView() {
                 ? 'Ogni dominio collega funzionamento della rete, configurazione, verifica, attacchi osservabili e difese. La piattaforma è un laboratorio esplorativo: non assegna voti e non simula l’esame.'
                 : 'Each domain connects network operation, configuration, verification, observable attacks, and defenses. The platform is an exploratory lab: it does not assign scores or simulate the exam.'}
             </p>
-            <p className="max-w-3xl rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
+            <p className="max-w-3xl rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
               {language === 'it'
                 ? 'Materiale di studio originale e non ufficiale, non affiliato né approvato da Cisco Systems. I contenuti sono note di studio personali: non contengono domande d’esame reali né materiale coperto da copyright Cisco. Obiettivi, pesi, costi, date e policy d’esame vanno sempre verificati sulle fonti ufficiali (Cisco Learning Network e learningnetwork.cisco.com), che prevalgono su questa mappa.'
                 : 'Original, unofficial study material, neither affiliated with nor endorsed by Cisco Systems. The content is a set of personal study notes: it contains no real exam questions and no Cisco-copyrighted material. Objectives, weights, pricing, dates, and exam policy must always be verified against the official sources (Cisco Learning Network, learningnetwork.cisco.com), which take precedence over this map.'}
@@ -130,7 +130,7 @@ export default function CurriculumView() {
 
         <ol className="mt-5 grid gap-3 md:grid-cols-3">
           <li className="rounded-lg border border-indigo-100 bg-white p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
+            <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">
               {language === 'it' ? 'Passaggio 1 · Basi' : 'Step 1 · Foundations'}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
@@ -146,7 +146,7 @@ export default function CurriculumView() {
             </ViewLink>
           </li>
           <li className="rounded-lg border border-indigo-100 bg-white p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
+            <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">
               {language === 'it' ? 'Passaggio 2 · Modello OSI' : 'Step 2 · OSI model'}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
@@ -162,7 +162,7 @@ export default function CurriculumView() {
             </ViewLink>
           </li>
           <li className="rounded-lg border border-indigo-100 bg-white p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
+            <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">
               {language === 'it' ? 'Passaggio 3 · Pratica' : 'Step 3 · Practice'}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
@@ -178,7 +178,7 @@ export default function CurriculumView() {
             </ViewLink>
           </li>
         </ol>
-        <p className="mt-4 text-xs leading-relaxed text-slate-600">
+        <p className="mt-4 text-sm leading-relaxed text-slate-600">
           {language === 'it'
             ? 'Il completamento dei capitoli viene salvato solo in questo browser; puoi azzerarlo dal Manuale. Usa “Continua” per aprire il manuale oppure scegli liberamente un laboratorio.'
             : 'Chapter completion is stored only in this browser and can be reset from the Manual. Use “Continue” to open the manual, or choose any lab freely.'}
@@ -198,7 +198,7 @@ export default function CurriculumView() {
               <p className="text-sm font-semibold text-slate-900">
                 CCNA {CCNA_BLUEPRINT.exam} v{CCNA_BLUEPRINT.version}
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">
                 {language === 'it'
                   ? `${CCNA_BLUEPRINT_TOPICS.length} obiettivi principali e 58 sotto-obiettivi, classificati per livello di prova. Ultima verifica: ${CERTIFICATION_SOURCES.reviewedOn}.`
                   : `${CCNA_BLUEPRINT_TOPICS.length} main objectives and 58 subobjectives, classified by evidence level. Last reviewed: ${CERTIFICATION_SOURCES.reviewedOn}.`}
@@ -229,19 +229,19 @@ export default function CurriculumView() {
                     const coverage = CCNA_COVERAGE_BY_ID.get(entry.id)!;
                     const children = CCNA_CHILDREN_BY_PARENT.get(entry.id) ?? [];
                     return (
-                      <li key={entry.id} className="text-xs leading-relaxed text-slate-700">
+                      <li key={entry.id} className="text-sm leading-relaxed text-slate-700">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <p className="mr-auto">
                             <span className="font-mono font-semibold text-indigo-700">{entry.id}</span>{' '}
                             {entry.title[language]}
                           </p>
                           <span
-                            className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${COVERAGE_BADGE[coverage.coverageLevel]}`}
+                            className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${COVERAGE_BADGE[coverage.coverageLevel]}`}
                           >
                             {coverageLabels[coverage.coverageLevel]}
                           </span>
                           {coverage.status === 'partial' && (
-                            <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-900">
+                            <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-900">
                               {coverageLabels.partial} · {coverage.roadmapTask}
                             </span>
                           )}
@@ -251,7 +251,7 @@ export default function CurriculumView() {
                             <ViewLink
                               key={destination}
                               view={destination}
-                              className="rounded-full border border-indigo-200 bg-white px-2 py-0.5 text-[11px] font-medium text-indigo-700 hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                              className="rounded-full border border-indigo-200 bg-white px-2 py-0.5 text-xs font-medium text-indigo-700 hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
                             >
                               {VIEW_REGISTRY[destination][language]}
                             </ViewLink>
@@ -260,19 +260,16 @@ export default function CurriculumView() {
                         {children.length > 0 && (
                           <ul className="mt-2 space-y-1 border-l border-slate-200 pl-3">
                             {children.map((child) => (
-                              <li
-                                key={child.id}
-                                className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600"
-                              >
+                              <li key={child.id} className="flex flex-wrap items-center gap-1.5 text-sm text-slate-600">
                                 <span className="font-mono font-semibold text-slate-700">{child.id}</span>
                                 <span className="mr-auto">{child.title[language]}</span>
                                 <span
-                                  className={`rounded-full border px-1.5 py-0.5 text-[9px] font-semibold ${COVERAGE_BADGE[child.coverageLevel]}`}
+                                  className={`rounded-full border px-1.5 py-0.5 text-xs font-semibold ${COVERAGE_BADGE[child.coverageLevel]}`}
                                 >
                                   {coverageLabels[child.coverageLevel]}
                                 </span>
                                 {child.status === 'partial' && (
-                                  <span className="rounded-full border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[9px] font-semibold text-amber-900">
+                                  <span className="rounded-full border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-xs font-semibold text-amber-900">
                                     {coverageLabels.partial} · {child.roadmapTask}
                                   </span>
                                 )}
@@ -293,7 +290,7 @@ export default function CurriculumView() {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <p className="text-sm font-semibold text-slate-900">eJPT</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">
                 {language === 'it'
                   ? `22 obiettivi INE nei quattro domini ufficiali. Gli ID EJPT-* seguono l’ordine pubblicato perché INE non assegna codici agli obiettivi.`
                   : `22 INE objectives across the four official domains. EJPT-* IDs follow the published order because INE does not assign objective codes.`}
@@ -308,7 +305,7 @@ export default function CurriculumView() {
               {language === 'it' ? 'Fonte ufficiale INE' : 'Official INE source'}
             </a>
           </div>
-          <p className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-600">
+          <p className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm leading-relaxed text-slate-600">
             {language === 'it'
               ? 'Livelli: teoria = spiegazione; guidato = esercizio ripetibile; interattivo = laboratorio con feedback. “Parziale” indica un intervento ancora aperto in roadmap.'
               : 'Levels: theory = explanation; guided = repeatable exercise; interactive = lab with feedback. “Partial” identifies an open roadmap remediation.'}
@@ -324,14 +321,14 @@ export default function CurriculumView() {
                 </summary>
                 <ul className="space-y-3 border-t border-slate-200 p-3">
                   {domain.objectives.map((objective) => (
-                    <li key={objective.id} className="text-xs leading-relaxed text-slate-700">
+                    <li key={objective.id} className="text-sm leading-relaxed text-slate-700">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <p className="mr-auto">
                           <span className="font-mono font-semibold text-indigo-700">{objective.id}</span>{' '}
                           {objective.title[language]}
                         </p>
                         <span
-                          className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${COVERAGE_BADGE[objective.coverageLevel]}`}
+                          className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${COVERAGE_BADGE[objective.coverageLevel]}`}
                         >
                           {coverageLabels[objective.coverageLevel]}
                         </span>
@@ -341,13 +338,13 @@ export default function CurriculumView() {
                           <ViewLink
                             key={destination}
                             view={destination}
-                            className="rounded-full border border-indigo-200 bg-white px-2 py-0.5 text-[11px] font-medium text-indigo-700 hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                            className="rounded-full border border-indigo-200 bg-white px-2 py-0.5 text-xs font-medium text-indigo-700 hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
                           >
                             {VIEW_REGISTRY[destination][language]}
                           </ViewLink>
                         ))}
                         {objective.status === 'partial' && (
-                          <span className="text-[10px] font-semibold text-amber-900">
+                          <span className="text-xs font-semibold text-amber-900">
                             {coverageLabels.remediation}: {objective.roadmapTask}
                           </span>
                         )}
@@ -374,7 +371,7 @@ export default function CurriculumView() {
             <article key={domain.id} className="rounded-xl border border-slate-200 bg-white p-5">
               <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-indigo-600">
+                  <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600">
                     {language === 'it' ? `Dominio ${domain.number}` : `Domain ${domain.number}`}
                   </p>
                   <h3 className="mt-1 text-base font-semibold text-slate-900">{domain.title[language]}</h3>
@@ -393,13 +390,13 @@ export default function CurriculumView() {
                 const chapters = MANUAL_CHAPTERS_BY_DOMAIN.get(domain.id) ?? [];
                 return (
                   <div className="mt-4 rounded-lg border border-indigo-100 bg-indigo-50/40 p-3">
-                    <h4 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-indigo-700">
+                    <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-700">
                       <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                       {language === 'it' ? 'Teoria nel manuale' : 'Theory in the study manual'}
                     </h4>
                     {chapters.length > 0 ? (
                       <>
-                        <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                        <p className="mt-2 text-sm leading-relaxed text-slate-600">
                           {language === 'it'
                             ? `${chapters.length} ${chapters.length === 1 ? 'capitolo copre' : 'capitoli coprono'} questo dominio.`
                             : `${chapters.length} ${chapters.length === 1 ? 'chapter covers' : 'chapters cover'} this domain.`}
@@ -413,7 +410,7 @@ export default function CurriculumView() {
                         </ViewLink>
                       </>
                     ) : (
-                      <p className="mt-2 text-xs leading-relaxed text-slate-500">
+                      <p className="mt-2 text-sm leading-relaxed text-slate-500">
                         {language === 'it'
                           ? 'In arrivo: questo dominio non ha ancora un capitolo dedicato nel manuale.'
                           : 'Coming soon: this domain does not yet have a dedicated manual chapter.'}
@@ -425,20 +422,20 @@ export default function CurriculumView() {
 
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <h4 className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                     {language === 'it' ? 'Contenuti' : 'Topics'}
                   </h4>
-                  <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-600">
+                  <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-slate-600">
                     {domain.topics.map((topic) => (
                       <li key={topic.en}>• {topic[language]}</li>
                     ))}
                   </ul>
                 </div>
                 <div>
-                  <h4 className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                     {language === 'it' ? 'Attacchi e difese' : 'Attacks and defenses'}
                   </h4>
-                  <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-600">
+                  <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-slate-600">
                     {domain.securityLinks.map((item) => (
                       <li key={item.en}>• {item[language]}</li>
                     ))}
@@ -446,7 +443,7 @@ export default function CurriculumView() {
                 </div>
               </div>
 
-              <p className="mt-4 font-mono text-[10px] text-slate-400">
+              <p className="mt-4 font-mono text-sm text-slate-400">
                 {language === 'it' ? 'Obiettivi' : 'Objectives'}: {domain.objectiveIds.join(' · ')}
               </p>
 
@@ -460,17 +457,17 @@ export default function CurriculumView() {
                     </span>
                   </summary>
                   <div className="border-t border-slate-200 p-3">
-                    <p className="text-[11px] leading-relaxed text-slate-500">{checklistLabels.note}</p>
+                    <p className="text-sm leading-relaxed text-slate-500">{checklistLabels.note}</p>
                     <ul className="mt-3 space-y-3">
                       {CHECKLIST_BY_DOMAIN.get(domain.id)!.items.map((entry) => (
                         <li key={entry.id} className="rounded-lg border border-slate-200 bg-white p-3">
-                          <p className="text-xs font-medium leading-relaxed text-slate-800">
+                          <p className="text-sm font-medium leading-relaxed text-slate-800">
                             {entry.concept[language]}
                           </p>
-                          <p className="mt-2 text-[11px] leading-relaxed text-sky-900">
+                          <p className="mt-2 text-sm leading-relaxed text-sky-900">
                             <strong>{checklistLabels.observe}:</strong> {entry.observeIn[language]}
                           </p>
-                          <p className="mt-1 text-[11px] leading-relaxed text-amber-900">
+                          <p className="mt-1 text-sm leading-relaxed text-amber-900">
                             <strong>{checklistLabels.pitfall}:</strong> {entry.pitfall[language]}
                           </p>
                         </li>
@@ -558,8 +555,8 @@ export default function CurriculumView() {
           {ATTACK_FAMILIES.map((family) => (
             <article key={family.id} className="rounded-xl border border-slate-200 bg-white p-4">
               <h3 className="text-sm font-semibold text-slate-900">{family.name[language]}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">{family.description[language]}</p>
-              <p className="mt-3 font-mono text-[10px] uppercase tracking-wide text-slate-400">
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{family.description[language]}</p>
+              <p className="mt-3 font-mono text-sm uppercase tracking-wide text-slate-400">
                 {family.planes.join(' · ')}
               </p>
             </article>

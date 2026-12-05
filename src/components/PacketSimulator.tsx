@@ -158,7 +158,7 @@ export default function PacketSimulator() {
   const threatBg = activeAttack === 'none' ? 'bg-emerald-500' : defenseEnabled ? 'bg-orange-500' : 'bg-red-500';
 
   return (
-    <div className="bg-surface border border-stroke rounded-2xl shadow-card flex flex-col gap-0 overflow-hidden relative">
+    <div className="bg-surface border border-stroke rounded-xl shadow-card flex flex-col gap-0 overflow-hidden relative">
       {/* Visual Feedback Background Overlay */}
       <AnimatePresence>
         {activeAttack !== 'none' && !defenseEnabled && (
@@ -197,7 +197,7 @@ export default function PacketSimulator() {
             aria-label={language === 'en' ? 'Simulation speed' : 'Velocità simulazione'}
             aria-describedby={feedbackId}
           >
-            <span className="hidden sm:inline text-[10px] font-medium text-slate-400">
+            <span className="hidden sm:inline text-xs font-medium text-slate-400">
               {language === 'en' ? 'Speed' : 'Velocità'}
             </span>
             <div className="flex bg-slate-100 p-0.5 rounded-lg">
@@ -292,7 +292,7 @@ export default function PacketSimulator() {
                 value={selectedProtocol}
                 onChange={(e) => useStore.getState().setSelectedProtocol(e.target.value as SimProtocol)}
                 aria-label={language === 'en' ? 'Select protocol to simulate' : 'Seleziona il protocollo da simulare'}
-                className="appearance-none bg-white border border-slate-200 text-slate-700 text-[11px] font-mono rounded-md px-8 py-1.5 focus:outline-none focus:ring-1 focus:ring-indigo-500/30 focus:border-indigo-400 transition-all cursor-pointer"
+                className="appearance-none bg-white border border-slate-200 text-slate-700 text-xs font-mono rounded-md px-8 py-1.5 focus:outline-none focus:ring-1 focus:ring-indigo-500/30 focus:border-indigo-400 transition-all cursor-pointer"
               >
                 <option value="HTTP">HTTP (Web)</option>
                 <option value="HTTPS">HTTPS (TLS Web)</option>
@@ -327,7 +327,7 @@ export default function PacketSimulator() {
 
       <p
         id={feedbackId}
-        className="flex items-center gap-2 border-b border-slate-100 bg-indigo-50 px-4 py-2.5 text-xs font-medium text-indigo-900"
+        className="flex items-center gap-2 border-b border-slate-100 bg-indigo-50 px-4 py-2.5 text-sm font-medium text-indigo-900"
         role="status"
         aria-live="polite"
         aria-atomic="true"
@@ -347,7 +347,7 @@ export default function PacketSimulator() {
             <span className="text-sm font-medium text-slate-700">{labels.attack}</span>
           </div>
           {activeAttack !== 'none' && (
-            <span className="text-[11px] font-mono text-red-600 border border-red-200 px-2 py-0.5 rounded">
+            <span className="text-xs font-mono text-red-600 border border-red-200 px-2 py-0.5 rounded">
               {activeAttack.toUpperCase()}
             </span>
           )}
@@ -382,7 +382,7 @@ export default function PacketSimulator() {
               aria-label={
                 language === 'en' ? 'Select attack scenario to inject' : 'Seleziona lo scenario di attacco da iniettare'
               }
-              className="w-full bg-white border border-slate-200 rounded-md px-3 py-2 text-[11px] font-medium text-slate-700 outline-none focus:border-indigo-400 focus:ring-1 focus:ring-indigo-100 transition-all cursor-pointer appearance-none"
+              className="w-full bg-white border border-slate-200 rounded-md px-3 py-2 text-xs font-medium text-slate-700 outline-none focus:border-indigo-400 focus:ring-1 focus:ring-indigo-100 transition-all cursor-pointer appearance-none"
             >
               <option value="none">
                 {language === 'en' ? '-- Select Attack Scenario --' : '-- Seleziona Scenario di Attacco --'}
@@ -404,7 +404,7 @@ export default function PacketSimulator() {
                 <Info className="w-3 h-3 text-slate-400" />
                 <div className="eyebrow">Scenario intel</div>
               </div>
-              <div className="text-[11px] text-slate-600 leading-snug mb-2">
+              <div className="text-xs text-slate-600 leading-snug mb-2">
                 {ATTACK_SCENARIOS.find((s) => s.id === activeScenarioId)?.description[language]}
               </div>
               <div className="pt-2 border-t border-slate-100">
@@ -414,7 +414,7 @@ export default function PacketSimulator() {
                     {language === 'en' ? 'Recommended defense' : 'Difesa consigliata'}
                   </span>
                 </div>
-                <div className="text-[11px] text-slate-600 leading-snug mb-2.5">
+                <div className="text-xs text-slate-600 leading-snug mb-2.5">
                   {ATTACK_SCENARIOS.find((s) => s.id === activeScenarioId)?.recommendedDefense[language]}
                 </div>
                 <div className="flex gap-2">

@@ -136,8 +136,8 @@ export default function HostAuditLab() {
               <LockKeyhole aria-hidden="true" className="h-4 w-4" />
               {copy.sensitiveTitle}
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-amber-950">{copy.noSecrets}</p>
-            <p className="mt-2 text-xs leading-relaxed text-amber-950">{copy.integrity}</p>
+            <p className="mt-1 text-sm leading-relaxed text-amber-950">{copy.noSecrets}</p>
+            <p className="mt-2 text-sm leading-relaxed text-amber-950">{copy.integrity}</p>
           </aside>
         </div>
       </header>
@@ -217,7 +217,7 @@ export default function HostAuditLab() {
               {message}
             </p>
           )}
-          <p className="mt-3 text-xs leading-relaxed text-slate-600">{copy.allowlist}</p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">{copy.allowlist}</p>
           <label className="mt-4 block max-w-sm text-sm font-semibold text-slate-700">
             {copy.direction}
             <select
@@ -230,7 +230,7 @@ export default function HostAuditLab() {
               <option value="analyst-to-host">{copy.toHost}</option>
             </select>
           </label>
-          <p className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
+          <p className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm leading-relaxed text-slate-700">
             <strong>{language === 'it' ? 'Trasferimento:' : 'Transfer:'}</strong> {copy.noNetwork}
           </p>
         </article>
@@ -249,13 +249,13 @@ export default function HostAuditLab() {
                     <FileCheck2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
                     <div className="min-w-0">
                       <h3 className="break-all text-sm font-semibold text-slate-900">{item.sourcePath}</h3>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-700">{item.summary[language]}</p>
-                      <p className="mt-1 text-xs text-slate-700">
+                      <p className="mt-1 text-sm leading-relaxed text-slate-700">{item.summary[language]}</p>
+                      <p className="mt-1 text-sm text-slate-700">
                         {copy.sensitivity}: {item.sensitivity} · {copy.source}: {item.id} · {copy.collected}:{' '}
                         {copy.timestamp}
                       </p>
-                      {item.redacted && <p className="mt-1 text-xs font-semibold text-amber-900">{copy.yes}</p>}
-                      <p className="mt-2 break-all font-mono text-[11px] text-slate-700">
+                      {item.redacted && <p className="mt-1 text-sm font-semibold text-amber-900">{copy.yes}</p>}
+                      <p className="mt-2 break-all font-mono text-sm text-slate-700">
                         {copy.digest}: {item.sha256}
                       </p>
                     </div>
@@ -293,7 +293,7 @@ export default function HostAuditLab() {
               {session.custody.map((event) => (
                 <li
                   key={`${event.sequence}-${event.artifactId}`}
-                  className="min-w-0 break-all rounded-lg border border-slate-200 p-3 text-xs leading-relaxed text-slate-700"
+                  className="min-w-0 break-all rounded-lg border border-slate-200 p-3 text-sm leading-relaxed text-slate-700"
                 >
                   <strong>
                     #{event.sequence} {event.action}
@@ -313,7 +313,7 @@ export default function HostAuditLab() {
           <h2 className="font-semibold text-slate-900">{copy.report}</h2>
           <pre
             tabIndex={0}
-            className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-slate-100"
+            className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-slate-950 p-4 text-sm leading-relaxed text-slate-100"
           >
             {report}
           </pre>

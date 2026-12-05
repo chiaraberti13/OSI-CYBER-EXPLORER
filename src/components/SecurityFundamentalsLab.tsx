@@ -136,7 +136,7 @@ export default function SecurityFundamentalsLab() {
 
   return (
     <div className="space-y-8">
-      <header className="rounded-xl border border-slate-200 bg-white p-6 md:p-8">
+      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         <p className="eyebrow">CCNA 5.1 · 5.2 · 5.3 · 5.4 · 5.5 · 5.6 · 5.7 · 5.8 · 5.9 · 5.10</p>
         <h1 className="mt-2 text-2xl font-semibold text-slate-900">{t.title}</h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{t.subtitle}</p>
@@ -151,7 +151,7 @@ export default function SecurityFundamentalsLab() {
           {SECURITY_FOUNDATIONS.map((item) => (
             <article key={item.title.en} className="rounded-lg border border-slate-200 p-4">
               <h3 className="text-sm font-semibold text-slate-900">{item.title[language]}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.detail[language]}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.detail[language]}</p>
             </article>
           ))}
         </div>
@@ -242,7 +242,7 @@ export default function SecurityFundamentalsLab() {
             </span>
           </div>
         )}
-        <p className="mt-4 text-xs leading-relaxed text-slate-600">{t.aclNote}</p>
+        <p className="mt-4 text-sm leading-relaxed text-slate-600">{t.aclNote}</p>
       </section>
 
       <AclBuilderLab />
@@ -273,7 +273,7 @@ export default function SecurityFundamentalsLab() {
           {VPN_ROWS.map((row) => (
             <article key={row.title} className="rounded-lg border border-slate-200 p-4">
               <h3 className="text-sm font-semibold text-slate-900">{row.title}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">{row.detail[language]}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{row.detail[language]}</p>
             </article>
           ))}
         </div>
@@ -285,7 +285,7 @@ export default function SecurityFundamentalsLab() {
           {ENFORCEMENT_ROWS.map((row) => (
             <article key={row.title} className="rounded-lg border border-slate-200 p-4">
               <h3 className="text-sm font-semibold text-slate-900">{row.title}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">{row.detail[language]}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{row.detail[language]}</p>
             </article>
           ))}
         </div>
@@ -296,9 +296,9 @@ export default function SecurityFundamentalsLab() {
         <ol className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
           {PKI_STEPS.map((step, index) => (
             <li key={step.title} className="rounded-lg border border-slate-200 p-4">
-              <span className="font-mono text-[10px] text-indigo-600">{index + 1}</span>
+              <span className="font-mono text-xs text-indigo-600">{index + 1}</span>
               <h3 className="mt-1 text-sm font-semibold text-slate-900">{step.title}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">{step.detail[language]}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.detail[language]}</p>
             </li>
           ))}
         </ol>
@@ -336,11 +336,11 @@ export default function SecurityFundamentalsLab() {
           {WPA2_PSK_STEPS.map((item) => (
             <li key={item.step.en} className="rounded-lg border border-slate-200 p-4">
               <h4 className="text-xs font-semibold text-slate-900">{item.step[language]}</h4>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.detail[language]}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.detail[language]}</p>
             </li>
           ))}
         </ol>
-        <p className="mt-4 rounded-lg border border-amber-100 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
+        <p className="mt-4 rounded-lg border border-amber-100 bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
           {t.wlanNote}
         </p>
       </section>
@@ -380,10 +380,10 @@ export default function SecurityFundamentalsLab() {
 
       <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6" aria-labelledby="hardening-title">
         <SectionTitle icon={LockKeyhole} title={t.hardening} id="hardening-title" />
-        <p className="mt-3 text-xs leading-relaxed text-slate-600">{t.hardeningNote}</p>
+        <p className="mt-3 text-sm leading-relaxed text-slate-600">{t.hardeningNote}</p>
         <pre
           tabIndex={0}
-          className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300"
+          className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-sm leading-relaxed text-emerald-300"
         >
           <code>{HARDENING_CONFIG}</code>
         </pre>

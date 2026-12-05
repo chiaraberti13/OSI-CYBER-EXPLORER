@@ -92,7 +92,7 @@ export default function SecurityCoverageView() {
 
   return (
     <div className="space-y-6">
-      <header className="rounded-xl border border-slate-200 bg-white p-6 md:p-8">
+      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         <div className="flex items-start gap-4">
           <div className="rounded-xl bg-emerald-50 p-3 text-emerald-700">
             <ShieldCheck className="h-6 w-6" aria-hidden="true" />
@@ -107,7 +107,7 @@ export default function SecurityCoverageView() {
                 ? 'Una tassonomia didattica estensibile, collegata ai sei domini CCNA. Ogni tecnica separa ciò che fa l’attacco da prevenzione, rilevamento, risposta e verifica operativa: una difesa non è considerata efficace finché non viene verificata.'
                 : 'An extensible learning taxonomy linked to all six CCNA domains. Each technique separates attack behavior from prevention, detection, response, and operational verification: a defense is not considered effective until it is verified.'}
             </p>
-            <p className="max-w-4xl text-xs leading-relaxed text-slate-500">
+            <p className="max-w-4xl text-sm leading-relaxed text-slate-500">
               {language === 'it'
                 ? 'Il catalogo copre le principali famiglie rilevanti per reti e CCNA; non pretende di enumerare ogni tecnica esistente o sostituire procedure autorizzate di laboratorio.'
                 : 'The catalog covers the main families relevant to networking and CCNA; it does not claim to enumerate every existing technique or replace authorized lab procedures.'}
@@ -127,7 +127,7 @@ export default function SecurityCoverageView() {
         ].map((item) => (
           <div key={item.en} className="rounded-xl border border-slate-200 bg-white p-4">
             <p className="text-2xl font-semibold text-slate-900">{item.value}</p>
-            <p className="mt-1 text-xs font-medium text-slate-500">{language === 'it' ? item.it : item.en}</p>
+            <p className="mt-1 text-sm font-medium text-slate-500">{language === 'it' ? item.it : item.en}</p>
           </div>
         ))}
       </section>
@@ -209,7 +209,7 @@ export default function SecurityCoverageView() {
         <h2 className="text-lg font-semibold text-slate-900">
           {language === 'it' ? 'Tecniche e contromisure' : 'Techniques and countermeasures'}
         </h2>
-        <p className="text-xs font-semibold text-slate-500" aria-live="polite">
+        <p className="text-sm font-semibold text-slate-500" aria-live="polite">
           {filteredTechniques.length} {uiMessages(language).shared.results}
         </p>
       </div>
@@ -228,7 +228,7 @@ export default function SecurityCoverageView() {
               >
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-indigo-600">
+                    <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600">
                       {familyItem?.name[language]}
                     </p>
                     <h3 className="mt-1 text-base font-semibold text-slate-900">{technique.name[language]}</h3>
@@ -237,7 +237,7 @@ export default function SecurityCoverageView() {
                     {technique.planes.map((item) => (
                       <span
                         key={item}
-                        className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-600"
+                        className="rounded-full bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-600"
                       >
                         {PLANE_LABELS[item][language]}
                       </span>
@@ -273,12 +273,12 @@ export default function SecurityCoverageView() {
                 </div>
 
                 <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                  <p className="text-sm font-semibold uppercase tracking-wider text-slate-500">
                     {uiMessages(language).shared.operationalVerification}
                   </p>
-                  <p className="mt-1 font-mono text-xs leading-relaxed text-slate-700">{technique.verify[language]}</p>
+                  <p className="mt-1 font-mono text-sm leading-relaxed text-slate-700">{technique.verify[language]}</p>
                 </div>
-                <p className="mt-3 text-[10px] text-slate-400">
+                <p className="mt-3 text-sm text-slate-400">
                   {uiMessages(language).shared.domains}:{' '}
                   {technique.domains.map((id) => DOMAIN_BY_ID.get(id)?.title[language]).join(' · ')}
                 </p>
@@ -313,11 +313,11 @@ function InfoBlock({
 }) {
   return (
     <div className={`rounded-lg border p-3 ${style}`}>
-      <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider">
+      <p className="flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider">
         <Icon className="h-3.5 w-3.5" aria-hidden="true" />
         {label}
       </p>
-      <p className="mt-2 text-xs leading-relaxed">{text}</p>
+      <p className="mt-2 text-sm leading-relaxed">{text}</p>
     </div>
   );
 }

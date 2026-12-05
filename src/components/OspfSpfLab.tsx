@@ -316,11 +316,11 @@ export default function OspfSpfLab() {
                   aria-describedby={!computed ? errorId : undefined}
                 />
                 <span className="min-w-0">
-                  <span className="font-mono text-[11px] font-semibold">{link.id}</span>
-                  <span className="ml-1.5 font-mono text-[10px] text-slate-500">
+                  <span className="font-mono text-xs font-semibold">{link.id}</span>
+                  <span className="ml-1.5 font-mono text-xs text-slate-500">
                     {isDown ? copy.linkDown : `${copy.cost} ${computed?.linkCosts[link.id] ?? '—'}`}
                   </span>
-                  <span className="block text-[11px] leading-snug text-slate-500">
+                  <span className="block text-xs leading-snug text-slate-500">
                     {OSPF_LINK_LABELS[link.id]?.[language]}
                   </span>
                 </span>
@@ -351,26 +351,22 @@ export default function OspfSpfLab() {
             <div className="min-w-0 space-y-3">
               {computed.indistinguishableLinks.length > 0 ? (
                 <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
-                  <h3 className="text-[10px] font-semibold uppercase tracking-wide text-amber-700">{copy.warning}</h3>
-                  <p className="mt-1 font-mono text-[11px] text-amber-900">
-                    {computed.indistinguishableLinks.join(' · ')}
-                  </p>
-                  <p className="mt-2 text-[11px] leading-relaxed text-amber-900">{copy.warningBody}</p>
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-amber-700">{copy.warning}</h3>
+                  <p className="mt-1 font-mono text-sm text-amber-900">{computed.indistinguishableLinks.join(' · ')}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-amber-900">{copy.warningBody}</p>
                 </div>
               ) : null}
               {computed.unreachableRouters.length > 0 ? (
                 <div className="rounded-lg border border-rose-200 bg-rose-50 p-4">
-                  <h3 className="text-[10px] font-semibold uppercase tracking-wide text-rose-700">
-                    {copy.unreachable}
-                  </h3>
-                  <p className="mt-1 font-mono text-[11px] text-rose-900">
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-rose-700">{copy.unreachable}</h3>
+                  <p className="mt-1 font-mono text-sm text-rose-900">
                     {computed.unreachableRouters.map(nameOf).join(' · ')}
                   </p>
                 </div>
               ) : null}
               <div tabIndex={0} className="overflow-x-auto rounded-lg bg-slate-950 p-3">
-                <p className="font-mono text-[10px] text-slate-500">{copy.cli}</p>
-                <pre className="mt-2 font-mono text-[11px] leading-relaxed text-emerald-300">
+                <p className="font-mono text-sm text-slate-500">{copy.cli}</p>
+                <pre className="mt-2 font-mono text-sm leading-relaxed text-emerald-300">
                   <code>
                     {[
                       `${nameOf(computed.rootId)}# show ip route ospf`,
@@ -409,7 +405,7 @@ export default function OspfSpfLab() {
                     <span className="font-semibold text-slate-900">
                       {route.network}/{route.prefix}
                     </span>
-                    <span className="ml-2 text-[10px] text-slate-500">{nameOf(route.advertisedBy)}</span>
+                    <span className="ml-2 text-xs text-slate-500">{nameOf(route.advertisedBy)}</span>
                   </span>
                 )
               },
@@ -422,7 +418,7 @@ export default function OspfSpfLab() {
                     {route.local ? (
                       ''
                     ) : (
-                      <span className="ml-1 text-[10px] text-slate-400">
+                      <span className="ml-1 text-xs text-slate-400">
                         ({route.routerCost}+{route.totalCost - route.routerCost})
                       </span>
                     )}
@@ -440,7 +436,7 @@ export default function OspfSpfLab() {
                 id: 'path',
                 header: copy.colPath,
                 cell: (route) => (
-                  <span className="font-mono text-[11px] text-slate-600">
+                  <span className="font-mono text-xs text-slate-600">
                     {route.paths.map((path) => path.map(nameOf).join(' → ')).join(' | ')}
                   </span>
                 )
@@ -450,7 +446,7 @@ export default function OspfSpfLab() {
                 header: copy.colKind,
                 cell: (route) => (
                   <span
-                    className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                    className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${
                       route.local
                         ? 'bg-slate-100 text-slate-700'
                         : route.ecmp
@@ -468,15 +464,15 @@ export default function OspfSpfLab() {
           <div className="grid gap-3 md:grid-cols-3">
             <div className="rounded-lg border border-sky-200 bg-sky-50 p-4">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-sky-700">{copy.formula}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-sky-900">{copy.formulaBody}</p>
+              <p className="mt-2 text-sm leading-relaxed text-sky-900">{copy.formulaBody}</p>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{copy.ecmpNote}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-700">{copy.ecmpBody}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-700">{copy.ecmpBody}</p>
             </div>
             <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-amber-700">{copy.trap}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-amber-900">{copy.trapBody}</p>
+              <p className="mt-2 text-sm leading-relaxed text-amber-900">{copy.trapBody}</p>
             </div>
           </div>
         </div>

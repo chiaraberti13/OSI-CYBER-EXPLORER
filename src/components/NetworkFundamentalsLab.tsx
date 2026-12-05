@@ -44,7 +44,7 @@ function BinaryStrip({ octets, prefix }: { octets: string[]; prefix: number }) {
             return (
               <span
                 key={currentIndex}
-                className={`px-1 py-1 text-[11px] ${networkBit ? 'bg-indigo-100 text-indigo-800' : 'bg-amber-50 text-amber-800'}`}
+                className={`px-1 py-1 text-xs ${networkBit ? 'bg-indigo-100 text-indigo-800' : 'bg-amber-50 text-amber-800'}`}
               >
                 {bit}
               </span>
@@ -240,7 +240,7 @@ export default function NetworkFundamentalsLab() {
 
   return (
     <div className="space-y-8">
-      <header className="rounded-xl border border-slate-200 bg-white p-6 md:p-8">
+      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         <p className="eyebrow">CCNA 1.1 → 1.10 · 1.12 · 1.13</p>
         <h1 className="mt-2 text-2xl font-semibold text-slate-900">{labels.title}</h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{labels.subtitle}</p>
@@ -253,7 +253,7 @@ export default function NetworkFundamentalsLab() {
             {labels.components}
           </h2>
         </div>
-        <p className="mt-3 max-w-4xl text-xs leading-relaxed text-slate-600">{labels.componentsNote}</p>
+        <p className="mt-3 max-w-4xl text-sm leading-relaxed text-slate-600">{labels.componentsNote}</p>
         <div className="mt-4 grid gap-3 md:grid-cols-2">
           {NETWORK_COMPONENTS.map((component) => (
             <article key={component.id} className="rounded-lg border border-slate-200 p-4">
@@ -261,13 +261,13 @@ export default function NetworkFundamentalsLab() {
                 <h3 className="text-sm font-semibold text-slate-900">{component.name[language]}</h3>
                 <span className="eyebrow shrink-0">{component.layer}</span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 <strong className="text-slate-700">{labels.decision}:</strong> {component.decision[language]}
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-sky-900">
+              <p className="mt-1.5 text-sm leading-relaxed text-sky-900">
                 <strong>{labels.boundary}:</strong> {component.boundary[language]}
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-amber-900">
+              <p className="mt-1.5 text-sm leading-relaxed text-amber-900">
                 <strong>{labels.notThis}:</strong> {component.notThis[language]}
               </p>
             </article>
@@ -319,11 +319,11 @@ export default function NetworkFundamentalsLab() {
                   {typeof cable.reach === 'string' ? cable.reach : cable.reach[language]}
                 </span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">{cable.medium[language]}</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{cable.medium[language]}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
                 <strong className="text-slate-700">{labels.useCase}:</strong> {cable.useCase[language]}
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-amber-900">
+              <p className="mt-1.5 text-sm leading-relaxed text-amber-900">
                 <strong>{labels.trap}:</strong> {cable.trap[language]}
               </p>
             </article>
@@ -379,7 +379,7 @@ export default function NetworkFundamentalsLab() {
             <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {summary.map(([label, value]) => (
                 <div key={label} className="rounded-lg border border-slate-100 bg-slate-50 p-3">
-                  <dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{label}</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">{label}</dt>
                   <dd className="mt-1 break-words font-mono text-sm font-semibold text-slate-800">{value}</dd>
                 </div>
               ))}
@@ -394,7 +394,7 @@ export default function NetworkFundamentalsLab() {
                 <BinaryStrip octets={subnet.binaryAddress} prefix={subnet.prefix} />
                 <BinaryStrip octets={subnet.binaryMask} prefix={subnet.prefix} />
               </div>
-              <div className="mt-3 flex flex-wrap gap-4 text-[11px] text-slate-500">
+              <div className="mt-3 flex flex-wrap gap-4 text-xs text-slate-500">
                 <span>
                   <span className="mr-1 inline-block h-2.5 w-2.5 rounded-sm bg-indigo-100" />
                   {labels.networkBits}: {subnet.prefix}
@@ -407,7 +407,7 @@ export default function NetworkFundamentalsLab() {
             </div>
 
             {subnet.pointToPoint || subnet.hostRoute ? (
-              <p className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs leading-relaxed text-sky-800">
+              <p className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-sm leading-relaxed text-sky-800">
                 {subnet.pointToPoint ? labels.special31 : labels.special32}
               </p>
             ) : null}
@@ -449,20 +449,20 @@ export default function NetworkFundamentalsLab() {
         ) : ipv6Calculation.details ? (
           <dl className="mt-5 grid gap-3 md:grid-cols-3">
             <div className="rounded-lg border border-slate-100 bg-slate-50 p-3 md:col-span-2">
-              <dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{labels.expanded}</dt>
-              <dd className="mt-1 break-all font-mono text-xs font-semibold text-slate-800">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">{labels.expanded}</dt>
+              <dd className="mt-1 break-all font-mono text-sm font-semibold text-slate-800">
                 {ipv6Calculation.details.expanded}
                 {ipv6Calculation.details.prefix !== undefined ? `/${ipv6Calculation.details.prefix}` : ''}
               </dd>
             </div>
             <div className="rounded-lg border border-slate-100 bg-slate-50 p-3">
-              <dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{labels.ipv6Type}</dt>
-              <dd className="mt-1 text-xs font-semibold text-slate-800">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">{labels.ipv6Type}</dt>
+              <dd className="mt-1 text-sm font-semibold text-slate-800">
                 {IPV6_KIND_LABELS[ipv6Calculation.details.kind][language]}
               </dd>
             </div>
             <div className="rounded-lg border border-slate-100 bg-slate-50 p-3 md:col-span-3">
-              <dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{labels.compressed}</dt>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">{labels.compressed}</dt>
               <dd className="mt-1 break-all font-mono text-sm font-semibold text-violet-700">
                 {ipv6Calculation.details.compressed}
                 {ipv6Calculation.details.prefix !== undefined ? `/${ipv6Calculation.details.prefix}` : ''}
@@ -486,18 +486,18 @@ export default function NetworkFundamentalsLab() {
               />
             </label>
             {eui64Calculation.error ? (
-              <p id={macErrorId} className="mt-3 text-xs text-rose-700" role="alert">
+              <p id={macErrorId} className="mt-3 text-sm text-rose-700" role="alert">
                 {labels.macInvalid}
               </p>
             ) : (
-              <p className="mt-3 text-xs text-slate-500">
+              <p className="mt-3 text-sm text-slate-500">
                 {labels.interfaceId}: <code className="font-semibold text-violet-700">{eui64Calculation.value}</code>
               </p>
             )}
           </div>
           <div className="rounded-lg border border-violet-100 bg-violet-50/50 p-4">
             <h3 className="text-sm font-semibold text-violet-900">Anycast</h3>
-            <p className="mt-2 text-xs leading-relaxed text-violet-900/80">{labels.anycast}</p>
+            <p className="mt-2 text-sm leading-relaxed text-violet-900/80">{labels.anycast}</p>
           </div>
         </div>
       </section>
@@ -540,10 +540,10 @@ export default function NetworkFundamentalsLab() {
           {INTERFACE_STATES.map((item) => (
             <article key={item.state} className="rounded-lg border border-slate-200 p-4">
               <code className="text-xs font-semibold text-sky-700">{item.state}</code>
-              <p className="mt-3 text-xs leading-relaxed text-slate-600">
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
                 <strong>{labels.cause}:</strong> {item.cause[language]}
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 <strong>{labels.action}:</strong> {item.action[language]}
               </p>
             </article>
@@ -551,7 +551,7 @@ export default function NetworkFundamentalsLab() {
         </div>
         <pre
           tabIndex={0}
-          className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300"
+          className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-sm leading-relaxed text-emerald-300"
         >
           <code>
             show ip interface brief{`\n`}show interfaces{`\n`}show interfaces counters errors{`\n`}show controllers
@@ -567,18 +567,18 @@ export default function NetworkFundamentalsLab() {
             {labels.switching}
           </h2>
         </div>
-        <p className="mt-3 max-w-4xl text-xs leading-relaxed text-slate-600">{labels.switchingNote}</p>
+        <p className="mt-3 max-w-4xl text-sm leading-relaxed text-slate-600">{labels.switchingNote}</p>
         <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {SWITCHING_CONCEPTS.map((item) => (
             <article key={item.title.en} className="rounded-lg border border-slate-200 p-4">
               <h3 className="text-sm font-semibold text-slate-900">{item.title[language]}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.detail[language]}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.detail[language]}</p>
             </article>
           ))}
         </div>
         <pre
           tabIndex={0}
-          className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300"
+          className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-sm leading-relaxed text-emerald-300"
         >
           <code>
             show mac address-table dynamic{`\n`}show mac address-table count{`\n`}show mac address-table aging-time
@@ -601,8 +601,8 @@ export default function NetworkFundamentalsLab() {
           {VIRTUALIZATION_ROWS.map((item) => (
             <article key={item.title.en} className="rounded-lg border border-slate-200 p-4">
               <h3 className="text-sm font-semibold text-slate-900">{item.title[language]}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.detail[language]}</p>
-              <p className="mt-3 border-t border-slate-100 pt-3 text-xs leading-relaxed text-violet-900">
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.detail[language]}</p>
+              <p className="mt-3 border-t border-slate-100 pt-3 text-sm leading-relaxed text-violet-900">
                 <strong>{labels.virtualizationImpact}:</strong> {item.network[language]}
               </p>
             </article>
@@ -617,18 +617,18 @@ export default function NetworkFundamentalsLab() {
             {labels.clientIp}
           </h2>
         </div>
-        <p className="mt-3 max-w-4xl text-xs leading-relaxed text-slate-600">{labels.clientNote}</p>
+        <p className="mt-3 max-w-4xl text-sm leading-relaxed text-slate-600">{labels.clientNote}</p>
         <div className="mt-4 grid gap-3 lg:grid-cols-3">
           {CLIENT_IP_COMMANDS.map((item) => (
             <article key={item.os} className="rounded-lg border border-slate-200 p-4">
               <h3 className="text-sm font-semibold text-slate-900">{item.os}</h3>
               <pre
                 tabIndex={0}
-                className="mt-2 overflow-x-auto rounded-md bg-slate-950 p-3 text-[11px] leading-relaxed text-sky-300"
+                className="mt-2 overflow-x-auto rounded-md bg-slate-950 p-3 text-sm leading-relaxed text-sky-300"
               >
                 <code>{item.commands}</code>
               </pre>
-              <p className="mt-3 text-xs leading-relaxed text-slate-600">
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
                 <strong>{labels.clientRead}:</strong> {item.read[language]}
               </p>
             </article>
@@ -644,7 +644,7 @@ export default function NetworkFundamentalsLab() {
                 className="rounded-lg border border-slate-200 p-4"
               >
                 <code className="text-xs font-semibold text-sky-700">{symptom}</code>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.meaning[language]}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.meaning[language]}</p>
               </article>
             );
           })}
@@ -663,7 +663,7 @@ export default function NetworkFundamentalsLab() {
             <h3 className="text-sm font-semibold text-rose-800">
               {language === 'it' ? 'Superficie di attacco' : 'Attack surface'}
             </h3>
-            <ul className="mt-3 space-y-2 text-xs leading-relaxed text-rose-900/80">
+            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-rose-900/80">
               {ATTACK_ITEMS.map((item) => (
                 <li key={item.en}>• {item[language]}</li>
               ))}
@@ -673,7 +673,7 @@ export default function NetworkFundamentalsLab() {
             <h3 className="text-sm font-semibold text-emerald-800">
               {language === 'it' ? 'Difese correlate' : 'Related defenses'}
             </h3>
-            <ul className="mt-3 space-y-2 text-xs leading-relaxed text-emerald-900/80">
+            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-emerald-900/80">
               {DEFENSE_ITEMS.map((item) => (
                 <li key={item.en}>• {item[language]}</li>
               ))}

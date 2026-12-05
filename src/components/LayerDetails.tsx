@@ -124,14 +124,14 @@ function AttackCard({ attack }: { attack: Attack }) {
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap mb-1">
             <span
-              className="text-[9px] font-semibold px-1.5 py-0.5 rounded border"
+              className="text-xs font-semibold px-1.5 py-0.5 rounded border"
               style={{ color: sev.color, borderColor: sev.color + '50', backgroundColor: sev.color + '15' }}
             >
               {sev.label}
             </span>
-            <h4 className="text-[11px] font-bold text-slate-800 uppercase tracking-tight">{attack.name}</h4>
+            <h4 className="text-xs font-bold text-slate-800 uppercase tracking-tight">{attack.name}</h4>
           </div>
-          <p className="text-[10px] text-slate-500 leading-snug">{attack.description}</p>
+          <p className="text-sm text-slate-500 leading-snug">{attack.description}</p>
         </div>
         <div className="flex-shrink-0 mt-0.5 text-slate-400 group-hover:text-slate-600 transition-colors">
           {expanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -152,12 +152,12 @@ function AttackCard({ attack }: { attack: Attack }) {
               <div>
                 <div className="flex items-center gap-1.5 mb-2">
                   <Zap className="w-3 h-3 text-amber-600" />
-                  <span className="text-[10px] font-semibold text-amber-600 uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-amber-600 uppercase tracking-wider">
                     Come funziona / How it works
                   </span>
                 </div>
                 <div className="bg-white rounded-lg border border-slate-200 p-3">
-                  <pre className="text-[9px] text-slate-600 leading-relaxed whitespace-pre-wrap font-mono">
+                  <pre className="text-sm text-slate-600 leading-relaxed whitespace-pre-wrap font-mono">
                     {attack.howItWorks}
                   </pre>
                 </div>
@@ -165,21 +165,19 @@ function AttackCard({ attack }: { attack: Attack }) {
 
               {/* Impact */}
               <div>
-                <span className="text-[10px] font-semibold text-red-600 uppercase tracking-wider block mb-1">
+                <span className="text-xs font-semibold text-red-600 uppercase tracking-wider block mb-1">
                   Impatto / Impact
                 </span>
-                <p className="text-[10px] text-red-700/80 leading-snug">{attack.impact}</p>
+                <p className="text-sm text-red-700/80 leading-snug">{attack.impact}</p>
               </div>
 
               {/* Mitigation */}
               <div className="pt-2 border-t border-slate-200/40">
                 <div className="flex items-center gap-1.5 mb-1.5">
                   <ShieldCheck className="w-3 h-3 text-emerald-600" />
-                  <span className="text-[10px] font-semibold text-emerald-600 uppercase tracking-wider">
-                    Mitigazione
-                  </span>
+                  <span className="text-xs font-semibold text-emerald-600 uppercase tracking-wider">Mitigazione</span>
                 </div>
-                <p className="text-[10px] text-emerald-700/70 leading-snug italic">{attack.mitigation_strategy}</p>
+                <p className="text-sm text-emerald-700/70 leading-snug italic">{attack.mitigation_strategy}</p>
               </div>
             </div>
           </motion.div>
@@ -195,24 +193,24 @@ function DefenseCard({ defense }: { defense: Defense }) {
       <div className="flex items-start gap-2">
         <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5" />
         <div className="flex-1 min-w-0">
-          <h4 className="text-[11px] font-bold text-slate-800 uppercase tracking-tight mb-1">{defense.name}</h4>
-          <p className="text-[10px] text-slate-500 leading-snug mb-2">{defense.description}</p>
+          <h4 className="text-xs font-bold text-slate-800 uppercase tracking-tight mb-1">{defense.name}</h4>
+          <p className="text-sm text-slate-500 leading-snug mb-2">{defense.description}</p>
           <div className="bg-white rounded-lg border border-emerald-100 p-2">
-            <span className="text-[10px] font-semibold text-emerald-800 uppercase tracking-wider block mb-1">
+            <span className="text-xs font-semibold text-emerald-800 uppercase tracking-wider block mb-1">
               Metodo / Method
             </span>
-            <p className="text-[9px] text-emerald-900/70 font-mono leading-relaxed">{defense.method}</p>
+            <p className="text-sm text-emerald-900/70 font-mono leading-relaxed">{defense.method}</p>
           </div>
           {defense.counters && defense.counters.length > 0 && (
             <div className="mt-2">
-              <span className="text-[10px] font-semibold text-emerald-600/60 uppercase tracking-wider block mb-1.5">
+              <span className="text-xs font-semibold text-emerald-600/60 uppercase tracking-wider block mb-1.5">
                 Contrastare / Counters
               </span>
               <div className="flex flex-wrap gap-1">
                 {defense.counters.map((c) => (
                   <span
                     key={c}
-                    className="text-[10px] px-1.5 py-0.5 bg-red-50 border border-red-100 text-red-600 rounded font-mono uppercase"
+                    className="text-xs px-1.5 py-0.5 bg-red-50 border border-red-100 text-red-600 rounded font-mono uppercase"
                   >
                     {c}
                   </span>
@@ -336,7 +334,7 @@ export default function LayerDetails() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="h-full bg-surface border border-stroke rounded-2xl shadow-card flex flex-col overflow-hidden"
+        className="h-full bg-surface border border-stroke rounded-xl shadow-card flex flex-col overflow-hidden"
       >
         {viewMode === 'packet' ? (
           <>
@@ -346,8 +344,8 @@ export default function LayerDetails() {
                   <Box className="w-4 h-4 text-slate-500" />
                 </div>
                 <div>
-                  <h2 className="text-[13px] font-medium text-slate-900">Packet inspect</h2>
-                  <p className="text-[10px] text-slate-400 font-mono mt-0.5">
+                  <h2 className="text-sm font-medium text-slate-900">Packet inspect</h2>
+                  <p className="text-sm text-slate-400 font-mono mt-0.5">
                     proto:{selectedProtocol.toLowerCase()} · active
                   </p>
                 </div>
@@ -363,7 +361,7 @@ export default function LayerDetails() {
                   <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: layer?.color }} />
                   <h3 className="eyebrow">Layer_Mission</h3>
                 </div>
-                <p className="text-[11px] text-slate-700 leading-relaxed">{info?.description}</p>
+                <p className="text-sm text-slate-700 leading-relaxed">{info?.description}</p>
               </section>
 
               {simulationState === 'interrupted' && (
@@ -376,10 +374,10 @@ export default function LayerDetails() {
                     <ShieldAlert className="w-4 h-4 text-white" />
                   </div>
                   <div>
-                    <h4 className="text-[10px] font-semibold text-red-600 uppercase tracking-wider">
+                    <h4 className="text-xs font-semibold text-red-600 uppercase tracking-wider">
                       Security_Violation_Detected
                     </h4>
-                    <p className="text-[10px] text-red-700/70 font-mono mt-1 italic">
+                    <p className="text-sm text-red-700/70 font-mono mt-1 italic">
                       {activeAttack === 'mitm'
                         ? 'Man-in-the-Middle detected at Data Link / Network bridge.'
                         : activeAttack === 'dos'
@@ -396,7 +394,7 @@ export default function LayerDetails() {
 
               <section>
                 <h3 className="eyebrow mb-3">Runtime Payload</h3>
-                <div className="p-3 bg-slate-900 rounded-lg border border-black/5 font-mono text-[10px] text-slate-200 break-all leading-relaxed">
+                <div className="p-3 bg-slate-900 rounded-lg border border-black/5 font-mono text-sm text-slate-200 break-all leading-relaxed">
                   {'{ "msg": "NetLab_Simulator", "proto": "' +
                     selectedProtocol +
                     '", "bytes": 1500, "payload": "Secure" }'}
@@ -455,15 +453,15 @@ export default function LayerDetails() {
                         className="p-3 rounded-md border border-slate-200/70 bg-white group transition-all"
                       >
                         <div className="flex justify-between items-center mb-3">
-                          <span className="text-[11px] font-medium flex items-center gap-2 text-slate-600">
+                          <span className="text-xs font-medium flex items-center gap-2 text-slate-600">
                             <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: l?.color }} />L{h.layer}{' '}
                             {l?.translations[language].name}
                           </span>
                           <div className="flex items-center gap-2">
-                            <span className="text-[9px] font-mono text-slate-400 px-1 py-0.5 rounded border border-slate-200">
+                            <span className="text-xs font-mono text-slate-400 px-1 py-0.5 rounded border border-slate-200">
                               {h.pduName}
                             </span>
-                            <span className="text-[9px] text-slate-500 font-mono px-1.5 py-0.5 rounded border border-slate-200">
+                            <span className="text-xs text-slate-500 font-mono px-1.5 py-0.5 rounded border border-slate-200">
                               {h.protocol}
                             </span>
                           </div>
@@ -475,7 +473,7 @@ export default function LayerDetails() {
                               className={`p-1.5 border rounded transition-colors ${simulationState !== 'idle' && h.layer === selectedLayerId ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50/50 border-slate-100'}`}
                             >
                               <div className="flex items-center justify-between mb-1">
-                                <span className="text-[10px] font-mono text-slate-400 leading-none truncate">
+                                <span className="text-xs font-mono text-slate-400 leading-none min-w-0 break-words">
                                   {f.key}
                                 </span>
                                 {simulationState !== 'idle' && h.layer === selectedLayerId && (
@@ -483,7 +481,7 @@ export default function LayerDetails() {
                                 )}
                               </div>
                               <span
-                                className={`text-[9px] font-mono truncate block ${simulationState !== 'idle' && h.layer === selectedLayerId ? 'text-emerald-600' : 'text-slate-700'}`}
+                                className={`text-xs font-mono min-w-0 break-words block ${simulationState !== 'idle' && h.layer === selectedLayerId ? 'text-emerald-600' : 'text-slate-700'}`}
                               >
                                 {f.value}
                               </span>
@@ -499,13 +497,13 @@ export default function LayerDetails() {
                             />
                           </div>
                         )}
-                        <p className="text-[9px] text-slate-400 font-mono leading-relaxed">{h.details}</p>
+                        <p className="text-sm text-slate-400 font-mono leading-relaxed">{h.details}</p>
                       </div>
                     );
                   })}
                   {packetHeaders.length === 0 && (
                     <div className="text-center py-12 flex flex-col items-center gap-3 border border-dashed border-slate-200 rounded-lg bg-slate-50/30">
-                      <span className="text-[10px] text-slate-400 font-mono">awaiting transmission…</span>
+                      <span className="text-xs text-slate-400 font-mono">awaiting transmission…</span>
                     </div>
                   )}
                 </div>
@@ -515,7 +513,7 @@ export default function LayerDetails() {
                 <h4 className="eyebrow mb-2">
                   {language === 'it' ? 'Logica di incapsulamento' : 'Encapsulation logic'}
                 </h4>
-                <p className="text-[10px] text-slate-500 leading-relaxed italic">
+                <p className="text-sm text-slate-500 leading-relaxed italic">
                   {language === 'it'
                     ? 'Per ogni livello dello stack, viene aggiunto un header specifico che contiene le istruzioni per il livello corrispondente sul destinatario. Solo il livello fisico (L1) trasmette segnali elettrici/ottici.'
                     : 'For each stack layer, a specific header is added containing instructions for the matching layer at the destination. Only the physical layer (L1) transmits electrical/optical signals.'}
@@ -539,8 +537,8 @@ export default function LayerDetails() {
                   {layer?.id}
                 </div>
                 <div>
-                  <h2 className="text-[13px] font-medium text-slate-900">{info?.name}</h2>
-                  <p className="text-[10px] text-slate-400 font-mono mt-0.5">
+                  <h2 className="text-sm font-medium text-slate-900">{info?.name}</h2>
+                  <p className="text-sm text-slate-400 font-mono mt-0.5">
                     pdu:{layer?.pdu.toLowerCase()} · L{layer?.id}
                   </p>
                 </div>
@@ -567,7 +565,7 @@ export default function LayerDetails() {
                     {tab.label}
                     {tab.count !== undefined && (
                       <span
-                        className={`ml-0.5 px-1 rounded text-[10px] font-mono ${
+                        className={`ml-0.5 px-1 rounded text-xs font-mono ${
                           isActive && tab.id === 'attacks'
                             ? 'text-red-500'
                             : isActive && tab.id === 'defenses'
@@ -605,14 +603,14 @@ export default function LayerDetails() {
                           ) : (
                             <ShieldCheck className="w-4 h-4 text-emerald-600" />
                           )}
-                          <h4 className="text-[10px] font-semibold uppercase tracking-wider text-slate-900">
+                          <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-900">
                             {language === 'it' ? 'Esecuzione Analisi L' : 'Execution Insight L'}
                             {selectedLayerId}
                           </h4>
                         </div>
 
                         <div className="space-y-3">
-                          <p className="text-[10px] text-slate-700 leading-relaxed font-semibold">
+                          <p className="text-sm text-slate-700 leading-relaxed font-semibold">
                             {simulationState === 'interrupted' && !defenseEnabled
                               ? activeScenarioId && SCENARIO_FEEDBACK[activeScenarioId]
                                 ? SCENARIO_FEEDBACK[activeScenarioId].attack[language]
@@ -626,7 +624,7 @@ export default function LayerDetails() {
                                   : `COUNTERMEASURE ACTIVE: Layer ${selectedLayerId} protections detected and mitigated the ${activeAttack.toUpperCase()} threat.`}
                           </p>
 
-                          <div className="bg-white/50 p-2.5 rounded-lg border border-slate-200/50 text-[9px] font-mono text-slate-600 leading-normal">
+                          <div className="bg-white/50 p-2.5 rounded-lg border border-slate-200/50 text-xs font-mono text-slate-600 leading-normal">
                             <span className="font-bold text-slate-700">
                               {language === 'it' ? 'Dettagli Diagnostica:' : 'Diagnostic Details:'}
                             </span>{' '}
@@ -662,7 +660,7 @@ export default function LayerDetails() {
 
                     <section>
                       <h3 className="eyebrow mb-3">{language === 'it' ? 'Descrizione' : 'Description'}</h3>
-                      <p className="text-xs text-slate-700 leading-relaxed">{info?.description}</p>
+                      <p className="text-sm text-slate-700 leading-relaxed">{info?.description}</p>
                     </section>
 
                     {info?.responsibilities && info.responsibilities.length > 0 && (
@@ -674,7 +672,7 @@ export default function LayerDetails() {
                           {info.responsibilities.map((resp, i) => (
                             <div key={i} className="flex items-start gap-2 group">
                               <div className="w-1 h-1 rounded-full bg-slate-300 mt-1.5 flex-shrink-0 group-hover:bg-slate-900 transition-colors" />
-                              <p className="text-[10px] text-slate-600 leading-relaxed">{resp}</p>
+                              <p className="text-sm text-slate-600 leading-relaxed">{resp}</p>
                             </div>
                           ))}
                         </div>
@@ -690,10 +688,10 @@ export default function LayerDetails() {
                               key={i}
                               className="px-3 py-2 bg-slate-50 border border-slate-100 rounded-lg flex items-center gap-2"
                             >
-                              <div className="w-1.5 h-1.5 rounded-full bg-slate-900/10 flex items-center justify-center text-[10px] font-bold text-slate-400">
+                              <div className="w-1.5 h-1.5 rounded-full bg-slate-900/10 flex items-center justify-center text-xs font-bold text-slate-400">
                                 {i + 1}
                               </div>
-                              <p className="text-[10px] text-slate-700 font-medium">{useCase}</p>
+                              <p className="text-sm text-slate-700 font-medium">{useCase}</p>
                             </div>
                           ))}
                         </div>
@@ -704,17 +702,17 @@ export default function LayerDetails() {
                       <section>
                         <div className="flex items-center gap-2 mb-3">
                           <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
-                          <h3 className="text-[9px] font-bold text-amber-600 uppercase tracking-wider">
+                          <h3 className="text-xs font-bold text-amber-600 uppercase tracking-wider">
                             {language === 'it' ? 'Fatti Chiave' : 'Key Facts'}
                           </h3>
                         </div>
                         <div className="space-y-2">
                           {info.keyFacts.map((fact, i) => (
                             <div key={i} className="flex gap-3 p-3 bg-amber-50 border border-amber-100 rounded-lg">
-                              <span className="text-[10px] font-semibold text-amber-600 mt-0.5 flex-shrink-0">
+                              <span className="text-xs font-semibold text-amber-600 mt-0.5 flex-shrink-0">
                                 0{i + 1}
                               </span>
-                              <p className="text-[10px] text-slate-700 leading-relaxed">{fact}</p>
+                              <p className="text-sm text-slate-700 leading-relaxed">{fact}</p>
                             </div>
                           ))}
                         </div>
@@ -729,7 +727,7 @@ export default function LayerDetails() {
                         {info?.protocols?.map((p) => (
                           <span
                             key={p}
-                            className="px-2 py-1 bg-white border border-slate-200 text-slate-700 rounded-md text-[9px] font-mono"
+                            className="px-2 py-1 bg-white border border-slate-200 text-slate-700 rounded-md text-xs font-mono"
                           >
                             {p}
                           </span>
@@ -744,7 +742,7 @@ export default function LayerDetails() {
                       <div className="grid grid-cols-2 gap-2">
                         <div className="p-3 bg-red-50 border border-red-100 rounded-lg text-center">
                           <span className="block text-2xl font-semibold text-red-600">{protocolAttacks.length}</span>
-                          <span className="text-[10px] text-slate-500 uppercase tracking-wider">
+                          <span className="text-xs text-slate-500 uppercase tracking-wider">
                             {language === 'it' ? 'Attacchi Noti' : 'Known Attacks'}
                           </span>
                         </div>
@@ -752,7 +750,7 @@ export default function LayerDetails() {
                           <span className="block text-2xl font-semibold text-emerald-600">
                             {protocolDefenses.length}
                           </span>
-                          <span className="text-[10px] text-slate-500 uppercase tracking-wider">
+                          <span className="text-xs text-slate-500 uppercase tracking-wider">
                             {language === 'it' ? 'Contromisure' : 'Countermeasures'}
                           </span>
                         </div>
@@ -762,25 +760,25 @@ export default function LayerDetails() {
                     {selectedLayerId && TUTOR_CORNER[selectedLayerId] && (
                       <section className="p-4 bg-indigo-50/30 border border-indigo-100 rounded-lg space-y-4 animate-in fade-in duration-300">
                         <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded-full bg-indigo-600 text-white font-mono text-[10px] font-semibold flex items-center justify-center shadow-indigo-100">
+                          <div className="w-6 h-6 rounded-full bg-indigo-600 text-white font-mono text-xs font-semibold flex items-center justify-center shadow-indigo-100">
                             T
                           </div>
-                          <h4 className="text-[10px] font-semibold text-indigo-700 uppercase tracking-wider">
+                          <h4 className="text-xs font-semibold text-indigo-700 uppercase tracking-wider">
                             {language === 'it' ? "L'Angolo del Tutor" : "Tutor's Corner"}
                           </h4>
                         </div>
 
                         <div className="space-y-1">
-                          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
+                          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
                             {language === 'it' ? 'Analogia Pratica' : 'Practical Analogy'}
                           </span>
-                          <p className="text-[11px] text-slate-600 leading-relaxed italic pr-2">
+                          <p className="text-sm text-slate-600 leading-relaxed italic pr-2">
                             "{TUTOR_CORNER[selectedLayerId].analogy[language]}"
                           </p>
                         </div>
 
                         <div className="space-y-2 border-t border-indigo-100/40 pt-3">
-                          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
+                          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
                             {language === 'it'
                               ? 'Diagnostica Reale / Comandi Consigliati'
                               : 'Field Diagnostics / CLI Commands'}
@@ -788,8 +786,8 @@ export default function LayerDetails() {
                           <div className="space-y-2">
                             {TUTOR_CORNER[selectedLayerId].commands.map((cmd, i) => (
                               <div key={i} className="space-y-1">
-                                <span className="text-[9px] text-slate-500 font-semibold block">{cmd.description}</span>
-                                <div className="p-2.5 bg-slate-900 border border-slate-950 rounded-lg text-indigo-300 font-mono text-[10px] select-all break-all">
+                                <span className="text-xs text-slate-500 font-semibold block">{cmd.description}</span>
+                                <div className="p-2.5 bg-slate-900 border border-slate-950 rounded-lg text-indigo-300 font-mono text-xs select-all break-all">
                                   {cmd.code}
                                 </div>
                               </div>
@@ -813,10 +811,10 @@ export default function LayerDetails() {
                       <div className="text-center py-12 flex flex-col items-center gap-4 border border-dashed border-slate-200 rounded-lg bg-slate-50/30">
                         <Box className="w-8 h-8 text-slate-200" />
                         <div className="space-y-1 px-6">
-                          <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+                          <p className="text-sm font-semibold text-slate-500 uppercase tracking-wider">
                             Modulo_Bloccato
                           </p>
-                          <p className="text-[10px] text-slate-400 leading-relaxed italic">
+                          <p className="text-sm text-slate-400 leading-relaxed italic">
                             {language === 'it'
                               ? 'Esegui una simulazione per identificare le minacce specifiche a questo livello.'
                               : 'Run a simulation to identify specific threats at this layer.'}
@@ -827,10 +825,10 @@ export default function LayerDetails() {
                       <div className="text-center py-12 flex flex-col items-center gap-4 border border-dashed border-slate-200 rounded-lg bg-slate-50/30">
                         <ShieldCheck className="w-8 h-8 text-emerald-200" />
                         <div className="space-y-1 px-6">
-                          <p className="text-[10px] font-semibold text-emerald-600 uppercase tracking-wider">
+                          <p className="text-sm font-semibold text-emerald-600 uppercase tracking-wider">
                             Nessuna Minaccia Attiva
                           </p>
-                          <p className="text-[10px] text-slate-400 leading-relaxed italic">
+                          <p className="text-sm text-slate-400 leading-relaxed italic">
                             {language === 'it'
                               ? "L'attacco selezionato non colpisce questo livello direttamente."
                               : 'The selected attack does not target this layer directly.'}
@@ -841,7 +839,7 @@ export default function LayerDetails() {
                       <>
                         <div className="flex items-center gap-2 mb-2">
                           <Skull className="w-3.5 h-3.5 text-red-400" />
-                          <p className="text-[9px] text-slate-500">
+                          <p className="text-sm text-slate-500">
                             {language === 'it'
                               ? 'Analisi della minaccia rilevata durante la simulazione.'
                               : 'Analysis of the threat detected during simulation.'}
@@ -869,10 +867,10 @@ export default function LayerDetails() {
                       <div className="text-center py-12 flex flex-col items-center gap-4 border border-dashed border-slate-200 rounded-lg bg-slate-50/30">
                         <Box className="w-8 h-8 text-slate-200" />
                         <div className="space-y-1 px-6">
-                          <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+                          <p className="text-sm font-semibold text-slate-500 uppercase tracking-wider">
                             Modulo_Bloccato
                           </p>
-                          <p className="text-[10px] text-slate-400 leading-relaxed italic">
+                          <p className="text-sm text-slate-400 leading-relaxed italic">
                             {language === 'it'
                               ? 'Esegui una simulazione per scoprire le contromisure appropriate.'
                               : 'Run a simulation to discover appropriate countermeasures.'}
@@ -883,10 +881,10 @@ export default function LayerDetails() {
                       <div className="text-center py-12 flex flex-col items-center gap-4 border border-dashed border-slate-200 rounded-lg bg-slate-50/30">
                         <Box className="w-8 h-8 text-slate-200" />
                         <div className="space-y-1 px-6">
-                          <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+                          <p className="text-sm font-semibold text-slate-500 uppercase tracking-wider">
                             Nessuna Difesa Rilevante
                           </p>
-                          <p className="text-[10px] text-slate-400 leading-relaxed italic">
+                          <p className="text-sm text-slate-400 leading-relaxed italic">
                             {language === 'it'
                               ? "Non ci sono difese attive necessarie per l'attuale scenario su questo livello."
                               : 'No active defenses required for the current scenario at this layer.'}
@@ -897,7 +895,7 @@ export default function LayerDetails() {
                       <>
                         <div className="flex items-center gap-2 mb-2">
                           <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-                          <p className="text-[9px] text-slate-500">
+                          <p className="text-sm text-slate-500">
                             {language === 'it'
                               ? "Meccanismi di protezione che hanno mitigato o potrebbero mitigare l'attacco."
                               : 'Protection mechanisms that mitigated or could mitigate the attack.'}
@@ -924,10 +922,10 @@ export default function LayerDetails() {
                       <div className="text-center py-12 flex flex-col items-center gap-4 border border-dashed border-slate-200 rounded-lg bg-slate-50/30">
                         <Search className="w-8 h-8 text-slate-200" />
                         <div className="space-y-1 px-6">
-                          <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+                          <p className="text-sm font-semibold text-slate-500 uppercase tracking-wider">
                             Analisi Disattiva
                           </p>
-                          <p className="text-[10px] text-slate-400 leading-relaxed italic">
+                          <p className="text-sm text-slate-400 leading-relaxed italic">
                             {language === 'it'
                               ? 'Attiva una simulazione per analizzare la vulnerabilità di questo livello.'
                               : 'Activate a simulation to analyze the vulnerability of this layer.'}
@@ -940,16 +938,16 @@ export default function LayerDetails() {
                           <div className="absolute top-0 right-0 p-4 opacity-10">
                             <Zap className="w-20 h-20" />
                           </div>
-                          <h4 className="text-[10px] font-semibold text-indigo-400 uppercase tracking-wider mb-4">
+                          <h4 className="text-xs font-semibold text-indigo-400 uppercase tracking-wider mb-4">
                             Expert_Technical_Insight
                           </h4>
 
                           <div className="space-y-4 relative z-10">
                             <div>
-                              <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-[0.2em] block mb-1">
+                              <span className="text-xs font-semibold text-slate-400 uppercase tracking-[0.2em] block mb-1">
                                 Vulnerability Vector
                               </span>
-                              <p className="text-xs font-mono text-indigo-100">
+                              <p className="text-sm font-mono text-indigo-100">
                                 {selectedLayerId === 7
                                   ? 'APP_LOGIC_EXPLOIT'
                                   : selectedLayerId === 4
@@ -963,7 +961,7 @@ export default function LayerDetails() {
                             <div className="h-px bg-white/10" />
 
                             <div>
-                              <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-[0.2em] block mb-2">
+                              <span className="text-xs font-semibold text-slate-400 uppercase tracking-[0.2em] block mb-2">
                                 Recommended Controls
                               </span>
                               <ul className="space-y-2">
@@ -976,7 +974,7 @@ export default function LayerDetails() {
                                     : 'Ruota le chiavi di sessione frequentemente',
                                   language === 'en' ? 'Enforce mutual TLS (mTLS)' : 'Applica mutual TLS (mTLS)'
                                 ].map((item, i) => (
-                                  <li key={i} className="flex items-center gap-2 text-[10px] text-slate-300">
+                                  <li key={i} className="flex items-center gap-2 text-sm text-slate-300">
                                     <div className="w-1 h-1 bg-indigo-500 rounded-full" />
                                     {item}
                                   </li>
@@ -987,25 +985,25 @@ export default function LayerDetails() {
                         </section>
 
                         <section className="space-y-4">
-                          <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                          <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                             Hardening Roadmap
                           </h4>
                           <div className="grid gap-3">
                             <div className="p-3 bg-white border border-slate-100 rounded-lg">
-                              <span className="text-[10px] font-semibold text-indigo-600 uppercase tracking-wider block mb-1">
+                              <span className="text-xs font-semibold text-indigo-600 uppercase tracking-wider block mb-1">
                                 Short Term
                               </span>
-                              <p className="text-[10px] text-slate-600">
+                              <p className="text-sm text-slate-600">
                                 {language === 'en'
                                   ? 'Configure IDS signatures for common attack patterns at this layer.'
                                   : 'Configura le firme IDS per i pattern di attacco comuni a questo livello.'}
                               </p>
                             </div>
                             <div className="p-3 bg-white border border-slate-100 rounded-lg">
-                              <span className="text-[10px] font-semibold text-indigo-600 uppercase tracking-wider block mb-1">
+                              <span className="text-xs font-semibold text-indigo-600 uppercase tracking-wider block mb-1">
                                 Infrastructure
                               </span>
-                              <p className="text-[10px] text-slate-600">
+                              <p className="text-sm text-slate-600">
                                 {language === 'en'
                                   ? 'Migrate to automated orchestration with Zero Trust network policies.'
                                   : "Migra verso un'orchestrazione automatizzata con policy di rete Zero Trust."}
