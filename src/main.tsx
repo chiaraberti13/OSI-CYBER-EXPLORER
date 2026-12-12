@@ -5,6 +5,7 @@ import { readLegacyTheme, useStore } from './store';
 import { initTheme } from './ds';
 import { connectViewRouting } from './lib/viewRouting';
 import './index.css';
+import './identity.css';
 
 initTheme(readLegacyTheme);
 
