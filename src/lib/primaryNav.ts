@@ -1,4 +1,4 @@
-import { BookOpen, FlaskConical, Library, Map as MapIcon, Network } from 'lucide-react';
+import { BookOpen, FlaskConical, LayoutGrid, Library, Network } from 'lucide-react';
 import type { AppView } from '../store';
 import type { LucideIcon } from 'lucide-react';
 
@@ -25,10 +25,9 @@ export interface PrimaryItem {
 }
 
 export const PRIMARY: PrimaryItem[] = [
+  { view: 'curriculum', it: 'Panoramica', en: 'Overview', shortIt: 'Panoramica', shortEn: 'Overview', icon: LayoutGrid },
   { view: 'manual', it: 'Manuale', en: 'Manual', shortIt: 'Manuale', shortEn: 'Manual', icon: BookOpen },
   { group: 'labs', it: 'Laboratori', en: 'Labs', shortIt: 'Laboratori', shortEn: 'Labs', icon: FlaskConical },
-  { view: 'glossary', it: 'Glossario', en: 'Glossary', shortIt: 'Glossario', shortEn: 'Glossary', icon: Library },
-  { view: 'curriculum', it: 'Mappa CCNA', en: 'CCNA map', shortIt: 'Mappa', shortEn: 'Map', icon: MapIcon },
   {
     view: 'ports',
     it: 'Porte e protocolli',
@@ -36,7 +35,8 @@ export const PRIMARY: PrimaryItem[] = [
     shortIt: 'Porte',
     shortEn: 'Ports',
     icon: Network
-  }
+  },
+  { view: 'glossary', it: 'Glossario', en: 'Glossary', shortIt: 'Glossario', shortEn: 'Glossary', icon: Library }
 ];
 
 export const RAIL_VIEWS = new Set<AppView>(['glossary', 'ports']);
