@@ -80,7 +80,7 @@ export default function CurriculumView() {
 
   return (
     <div className="space-y-8">
-      <header className="bg-white border border-slate-200 rounded-xl p-5 md:p-8">
+      <header className="osi-hero border border-slate-200 rounded-xl p-5 md:p-8">
         <div className="flex items-start gap-4">
           <div className="rounded-xl bg-indigo-50 p-3 text-indigo-600">
             <BookOpen className="h-6 w-6" />
