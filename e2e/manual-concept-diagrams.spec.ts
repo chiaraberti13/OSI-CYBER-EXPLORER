@@ -68,6 +68,11 @@ for (const language of ['it', 'en'] as const) {
               page.locator('[data-manual-root]').evaluate((el) => getComputedStyle(el.parentElement!).opacity)
             )
             .toBe('1');
+          // Axe samples colours once: let the active chapter button finish its colour
+          // transition first, otherwise it measures a half-blended background.
+          await page.waitForFunction(() =>
+            document.getAnimations().every((animation) => animation.playState !== 'running')
+          );
           const axe = await new AxeBuilder({ page })
             .include('[data-manual-root]')
             .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
