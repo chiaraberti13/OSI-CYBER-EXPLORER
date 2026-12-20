@@ -118,7 +118,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 border-t border-slate-200/60 px-6 py-8 text-xs text-slate-400 sm:flex-row">
+      <footer className="mx-4 flex max-w-[77rem] flex-col items-center justify-between gap-2 border-t border-slate-200/60 py-8 text-xs text-slate-400 sm:flex-row md:mx-6 min-[1280px]:mx-auto">
         <span className="font-mono font-medium tracking-tight text-slate-500">osi·cyber·explorer</span>
         <span>{copy.footer}</span>
       </footer>

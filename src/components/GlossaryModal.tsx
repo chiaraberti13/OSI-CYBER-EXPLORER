@@ -100,14 +100,24 @@ export default function GlossaryModal({
       {/* Header */}
       <div className="sticky top-0 flex shrink-0 items-center justify-between border-b border-slate-100 bg-white p-6">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-indigo-50 p-2.5">
-            <BookOpen aria-hidden="true" className="h-5 w-5 text-indigo-600" />
-          </div>
+          {!inline && (
+            <div className="rounded-xl bg-indigo-50 p-2.5">
+              <BookOpen aria-hidden="true" className="h-5 w-5 text-indigo-600" />
+            </div>
+          )}
           <div>
-            <Title id={titleId} className="text-xl font-semibold tracking-tight text-slate-900">
+            {inline && <p className="eyebrow">OSI Cyber Explorer</p>}
+            <Title
+              id={titleId}
+              className={
+                inline
+                  ? 'mt-1 text-[26px] font-bold leading-tight tracking-tight text-slate-900 sm:text-[30px]'
+                  : 'text-xl font-semibold tracking-tight text-slate-900'
+              }
+            >
               {language === 'en' ? 'Network Glossary' : 'Glossario di Rete'}
             </Title>
-            <p id={descriptionId} className="text-sm font-medium text-slate-500">
+            <p id={descriptionId} className={inline ? 'mt-1 text-base text-slate-600' : 'text-sm font-medium text-slate-500'}>
               {language === 'en' ? 'Key concepts of the OSI world' : 'Concetti chiave del mondo OSI'}
             </p>
           </div>
@@ -125,7 +135,7 @@ export default function GlossaryModal({
       </div>
 
       {/* Search Bar */}
-      <div className="shrink-0 space-y-3 border-b border-slate-100 bg-slate-50 px-6 py-4">
+      <div className={`shrink-0 space-y-3 border-b border-slate-100 px-6 py-4 ${inline ? 'bg-white' : 'bg-slate-50'}`}>
         <div className="relative">
           <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input

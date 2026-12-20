@@ -80,28 +80,21 @@ export default function CurriculumView() {
 
   return (
     <div className="space-y-8">
-      <header className="osi-hero border border-slate-200 rounded-xl p-5 md:p-8">
-        <div className="flex items-start gap-4">
-          <div className="rounded-xl bg-indigo-50 p-3 text-indigo-600">
-            <BookOpen className="h-6 w-6" />
-          </div>
-          <div className="space-y-2">
-            <p className="eyebrow">CCNA 200-301 v1.1</p>
-            <h1 className="text-2xl font-semibold text-slate-900">
-              {language === 'it' ? 'Mappa didattica integrata' : 'Integrated learning map'}
-            </h1>
-            <p className="max-w-3xl text-sm leading-relaxed text-slate-600">
-              {language === 'it'
-                ? 'Ogni dominio collega funzionamento della rete, configurazione, verifica, attacchi osservabili e difese. La piattaforma è un laboratorio esplorativo: non assegna voti e non simula l’esame.'
-                : 'Each domain connects network operation, configuration, verification, observable attacks, and defenses. The platform is an exploratory lab: it does not assign scores or simulate the exam.'}
-            </p>
-            <p className="max-w-3xl rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
-              {language === 'it'
-                ? 'Materiale di studio originale e non ufficiale, non affiliato né approvato da Cisco Systems. I contenuti sono note di studio personali: non contengono domande d’esame reali né materiale coperto da copyright Cisco. Obiettivi, pesi, costi, date e policy d’esame vanno sempre verificati sulle fonti ufficiali (Cisco Learning Network e learningnetwork.cisco.com), che prevalgono su questa mappa.'
-                : 'Original, unofficial study material, neither affiliated with nor endorsed by Cisco Systems. The content is a set of personal study notes: it contains no real exam questions and no Cisco-copyrighted material. Objectives, weights, pricing, dates, and exam policy must always be verified against the official sources (Cisco Learning Network, learningnetwork.cisco.com), which take precedence over this map.'}
-            </p>
-          </div>
-        </div>
+      <header className="ds-hero">
+        <p className="ds-eyebrow">CCNA 200-301 v1.1</p>
+        <h1 className="ds-hero-title">
+          {language === 'it' ? 'Mappa didattica integrata' : 'Integrated learning map'}
+        </h1>
+        <p className="ds-hero-lead">
+          {language === 'it'
+            ? 'Ogni dominio collega funzionamento della rete, configurazione, verifica, attacchi osservabili e difese. La piattaforma è un laboratorio esplorativo: non assegna voti e non simula l’esame.'
+            : 'Each domain connects network operation, configuration, verification, observable attacks, and defenses. The platform is an exploratory lab: it does not assign scores or simulate the exam.'}
+        </p>
+        <p className="ds-hero-note osi-hero-disclaimer">
+          {language === 'it'
+            ? 'Materiale di studio originale e non ufficiale, non affiliato né approvato da Cisco Systems. I contenuti sono note di studio personali: non contengono domande d’esame reali né materiale coperto da copyright Cisco. Obiettivi, pesi, costi, date e policy d’esame vanno sempre verificati sulle fonti ufficiali (Cisco Learning Network e learningnetwork.cisco.com), che prevalgono su questa mappa.'
+            : 'Original, unofficial study material, neither affiliated with nor endorsed by Cisco Systems. The content is a set of personal study notes: it contains no real exam questions and no Cisco-copyrighted material. Objectives, weights, pricing, dates, and exam policy must always be verified against the official sources (Cisco Learning Network, learningnetwork.cisco.com), which take precedence over this map.'}
+        </p>
       </header>
 
       <section
@@ -110,7 +103,7 @@ export default function CurriculumView() {
       >
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div className="max-w-2xl space-y-2">
-            <p className="eyebrow text-indigo-700">{language === 'it' ? 'Percorso consigliato' : 'Recommended path'}</p>
+            <p className="eyebrow">{language === 'it' ? 'Percorso consigliato' : 'Recommended path'}</p>
             <h2 id="start-path-title" className="text-lg font-semibold text-slate-900">
               {language === 'it' ? 'Da dove iniziare' : 'Where to start'}
             </h2>
@@ -130,7 +123,7 @@ export default function CurriculumView() {
 
         <ol className="mt-5 grid gap-3 md:grid-cols-3">
           <li className="rounded-lg border border-indigo-100 bg-white p-4">
-            <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">
+            <p className="text-sm font-semibold text-indigo-700">
               {language === 'it' ? 'Passaggio 1 · Basi' : 'Step 1 · Foundations'}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
@@ -146,7 +139,7 @@ export default function CurriculumView() {
             </ViewLink>
           </li>
           <li className="rounded-lg border border-indigo-100 bg-white p-4">
-            <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">
+            <p className="text-sm font-semibold text-indigo-700">
               {language === 'it' ? 'Passaggio 2 · Modello OSI' : 'Step 2 · OSI model'}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
@@ -162,7 +155,7 @@ export default function CurriculumView() {
             </ViewLink>
           </li>
           <li className="rounded-lg border border-indigo-100 bg-white p-4">
-            <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">
+            <p className="text-sm font-semibold text-indigo-700">
               {language === 'it' ? 'Passaggio 3 · Pratica' : 'Step 3 · Practice'}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">

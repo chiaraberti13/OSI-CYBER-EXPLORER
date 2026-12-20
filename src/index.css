@@ -449,17 +449,17 @@ body {
   color: #0f172a;
 }
 
-/* Minimal section labels: quiet, wide-tracked eyebrows. They used to be
-   monospaced with very wide tracking, which read as a "terminal wall" when many
-   stacked up; a sans face with tighter tracking keeps the label hierarchy while
-   calming the overall page. Text is unchanged (text-transform is visual only). */
+/* Section labels: the ecosystem's sentence-case accent kicker (Studio DS
+   v2.1.0 page standard). The old uppercase, wide-tracked label read as a
+   "terminal wall" when many stacked up; a short accent line in normal case keeps
+   the hierarchy and matches SOC, HEXSMITH, CRACKLAB and BITERADAR. */
 .eyebrow {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-ink-secondary);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ds-accent);
 }
 
 /* UX-23: long-form manual copy follows a deliberate reading rhythm rather than

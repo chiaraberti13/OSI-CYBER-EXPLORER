@@ -350,18 +350,21 @@ export default function StudyManualView() {
           }}
           className="group flex h-full min-h-11 flex-col gap-3 rounded-xl border border-slate-200/80 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
         >
-          <div className="flex items-start justify-between gap-2">
-            <span
-              aria-hidden="true"
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-bold ${
-                isCompleted ? 'bg-emerald-600 text-white' : 'bg-indigo-50 text-indigo-700'
-              }`}
-            >
-              {isCompleted ? <Check className="h-4 w-4" /> : entry.order}
-            </span>
+          <div className="flex min-h-6 items-start justify-between gap-2">
+            {/* The chapter number lives in the title only; the tile shows completion. */}
+            {isCompleted ? (
+              <span
+                aria-hidden="true"
+                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white"
+              >
+                <Check className="h-3.5 w-3.5" />
+              </span>
+            ) : (
+              <span aria-hidden="true" />
+            )}
             {entryDomain ? (
               <span
-                className="shrink-0 rounded-full bg-slate-900 px-2 py-0.5 text-xs font-semibold text-white"
+                className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold tabular-nums text-slate-700"
                 aria-label={`${t.examWeight}: ${entryDomain.weight}%`}
               >
                 {entryDomain.weight}%
@@ -469,16 +472,15 @@ export default function StudyManualView() {
 
   return (
     <div data-manual-root className="mx-auto max-w-7xl">
-      <header className="mb-6">
-        <h1 id={headingId} className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-[28px]">
-          {t.heading}
-        </h1>
-        <p className="mt-1.5 text-base text-slate-500">{t.intro}</p>
+      <header className="ds-page-head osi-page-head">
+        <p className="ds-eyebrow">OSI Cyber Explorer</p>
+        <h1 id={headingId}>{t.heading}</h1>
+        <p className="ds-lead">{t.intro}</p>
         {/* A single, compact meta row: the dataset counts, the overall progress and the
             per-route progress sit on one wrapping line instead of four stacked blocks, so
             the reading pane starts higher. Every text node and aria-label is unchanged
             (UX-33: each route keeps its icon + full accessible label). */}
-        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-500">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-500">
           <span className="font-medium text-slate-600">
             {stats.chapters} {t.chapters} · {stats.topics} {t.topics} · {stats.guidedLabs} {t.guidedLabs}
           </span>
@@ -704,7 +706,7 @@ export default function StudyManualView() {
                   {(() => {
                     return chapterDomain ? (
                       <span
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white"
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold tabular-nums text-slate-700"
                         title={`${t.examWeight}: ${chapterDomain.weight}%`}
                         aria-label={`${t.examWeight}: ${chapterDomain.weight}%`}
                       >

@@ -373,7 +373,6 @@ export default function Topbar() {
         </div>
       )}
       collapse="lg"
-      fluid
     />
   );
 }
