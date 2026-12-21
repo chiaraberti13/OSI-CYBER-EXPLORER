@@ -13,6 +13,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { VIEW_REGISTRY } from './content/viewRegistry';
 import { viewTitle } from './lib/viewRouting';
 import { uiMessages } from './i18n';
+import { ScrollDock } from './components/ScrollDock';
 
 const GuideModal = lazy(() => import('./components/GuideModal'));
 
@@ -131,6 +132,7 @@ export default function App() {
           </Suspense>
         </ChunkErrorBoundary>
       ) : null}
+      <ScrollDock language={language} />
     </div>
   );
 }

@@ -7,7 +7,9 @@ export const en = {
     loadingManual: 'Loading the study manual…',
     skipToContent: 'Skip to content',
     backToOsi: 'Back to the OSI overview',
-    footer: 'Educational app · © 2026 Chiara Berti'
+    footer: 'Educational app · © 2026 Chiara Berti',
+    scrollTop: 'Back to top',
+    scrollBottom: 'Jump to bottom'
   },
   header: {
     openGuide: 'Open the guide',

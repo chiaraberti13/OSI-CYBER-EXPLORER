@@ -8,7 +8,9 @@ export const it = {
     loadingManual: 'Caricamento del manuale di studio…',
     skipToContent: 'Vai al contenuto',
     backToOsi: 'Torna alla panoramica OSI',
-    footer: 'App didattica · © 2026 Chiara Berti'
+    footer: 'App didattica · © 2026 Chiara Berti',
+    scrollTop: 'Torna su',
+    scrollBottom: 'Vai in fondo'
   },
   header: {
     openGuide: 'Apri la guida',
