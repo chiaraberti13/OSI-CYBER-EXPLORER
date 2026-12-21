@@ -209,8 +209,10 @@ export default function Topbar() {
         className="ds-btn max-sm:hidden"
       >
         <Icon icon={ICONS.search} />
-        <span className="max-2xl:hidden">{labels.search}</span>
-        <kbd className="ds-kbd max-2xl:hidden">⌘K</kbd>
+        {/* Icon-only at every width: the header column is capped, and letting the label
+            (and the Guida label) reappear at 2xl overflowed it into the hamburger. */}
+        <span className="hidden">{labels.search}</span>
+        <kbd className="ds-kbd hidden">⌘K</kbd>
       </button>
 
       {/* Copy-link is a desktop convenience; hidden on the phone to keep the bar within 320 px. */}
@@ -233,7 +235,7 @@ export default function Topbar() {
         className="ds-btn max-sm:hidden"
       >
         <Icon icon={ICONS.help} />
-        <span className="ds-btn-label max-2xl:hidden">{header.guide}</span>
+        <span className="ds-btn-label hidden">{header.guide}</span>
       </button>
 
       {/* Off-screen live region: confirms the copy without moving focus. */}
