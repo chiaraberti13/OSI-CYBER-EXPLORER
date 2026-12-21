@@ -233,7 +233,7 @@ export default function Topbar() {
         className="ds-btn max-sm:hidden"
       >
         <Icon icon={ICONS.help} />
-        <span className="ds-btn-label">{header.guide}</span>
+        <span className="ds-btn-label max-2xl:hidden">{header.guide}</span>
       </button>
 
       {/* Off-screen live region: confirms the copy without moving focus. */}
