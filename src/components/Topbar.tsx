@@ -219,7 +219,7 @@ export default function Topbar() {
         onClick={copyCurrentLink}
         aria-label={labels.copyLink}
         title={labels.copyLink}
-        className="ds-btn ds-btn--icon max-sm:hidden"
+        className="ds-btn ds-btn--icon max-sm:hidden osi-copylink"
       >
         <Icon icon={linkCopied ? ICONS.check : ICONS.link} />
       </button>
