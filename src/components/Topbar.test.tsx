@@ -59,7 +59,7 @@ describe('Topbar primary navigation', () => {
     expect(screen.getByRole('link', { name: /Manual/ })).toBeTruthy();
     expect(screen.getByRole('button', { name: /Labs/ })).toBeTruthy();
     expect(screen.getByRole('link', { name: /Glossary/ })).toBeTruthy();
-    expect(screen.getByRole('link', { name: /Overview/ })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Dashboard/ })).toBeTruthy();
     expect(screen.getByRole('link', { name: /Ports & protocols/ })).toBeTruthy();
   });
 
