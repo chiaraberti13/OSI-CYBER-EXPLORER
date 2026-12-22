@@ -83,7 +83,7 @@ export function EcosystemFlow({
               setActive((active + 1) % steps.length);
             }}
           >
-            {lang === 'it' ? 'Successivo' : 'Next'}
+            {lang === 'it' ? 'Passo successivo' : 'Next step'}
             <ArrowRight aria-hidden="true" />
           </button>
         </div>
