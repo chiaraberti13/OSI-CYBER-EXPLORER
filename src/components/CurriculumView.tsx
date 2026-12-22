@@ -1,3 +1,4 @@
+import { EcosystemFlow } from './EcosystemFlow';
 import { BookOpen, ListChecks, Network, ShieldCheck } from 'lucide-react';
 import { CCNA_DOMAINS } from '../content/ccna';
 import { CCNA_BLUEPRINT, CCNA_BLUEPRINT_DOMAINS, CCNA_BLUEPRINT_TOPICS } from '../content/ccnaBlueprint';
@@ -80,7 +81,7 @@ export default function CurriculumView() {
 
   return (
     <div className="space-y-8">
-      <header className="ds-hero">
+      <header className="ds-hero eco-dashboard-hero"><div>
         <p className="ds-eyebrow">CCNA 200-301 v1.1</p>
         <h1 className="ds-hero-title">
           {language === 'it' ? 'Mappa didattica integrata' : 'Integrated learning map'}
@@ -90,12 +91,16 @@ export default function CurriculumView() {
             ? 'Ogni dominio collega funzionamento della rete, configurazione, verifica, attacchi osservabili e difese. La piattaforma è un laboratorio esplorativo: non assegna voti e non simula l’esame.'
             : 'Each domain connects network operation, configuration, verification, observable attacks, and defenses. The platform is an exploratory lab: it does not assign scores or simulate the exam.'}
         </p>
+        <div className="eco-actions"><ViewLink className="ds-btn ds-btn-primary" view="manual">{language==='it'?'Apri manuale':'Open manual'}</ViewLink><ViewLink className="ds-btn" view="practice">{language==='it'?'Vai alla pratica':'Start practice'}</ViewLink></div></div>
+        <EcosystemFlow lang={language} steps={([{view:'manual',it:'Studia',en:'Study',icon:<BookOpen/>},{view:'practice',it:'Esplora',en:'Explore',icon:<Network/>},{view:'assessment',it:'Verifica',en:'Review',icon:<ListChecks/>}] as const).map(x=>({title:x[language],description:language==='it'?VIEW_REGISTRY[x.view].hintIt:VIEW_REGISTRY[x.view].hintEn,icon:x.icon,action:<ViewLink className="ds-btn" view={x.view}>{language==='it'?'Apri':'Open'}</ViewLink>}))}/>
+      </header>
+      <details className="eco-controls"><summary>{language==='it'?'Nota sul materiale didattico':'Study material note'}</summary>
         <p className="ds-hero-note osi-hero-disclaimer">
           {language === 'it'
             ? 'Materiale di studio originale e non ufficiale, non affiliato né approvato da Cisco Systems. I contenuti sono note di studio personali: non contengono domande d’esame reali né materiale coperto da copyright Cisco. Obiettivi, pesi, costi, date e policy d’esame vanno sempre verificati sulle fonti ufficiali (Cisco Learning Network e learningnetwork.cisco.com), che prevalgono su questa mappa.'
             : 'Original, unofficial study material, neither affiliated with nor endorsed by Cisco Systems. The content is a set of personal study notes: it contains no real exam questions and no Cisco-copyrighted material. Objectives, weights, pricing, dates, and exam policy must always be verified against the official sources (Cisco Learning Network, learningnetwork.cisco.com), which take precedence over this map.'}
         </p>
-      </header>
+      </details>
 
       <div className="osi-kpis">
         {[[manualStats().chapters, 'Capitoli', 'Chapters'], [manualStats().topics, 'Argomenti', 'Topics'], [manualStats().guidedLabs, 'Esercitazioni guidate', 'Guided exercises'], [Object.values(VIEW_REGISTRY).filter(v => v.group === 'labs').length, 'Laboratori', 'Labs']].map(([value,it,en]) => <div key={it}><strong>{value}</strong><span>{language === 'it' ? it : en}</span></div>)}

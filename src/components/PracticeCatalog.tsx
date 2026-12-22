@@ -1,3 +1,4 @@
+import '../ecosystem-layout.css';
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { LAB_CATEGORIES, VIEW_REGISTRY, VIEW_ORDER } from '../content/viewRegistry';
@@ -17,7 +18,7 @@ export default function PracticeCatalog() {
   });
   return <div className="space-y-6">
     <header className="ds-page-head"><h1 className="ds-h1">{tr('Pratica','Practice')}</h1><p className="ds-lead">{tr('Esplora i laboratori originali e torna alla teoria collegata.','Explore the original labs and return to the related theory.')}</p></header>
-    <div className="flex flex-wrap gap-2 items-center">
+    <div className="eco-controls eco-pills">
       <label className="w-full font-medium">{tr('Cerca laboratorio','Search labs')}<input className="ds-input w-full mt-2" type="search" value={query} onChange={e => setQuery(e.target.value)} /></label>
       {[{id:'all',it:'Tutti',en:'All'},...LAB_CATEGORIES].map(c => <button key={c.id} type="button" className="ds-btn" aria-pressed={category === c.id} onClick={() => setCategory(c.id)}>{c[language]}</button>)}
       <span role="status">{matching.length}/{labs.length} {tr('laboratori','labs')}</span>
@@ -26,9 +27,9 @@ export default function PracticeCatalog() {
     {LAB_CATEGORIES.map(c => {
       const entries = matching.filter(id => VIEW_REGISTRY[id].category === c.id);
       if (!entries.length) return null;
-      return <section key={c.id} className="space-y-3"><h2 className="ds-h2">{c[language]} · {entries.length}</h2><div className="osi-catalog-grid">{entries.map(id => {
+      return <section key={c.id} className="space-y-3"><h2 className="ds-h2">{c[language]} · {entries.length}</h2><div className="eco-grid osi-catalog-grid">{entries.map(id => {
         const item = VIEW_REGISTRY[id]; const Icon = item.icon;
-        return <ViewLink className="osi-catalog-card" key={id} view={id}><Icon aria-hidden="true" size={24}/><strong>{item[language]}</strong><span>{language === 'it' ? item.hintIt : item.hintEn}</span><span className="flex items-center gap-1">{tr('Apri','Open')}<ArrowRight size={16} aria-hidden="true"/></span></ViewLink>;
+        return <ViewLink className="eco-card osi-catalog-card" key={id} view={id}><Icon aria-hidden="true" size={24}/><strong>{item[language]}</strong><span>{language === 'it' ? item.hintIt : item.hintEn}</span><span className="flex items-center gap-1">{tr('Apri','Open')}<ArrowRight size={16} aria-hidden="true"/></span></ViewLink>;
       })}</div></section>;
     })}
   </div>;
