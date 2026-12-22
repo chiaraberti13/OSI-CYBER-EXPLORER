@@ -174,8 +174,8 @@ describe('Glossary', () => {
     useStore.setState({ language: 'it' });
     render(<GlossaryModal inline />);
     expect(screen.queryByRole('dialog')).toBeNull();
-    expect(screen.getByRole('region', { name: 'Glossario di Rete' })).toBeTruthy();
-    expect(screen.getAllByRole('term')).toHaveLength(GLOSSARY_TERMS.length);
-    expect(screen.getAllByRole('definition')).toHaveLength(GLOSSARY_TERMS.length);
+    const region=screen.getByRole('region', { name: 'Glossario' });
+    expect(region.querySelectorAll('.eco-card')).toHaveLength(GLOSSARY_TERMS.length);
+    for (const term of GLOSSARY_TERMS) expect(document.getElementById(term.term)?.textContent).toContain(term.definition.it);
   });
 });
