@@ -96,7 +96,7 @@ export default function GlossaryModal({
     );
   };
 
-  if (inline) return <EcosystemGlossary lang={language} project="osi" scopeFilter description={language==='en'?'Network and security concepts, CCNA 200-301 and eJPT.':'Concetti di rete e sicurezza, CCNA 200-301 ed eJPT.'} entries={GLOSSARY_TERMS.map(e=>({id:e.term,term:e.term,definition:e.definition[language],expansion:sourceExpansion(e.term)??(/^[A-Z][A-Z0-9-]{1,14}$/.test(e.term)?e.definition.en.match(/^([A-Z][A-Za-z0-9 -]{3,80}) — /)?.[1]:undefined)}))}/>;
+  if (inline) return <EcosystemGlossary lang={language} project="osi" scopeFilter description={language==='en'?'Network and security concepts, CCNA 200-301 and eJPT.':'Concetti di rete e sicurezza, CCNA 200-301 ed eJPT.'} entries={GLOSSARY_TERMS.map(e=>({id:e.term,term:e.term,definition:e.definition[language],expansion:sourceExpansion(e.term)??(/^[A-Z][A-Z0-9-]{1,14}$/.test(e.term)?e.definition.en.match(/^([A-Z][A-Za-z0-9 ,&-]{3,80}?) (?:-|—|–) /)?.[1]:undefined)}))}/>;
   return renderWrapper(
     <>
       {/* Header */}
