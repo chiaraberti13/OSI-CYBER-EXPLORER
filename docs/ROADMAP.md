@@ -168,3 +168,10 @@ Difetto rilevato dallo screenshot dell'utente sul sito live: a larghezze ampie (
 - Catalogo Pratica con ricerca, filtri e collegamenti alle 39 viste originali, accesso alla verifica esistente, ricerca nel manuale completo, ritorno al catalogo nei laboratori. Nessuna sostituzione di contenuti, motori, progressi o glossary.
 - Kit condiviso v2.1.1: Light per un nuovo utente, preferenza esplicita salvata rispettata.
 - Verifiche: typecheck, DS check, contrasto (110/110), build e Vitest 899/899; smoke Chromium a 390/768/1024/1440, catalogo 39 link e ricerca manuale verificati. Suite E2E completa e Firefox/WebKit non eseguiti.
+
+
+### DS-ALIGN-2026-12-22-FINAL — Consolidamento della Verifica
+
+**READY_TO_CLOSE — priorità alta.** Verifica con layout comune, indice delle fasi e contatori reali; scope, evidenze, dipendenze e report originali mantenuti. Test mirati PASS (2).
+- Build Vite e typecheck PASS. Nessuna modifica agli archivi didattici, identificativi o schema dei progressi.
+- Criterio di chiusura: pubblicazione su main, deploy confermato e audit responsive visuale; quest’ultimo resta da verificare su tutte le larghezze.
