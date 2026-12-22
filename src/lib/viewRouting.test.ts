@@ -36,11 +36,11 @@ describe('registry-derived routes', () => {
     }
   });
 
-  it('falls back safely for empty, malformed, encoded and unregistered routes', () => {
+  it('uses the dashboard on the empty route and falls back safely for malformed routes', () => {
+    expect(resolveViewHash('')).toBe('curriculum');
+    expect(resolveViewHash('#/')).toBe('curriculum');
     for (const hash of [
-      '',
       '#',
-      '#/',
       '#routing',
       '#/missing',
       '#/constructor',
@@ -124,8 +124,8 @@ describe('browser/store connection', () => {
     const length = window.history.length;
     useStore.setState({ activeView: 'routing' });
     disconnect = connectViewRouting(useStore, window);
-    expect(useStore.getState().activeView).toBe('manual');
-    expect(window.location.hash).toBe('#/manual');
+    expect(useStore.getState().activeView).toBe('curriculum');
+    expect(window.location.hash).toBe('#/curriculum');
     expect(window.history.length).toBe(length);
   });
 
@@ -166,7 +166,7 @@ describe('browser/store connection', () => {
     await vi.waitFor(() => expect(useStore.getState().activeView).toBe('routing'));
     expect(window.location.hash).toBe('#/routing');
     window.history.back();
-    await vi.waitFor(() => expect(useStore.getState().activeView).toBe('manual'));
+    await vi.waitFor(() => expect(useStore.getState().activeView).toBe('curriculum'));
     window.history.forward();
     await vi.waitFor(() => expect(useStore.getState().activeView).toBe('routing'));
     window.history.forward();
@@ -286,7 +286,7 @@ describe('browser/store connection', () => {
     disconnect = connectViewRouting(useStore, window);
     disconnect();
     useStore.getState().setActiveView('routing');
-    expect(window.location.hash).toBe('#/manual');
+    expect(window.location.hash).toBe('#/curriculum');
     window.history.replaceState(null, '', '#/glossary');
     window.dispatchEvent(new PopStateEvent('popstate'));
     window.dispatchEvent(new HashChangeEvent('hashchange'));

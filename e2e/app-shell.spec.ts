@@ -272,8 +272,8 @@ test.describe('navigation at phone width', () => {
     await expect(drawer).toBeVisible();
 
     // Every lab lives under the single "Laboratori" disclosure, organised by area.
-    await drawer.getByRole('button', { name: /Laboratori/ }).click();
-    await drawer.getByRole('link', { name: /Attacco & Difesa/ }).click();
+    await drawer.getByRole('link', { name: 'Pratica' }).click();
+    await page.locator('.osi-catalog-card[href="#/attacklab"]').click();
 
     await expect(page).toHaveURL(/#\/attacklab$/);
     await expect(page).toHaveTitle(/Attacco & Difesa — OSI Cyber Explorer/);

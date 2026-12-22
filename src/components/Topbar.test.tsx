@@ -21,46 +21,36 @@ afterEach(() => {
 });
 
 describe('Topbar primary navigation', () => {
-  it('opens the Laboratori dropdown and switches view when an entry is chosen', async () => {
+  it('opens the practice catalog directly', async () => {
     const user = userEvent.setup();
     render(<Topbar />);
-
-    const labs = screen.getByRole('button', { name: /Laboratori/ });
-    expect(labs.getAttribute('aria-expanded')).toBe('false');
-    await user.click(labs);
-    expect(labs.getAttribute('aria-expanded')).toBe('true');
-
-    const entry = screen.getByRole('link', { name: /^Connettività IP/ });
-    expect(entry.getAttribute('href')).toBe('#/routing');
-    await user.click(entry);
-
-    expect(useStore.getState().activeView).toBe('routing');
-    expect(window.location.hash).toBe('#/routing');
+    const practice = screen.getByRole('link', { name: 'Pratica' });
+    expect(practice.getAttribute('href')).toBe('#/practice');
+    await user.click(practice);
+    expect(useStore.getState().activeView).toBe('practice');
+    expect(window.location.hash).toBe('#/practice');
   });
 
-  it('navigates to a promoted single-destination item (Porte)', async () => {
+  it('navigates to the existing assessment workspace', async () => {
     const user = userEvent.setup();
     render(<Topbar />);
-    const ports = screen.getByRole('link', { name: /Porte e protocolli/ });
-    expect(ports.getAttribute('href')).toBe('#/ports');
-    await user.click(ports);
-    expect(useStore.getState().activeView).toBe('ports');
+    const assessment = screen.getByRole('link', { name: 'Verifica' });
+    await user.click(assessment);
+    expect(useStore.getState().activeView).toBe('assessment');
   });
 
-  it('marks the Laboratori item as current when a lab is the active view', () => {
+  it('marks Practice as current while a lab is open', () => {
     useStore.setState({ activeView: 'emailsecurity' });
     render(<Topbar />);
-    expect(screen.getByRole('button', { name: /Laboratori/ }).getAttribute('aria-current')).toBe('true');
+    expect(screen.getByRole('link', { name: 'Pratica' }).getAttribute('aria-current')).toBe('page');
   });
 
   it('renders every destination in English when the language changes', () => {
     useStore.setState({ language: 'en' });
     render(<Topbar />);
-    expect(screen.getByRole('link', { name: /Manual/ })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Labs/ })).toBeTruthy();
-    expect(screen.getByRole('link', { name: /Glossary/ })).toBeTruthy();
-    expect(screen.getByRole('link', { name: /Dashboard/ })).toBeTruthy();
-    expect(screen.getByRole('link', { name: /Ports & protocols/ })).toBeTruthy();
+    for (const name of ['Dashboard','Manual','Practice','Assessment','Glossary']) {
+      expect(screen.getByRole('link', { name })).toBeTruthy();
+    }
   });
 
   it('opens the guide and toggles the language from the top bar', async () => {

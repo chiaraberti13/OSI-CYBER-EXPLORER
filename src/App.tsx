@@ -8,6 +8,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import ChunkErrorBoundary from './components/ChunkErrorBoundary';
 import ManualViewSkeleton from './components/ManualViewSkeleton';
 import LabManualLink from './components/LabManualLink';
+import ViewLink from './components/ViewLink';
 import { useStore } from './store';
 import { useShallow } from 'zustand/react/shallow';
 import { VIEW_REGISTRY } from './content/viewRegistry';
@@ -92,6 +93,7 @@ export default function App() {
           nothing. It sits outside the lazy boundary so the theory link survives a chunk error.
         */}
         <div className="mb-4 empty:hidden">
+          {activeDefinition.group === 'labs' && <ViewLink view="practice" className="ds-btn mb-3">{language === 'it' ? 'Tutti i laboratori' : 'All labs'}</ViewLink>}
           <LabManualLink lab={activeView} />
         </div>
         {/*

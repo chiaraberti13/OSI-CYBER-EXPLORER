@@ -11,7 +11,7 @@ import {
 import { DOMAIN_CHECKLISTS } from '../content/domainChecklists';
 import { ATTACK_FAMILIES } from '../content/securityTaxonomy';
 import { VIEW_REGISTRY } from '../content/viewRegistry';
-import { chaptersByDomain } from '../lib/studyManual';
+import { chaptersByDomain, manualStats } from '../lib/studyManual';
 import { useStore } from '../store';
 import ViewLink from './ViewLink';
 
@@ -96,6 +96,13 @@ export default function CurriculumView() {
             : 'Original, unofficial study material, neither affiliated with nor endorsed by Cisco Systems. The content is a set of personal study notes: it contains no real exam questions and no Cisco-copyrighted material. Objectives, weights, pricing, dates, and exam policy must always be verified against the official sources (Cisco Learning Network, learningnetwork.cisco.com), which take precedence over this map.'}
         </p>
       </header>
+
+      <div className="osi-kpis">
+        {[[manualStats().chapters, 'Capitoli', 'Chapters'], [manualStats().topics, 'Argomenti', 'Topics'], [manualStats().guidedLabs, 'Esercitazioni guidate', 'Guided exercises'], [Object.values(VIEW_REGISTRY).filter(v => v.group === 'labs').length, 'Laboratori', 'Labs']].map(([value,it,en]) => <div key={it}><strong>{value}</strong><span>{language === 'it' ? it : en}</span></div>)}
+      </div>
+      <nav className="osi-catalog-grid" aria-label={language === 'it' ? 'Scegli cosa fare' : 'Choose an activity'}>
+        {([{view:'manual',it:'Manuale',en:'Manual'},{view:'practice',it:'Pratica',en:'Practice'},{view:'assessment',it:'Verifica',en:'Assessment'},{view:'glossary',it:'Glossario',en:'Glossary'}] as const).map(item => { const Icon = VIEW_REGISTRY[item.view].icon; return <ViewLink key={item.view} className="osi-catalog-card" view={item.view}><Icon size={24} aria-hidden="true"/><strong>{item[language]}</strong><span>{language === 'it' ? VIEW_REGISTRY[item.view].hintIt : VIEW_REGISTRY[item.view].hintEn}</span></ViewLink>; })}
+      </nav>
 
       <section
         aria-labelledby="start-path-title"

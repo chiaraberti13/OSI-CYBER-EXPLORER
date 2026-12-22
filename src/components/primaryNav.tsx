@@ -85,7 +85,7 @@ export function DrawerNav({ onNavigate }: { onNavigate: () => void }) {
       {PRIMARY.map((item) => {
         const Icon = item.icon;
         if (item.view) {
-          const isActive = activeView === item.view;
+          const isActive = activeView === item.view || (item.view === 'practice' && labsHoldsActive);
           return (
             <ViewLink
               key={item.view}

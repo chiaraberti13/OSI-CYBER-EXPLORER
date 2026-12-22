@@ -39,6 +39,7 @@ import {
 import { MANUAL_CERTIFICATION_TRACKS } from '../content/studyManual';
 import type { GuidedLab, ManualCert, ManualCertificationTrack, ManualDifficulty } from '../content/studyManual';
 import { securityReferenceUrl } from '../content/securityReferences';
+import { manualTopicHash } from '../lib/viewRouting';
 import { preferredScrollBehavior } from '../lib/motion';
 import ViewLink from './ViewLink';
 import ManualConceptDiagram from './ManualConceptDiagram';
@@ -141,6 +142,11 @@ export default function StudyManualView() {
   // selector) without changing routing: it is view state, never a navigation, so deep
   // links, Back/Forward and the open chapter are untouched. The linear previous/next
   // flow and overall progress stay over the full chapter set.
+  const [manualQuery, setManualQuery] = useState('');
+  const normalizeSearch = (str: string) => str.toLocaleLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+  const searchResults = manualQuery.trim() ? chapters.flatMap(c => c.topics.filter(topic =>
+    normalizeSearch([c.title[language], topic.title[language], ...topic.theory.map(p => p[language]), ...topic.objectives.map(p => p[language]), ...topic.prerequisites.map(p => p[language]), topic.example?.[language] ?? "", ...topic.commonMistakes.map(p => p[language]), ...(topic.guidedLabs ?? []).map(lab => lab.title[language]), ...(topic.references ?? []).map(ref => ref.id)].join(' ')).includes(normalizeSearch(manualQuery.trim()))
+  ).map(topic => ({ c, topic }))) : [];
   const [trackFilter, setTrackFilter] = useState<ManualCertificationTrack | 'all'>('all');
   // The index is grouped by the two study routes (Percorso CCNA, eJPT); the filter narrows
   // to one route. Grouping and filtering share the same binary model, so there is no third
@@ -946,6 +952,11 @@ export default function StudyManualView() {
         </div>
       ) : (
         <div className="min-w-0">
+          <section className="space-y-2 mb-6">
+            <label className="font-semibold" htmlFor="manual-content-search">{language === 'it' ? 'Cerca nel manuale completo' : 'Search the complete manual'}</label>
+            <input id="manual-content-search" type="search" className="ds-input w-full" value={manualQuery} onChange={event => setManualQuery(event.target.value)} />
+            {manualQuery.trim() && <><p role="status">{searchResults.length} {language === 'it' ? 'argomenti trovati' : 'topics found'}</p><ul className="osi-search-results">{searchResults.map(({c,topic}) => <li key={c.id + topic.id}><a className="osi-catalog-card" href={manualTopicHash(c.id,topic.id)}><strong>{topic.title[language]}</strong><span>{c.title[language]}</span></a></li>)}</ul></>}
+          </section>
           {chapters.length > 1 ? (
             <div className="mb-6">
               <TrackFilter

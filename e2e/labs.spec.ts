@@ -163,11 +163,8 @@ test.describe('interactive labs', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Pila OSI' })).toBeVisible();
 
     // IA-13: labs open from the "Laboratori" dropdown in the top bar (CCNA area subheading).
-    await page.getByRole('button', { name: /Laboratori/ }).click();
-    await page
-      .locator('#primary-labs-menu')
-      .getByRole('link', { name: /Connettività IP/ })
-      .click();
+    await page.getByRole('link', { name: 'Pratica' }).click();
+    await page.locator('.osi-catalog-card[href="#/routing"]').click();
 
     await expect(page).toHaveURL(/#\/routing$/);
     await expect(page).toHaveTitle(/Connettività IP — OSI Cyber Explorer/);

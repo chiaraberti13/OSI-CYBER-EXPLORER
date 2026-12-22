@@ -21,7 +21,7 @@ afterEach(() => {
 });
 
 describe('Topbar drawer (mobile navigation)', () => {
-  it('opens from the hamburger and reaches a lab through the Laboratori disclosure', async () => {
+  it('opens from the hamburger and reaches the practice catalog', async () => {
     const user = userEvent.setup();
     render(<Topbar />);
 
@@ -30,12 +30,11 @@ describe('Topbar drawer (mobile navigation)', () => {
     await user.click(screen.getByRole('button', { name: 'Apri il menu' }));
 
     const drawer = within(screen.getByRole('dialog', { name: 'Menu' }));
-    await user.click(drawer.getByRole('button', { name: /Laboratori/ }));
-    const entry = drawer.getByRole('link', { name: /^Connettività IP/ });
-    expect(entry.getAttribute('href')).toBe('#/routing');
+    const entry = drawer.getByRole('link', { name: 'Pratica' });
+    expect(entry.getAttribute('href')).toBe('#/practice');
     await user.click(entry);
 
-    expect(useStore.getState().activeView).toBe('routing');
+    expect(useStore.getState().activeView).toBe('practice');
   });
 
   it('localises the drawer destinations to English', async () => {
@@ -46,9 +45,9 @@ describe('Topbar drawer (mobile navigation)', () => {
     await user.click(screen.getByRole('button', { name: 'Open menu' }));
     const drawer = within(screen.getByRole('dialog', { name: 'Menu' }));
     expect(drawer.getByRole('link', { name: /Manual/ })).toBeTruthy();
-    expect(drawer.getByRole('button', { name: /Labs/ })).toBeTruthy();
+    expect(drawer.getByRole('link', { name: 'Practice' })).toBeTruthy();
     expect(drawer.getByRole('link', { name: /Glossary/ })).toBeTruthy();
-    expect(drawer.getByRole('link', { name: /Ports & protocols/ })).toBeTruthy();
+    expect(drawer.getByRole('link', { name: 'Assessment' })).toBeTruthy();
   });
 
   it('offers the quick search and the guide inside the drawer', async () => {

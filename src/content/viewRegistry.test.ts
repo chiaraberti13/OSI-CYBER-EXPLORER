@@ -7,6 +7,7 @@ import type { AppView } from '../store';
 const ALL_APP_VIEWS: AppView[] = [
   'manual',
   'curriculum',
+  'practice',
   'pathtrace',
   'fundamentals',
   'access',

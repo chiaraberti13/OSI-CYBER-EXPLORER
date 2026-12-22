@@ -147,7 +147,7 @@ export default function Topbar() {
         {PRIMARY.map((item) => {
           const short = language === 'it' ? item.shortIt : item.shortEn;
           if (item.view) {
-            const isActive = activeView === item.view;
+            const isActive = activeView === item.view || (item.view === 'practice' && labsHoldsActive);
             return (
               <ViewLink
                 key={item.view}

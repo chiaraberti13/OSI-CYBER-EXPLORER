@@ -172,6 +172,17 @@ export const VIEW_REGISTRY: Record<AppView, ViewDefinition> = {
     hintEn: 'Domains, objectives, and evidence levels for CCNA and eJPT.',
     keywords: '200-301 ejpt ine domini domains percorso syllabus blueprint obiettivi coverage'
   },
+  practice: {
+    group: 'manual',
+    hideFromNav: true,
+    icon: ClipboardList,
+    component: view(() => import('../components/PracticeCatalog')),
+    it: 'Pratica',
+    en: 'Practice',
+    hintIt: 'Tutti i laboratori interattivi in un catalogo.',
+    hintEn: 'All interactive labs in one catalog.',
+    keywords: 'pratica practice lab catalogo'
+  },
   fundamentals: {
     group: 'labs',
     category: 'ccna',

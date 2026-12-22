@@ -16,6 +16,7 @@ import { findManualRoute, isManualTopicId } from './content/manualRouteIndex';
 export type AppView =
   | 'manual'
   | 'curriculum'
+  | 'practice'
   | 'pathtrace'
   | 'fundamentals'
   | 'access'

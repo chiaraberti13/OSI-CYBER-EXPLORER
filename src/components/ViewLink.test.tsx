@@ -106,6 +106,7 @@ describe('ViewLink', () => {
       [
         ...Object.values(DOMAIN_LAB_VIEWS).map((view) => `#/${view}`),
         '#/coverage',
+        '#/manual', '#/practice', '#/assessment', '#/glossary',
         '#/manual',
         '#/manual',
         '#/osi',
