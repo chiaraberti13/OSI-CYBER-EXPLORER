@@ -279,13 +279,47 @@
   display: grid;
   gap: 12px;
 }
+.eco-flow-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--ds-ink-muted);
+}
+.eco-flow-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ds-success);
+  font-weight: 600;
+}
+.eco-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ds-success);
+  display: inline-block;
+}
 .eco-flow-nodes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
+  position: relative;
+}
+.eco-flow-nodes::before {
+  content: "";
+  position: absolute;
+  top: 29px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: var(--ds-stroke);
 }
 .eco-flow-node {
   min-width: 0;
+  position: relative;
+  z-index: 1;
   display: grid;
   justify-items: center;
   gap: 6px;
@@ -308,9 +342,15 @@
 }
 .eco-flow-node:hover .eco-tile,
 .eco-flow-node[aria-pressed='true'] .eco-tile {
-  color: var(--ds-primary);
-  border-color: var(--ds-primary);
-  transform: translateY(-2px);
+  color: var(--ds-accent);
+  border-color: var(--ds-accent);
+  background: linear-gradient(var(--ds-accent-soft), var(--ds-accent-soft)), var(--ds-surface);
+  box-shadow: 0 0 0 4px var(--ds-accent-soft);
+  transform: translateY(-3px);
+}
+.eco-flow-node[aria-pressed='true'] {
+  color: var(--ds-ink);
+  font-weight: 700;
 }
 .eco-flow-track {
   height: 5px;
@@ -324,17 +364,35 @@
   background: var(--ds-primary);
   transition: width 0.25s;
 }
-.eco-flow h3 {
+.eco-flow-caption {
   margin: 0;
-  color: var(--ds-ink);
-  font-weight: 700;
-  font-size: 1rem;
-}
-.eco-flow p {
-  margin: 0;
+  border-top: 1px solid var(--ds-stroke);
+  padding-top: 13px;
   color: var(--ds-ink-2);
   font-size: 0.85rem;
   line-height: 1.55;
+  min-height: 3.4em;
+}
+.eco-flow-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.eco-flow-next {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.eco-flow-bottom .ds-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.eco-flow-bottom .ds-btn svg {
+  width: 16px;
+  height: 16px;
 }
 @media (max-width: 780px) {
   .eco-dashboard-hero {
