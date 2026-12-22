@@ -92,7 +92,7 @@ export default function CurriculumView() {
             : 'Each domain connects network operation, configuration, verification, observable attacks, and defenses. The platform is an exploratory lab: it does not assign scores or simulate the exam.'}
         </p>
         <div className="eco-actions"><ViewLink className="ds-btn ds-btn-primary" view="manual">{language==='it'?'Apri manuale':'Open manual'}</ViewLink><ViewLink className="ds-btn" view="practice">{language==='it'?'Vai alla pratica':'Start practice'}</ViewLink></div></div>
-        <EcosystemFlow lang={language} steps={([{view:'manual',it:'Studia',en:'Study',icon:<BookOpen/>},{view:'practice',it:'Esplora',en:'Explore',icon:<Network/>},{view:'assessment',it:'Verifica',en:'Review',icon:<ListChecks/>}] as const).map(x=>({title:x[language],description:language==='it'?VIEW_REGISTRY[x.view].hintIt:VIEW_REGISTRY[x.view].hintEn,icon:x.icon,action:<ViewLink className="ds-btn" view={x.view}>{language==='it'?'Apri':'Open'}</ViewLink>}))}/>
+        <EcosystemFlow lang={language} steps={([{view:'manual',it:'Studia',en:'Study',icon:<BookOpen/>},{view:'practice',it:'Esplora',en:'Explore',icon:<Network/>},{view:'assessment',it:'Verifica',en:'Review',icon:<ListChecks/>}] as const).map(x=>({title:x[language],description:language==='it'?VIEW_REGISTRY[x.view].hintIt:VIEW_REGISTRY[x.view].hintEn,icon:x.icon}))}/>
       </header>
       <details className="eco-controls"><summary>{language==='it'?'Nota sul materiale didattico':'Study material note'}</summary>
         <p className="ds-hero-note osi-hero-disclaimer">

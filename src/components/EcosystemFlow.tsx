@@ -14,7 +14,7 @@ export function EcosystemFlow({
   steps,
   lang
 }: {
-  steps: { title: string; description: string; icon: ReactNode; action: ReactNode }[];
+  steps: { title: string; description: string; icon: ReactNode }[];
   lang: 'it' | 'en';
 }) {
   const [active, setActive] = useState(0);
@@ -73,20 +73,17 @@ export function EcosystemFlow({
           {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
           {playing ? (lang === 'it' ? 'Pausa' : 'Pause') : lang === 'it' ? 'Riproduci' : 'Play'}
         </button>
-        <div className="eco-flow-next">
-          {step.action}
-          <button
-            type="button"
-            className="ds-btn"
-            onClick={() => {
-              setPlaying(false);
-              setActive((active + 1) % steps.length);
-            }}
-          >
-            {lang === 'it' ? 'Passo successivo' : 'Next step'}
-            <ArrowRight aria-hidden="true" />
-          </button>
-        </div>
+        <button
+          type="button"
+          className="ds-btn"
+          onClick={() => {
+            setPlaying(false);
+            setActive((active + 1) % steps.length);
+          }}
+        >
+          {lang === 'it' ? 'Passo successivo' : 'Next step'}
+          <ArrowRight aria-hidden="true" />
+        </button>
       </div>
     </section>
   );
