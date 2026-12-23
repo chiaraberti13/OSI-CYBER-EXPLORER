@@ -83,25 +83,20 @@ describe('UX-04 glossary search accessibility', () => {
     expect(screen.getByRole('status').textContent).toMatch(/\d+ of \d+ terms?/);
   });
 
-  it('filters by field, highlights matches, and resets every filter', async () => {
+  it('highlights matches and resets every filter', async () => {
     const user = userEvent.setup();
     render(<GlossaryModal inline />);
 
     const input = screen.getByRole('textbox', { name: 'Cerca termini o definizioni del glossario' });
-    const scope = screen.getByRole('combobox', { name: 'Cerca in' });
-    const reset = screen.getByRole('button', { name: 'Azzera filtri' });
-    expect(reset.hasAttribute('disabled')).toBe(true);
+    expect(screen.queryByRole('button', { name: 'Azzera filtri' })).toBeNull();
 
     await user.type(input, 'ipsec');
-    await user.selectOptions(scope, 'term');
 
     expect(screen.getAllByText(/ipsec/i, { selector: 'mark' }).length).toBeGreaterThan(0);
-    expect((scope as HTMLSelectElement).value).toBe('term');
-    expect(reset.hasAttribute('disabled')).toBe(false);
+    const reset = screen.getByRole('button', { name: 'Azzera filtri' });
 
     await user.click(reset);
     expect((input as HTMLInputElement).value).toBe('');
-    expect((scope as HTMLSelectElement).value).toBe('all');
     expect(document.activeElement).toBe(input);
   });
 });

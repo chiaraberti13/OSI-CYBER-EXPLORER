@@ -93,7 +93,7 @@ export default function App() {
           nothing. It sits outside the lazy boundary so the theory link survives a chunk error.
         */}
         <div className="mb-4 empty:hidden">
-          {activeDefinition.group === 'labs' && <ViewLink view="practice" className="ds-btn mb-3">{language === 'it' ? 'Tutti i laboratori' : 'All labs'}</ViewLink>}
+          {activeDefinition.group === 'labs' && activeView !== 'glossary' && <ViewLink view="practice" className="ds-btn mb-3">{language === 'it' ? 'Tutti i laboratori' : 'All labs'}</ViewLink>}
           <LabManualLink lab={activeView} />
         </div>
         {/*
