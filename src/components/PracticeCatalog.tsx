@@ -17,7 +17,11 @@ export default function PracticeCatalog() {
     return (category === 'all' || item.category === category) && normalize([item[language], item.hintIt, item.hintEn, item.keywords].join(' ')).includes(normalize(query.trim()));
   });
   return <div className="space-y-6">
-    <header className="ds-page-head"><h1 className="ds-h1">{tr('Pratica','Practice')}</h1><p className="ds-lead">{tr('Esplora i laboratori originali e torna alla teoria collegata.','Explore the original labs and return to the related theory.')}</p></header>
+    <header className="ds-page-head"><p className="ds-eyebrow">OSI Cyber Explorer</p><h1 className="ds-h1">{tr('Pratica','Practice')}</h1><p className="ds-lead">{tr('Esplora i laboratori originali e torna alla teoria collegata.','Explore the original labs and return to the related theory.')}</p></header>
+    <div className="eco-stats">
+      <div className="eco-stat"><strong>{labs.length}</strong><span>{tr('Laboratori','Labs')}</span></div>
+      <div className="eco-stat"><strong>{LAB_CATEGORIES.length}</strong><span>{tr('Categorie','Categories')}</span></div>
+    </div>
     <div className="eco-controls eco-pills">
       <label className="w-full font-medium">{tr('Cerca laboratorio','Search labs')}<input className="ds-input w-full mt-2" type="search" value={query} onChange={e => setQuery(e.target.value)} /></label>
       {[{id:'all',it:'Tutti',en:'All'},...LAB_CATEGORIES].map(c => <button key={c.id} type="button" className="ds-btn" aria-pressed={category === c.id} onClick={() => setCategory(c.id)}>{c[language]}</button>)}
