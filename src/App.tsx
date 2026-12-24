@@ -4,7 +4,8 @@
  */
 
 import Topbar from './components/Topbar';
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import Onboarding from './components/Onboarding';
 import ChunkErrorBoundary from './components/ChunkErrorBoundary';
 import ManualViewSkeleton from './components/ManualViewSkeleton';
 import LabManualLink from './components/LabManualLink';
@@ -42,6 +43,14 @@ export default function App() {
     document.documentElement.lang = language;
     document.title = viewTitle(activeView, language);
   }, [activeView, language]);
+
+  const [showOnboarding, setShowOnboarding] = useState(() => {
+    try { return !localStorage.getItem('osi-onboarded'); } catch { return false; }
+  });
+  const dismissOnboarding = () => {
+    try { localStorage.setItem('osi-onboarded', '1'); } catch { /* ignore */ }
+    setShowOnboarding(false);
+  };
 
   const activeDefinition = VIEW_REGISTRY[activeView];
   const ActiveView = activeDefinition.component;
@@ -135,6 +144,7 @@ export default function App() {
         </ChunkErrorBoundary>
       ) : null}
       <ScrollDock language={language} />
+      {showOnboarding && <Onboarding language={language} onDone={dismissOnboarding} />}
     </div>
   );
 }
