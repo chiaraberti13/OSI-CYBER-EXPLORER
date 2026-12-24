@@ -31,9 +31,9 @@ export default function Onboarding({ language, onDone }: { language: Language; o
   const total = steps.length;
   useEffect(() => {
     const d = ref.current;
-    if (!d) return;
+    if (!d || typeof d.showModal !== 'function') return; // jsdom has no showModal
     if (!d.open) d.showModal();
-    return () => { try { d.close(); } catch { /* already closed */ } };
+    return () => { try { if (d.open) d.close(); } catch { /* already closed */ } };
   }, []);
   return (
     <dialog
