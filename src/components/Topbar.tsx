@@ -232,9 +232,10 @@ export default function Topbar({ onHelp }: { onHelp?: () => void }) {
           onClick={onHelp}
           aria-label={language === 'it' ? 'Aiuto' : 'Help'}
           title={language === 'it' ? 'Aiuto' : 'Help'}
-          className="ds-btn ds-btn--icon max-sm:hidden"
+          className="ds-btn max-sm:hidden"
         >
-          <Icon icon={ICONS.info} />
+          <Icon icon={ICONS.help} />
+          <span className="ds-btn-label">{language === 'it' ? 'Aiuto' : 'Help'}</span>
         </button>
       ) : null}
 
@@ -246,7 +247,7 @@ export default function Topbar({ onHelp }: { onHelp?: () => void }) {
         title={header.guide}
         className="ds-btn max-sm:hidden"
       >
-        <Icon icon={ICONS.help} />
+        <Icon icon={ICONS.guide} />
         <span className="ds-btn-label hidden">{header.guide}</span>
       </button>
 
@@ -381,7 +382,7 @@ export default function Topbar({ onHelp }: { onHelp?: () => void }) {
               setIsGuideOpen(true);
             }}
           >
-            <Icon icon={ICONS.help} />
+            <Icon icon={ICONS.guide} />
             {header.guide}
           </button>
           {onHelp ? (
@@ -393,7 +394,7 @@ export default function Topbar({ onHelp }: { onHelp?: () => void }) {
                 onHelp();
               }}
             >
-              <Icon icon={ICONS.info} />
+              <Icon icon={ICONS.help} />
               {language === 'it' ? 'Aiuto' : 'Help'}
             </button>
           ) : null}
