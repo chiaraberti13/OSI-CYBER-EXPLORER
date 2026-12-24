@@ -1,5 +1,5 @@
 import { EcosystemFlow } from './EcosystemFlow';
-import { BookOpen, ListChecks, Network, ShieldCheck } from 'lucide-react';
+import { ArrowRight, BookOpen, ListChecks, Network, ShieldCheck } from 'lucide-react';
 import { CCNA_DOMAINS } from '../content/ccna';
 import { CCNA_BLUEPRINT, CCNA_BLUEPRINT_DOMAINS, CCNA_BLUEPRINT_TOPICS } from '../content/ccnaBlueprint';
 import {
@@ -106,7 +106,7 @@ export default function CurriculumView() {
         {[[manualStats().chapters, 'Capitoli', 'Chapters'], [manualStats().topics, 'Argomenti', 'Topics'], [manualStats().guidedLabs, 'Esercitazioni guidate', 'Guided exercises'], [Object.values(VIEW_REGISTRY).filter(v => v.group === 'labs').length, 'Laboratori', 'Labs']].map(([value,it,en]) => <div key={it}><strong>{value}</strong><span>{language === 'it' ? it : en}</span></div>)}
       </div>
       <nav className="osi-catalog-grid" aria-label={language === 'it' ? 'Scegli cosa fare' : 'Choose an activity'}>
-        {([{view:'manual',it:'Manuale',en:'Manual'},{view:'practice',it:'Pratica',en:'Practice'},{view:'assessment',it:'Verifica',en:'Assessment'},{view:'glossary',it:'Glossario',en:'Glossary'}] as const).map(item => { const Icon = VIEW_REGISTRY[item.view].icon; return <ViewLink key={item.view} className="osi-catalog-card" view={item.view}><Icon size={24} aria-hidden="true"/><strong>{item[language]}</strong><span>{language === 'it' ? VIEW_REGISTRY[item.view].hintIt : VIEW_REGISTRY[item.view].hintEn}</span></ViewLink>; })}
+        {([{view:'manual',it:'Manuale',en:'Manual'},{view:'practice',it:'Pratica',en:'Practice'},{view:'assessment',it:'Verifica',en:'Assessment'},{view:'glossary',it:'Glossario',en:'Glossary'}] as const).map(item => { const Icon = VIEW_REGISTRY[item.view].icon; return <ViewLink key={item.view} className="osi-catalog-card" view={item.view}><Icon size={24} aria-hidden="true"/><strong>{item[language]}</strong><span>{language === 'it' ? VIEW_REGISTRY[item.view].hintIt : VIEW_REGISTRY[item.view].hintEn}</span><span className="flex items-center gap-1">{language === 'it' ? 'Apri' : 'Open'}<ArrowRight size={16} aria-hidden="true"/></span></ViewLink>; })}
       </nav>
 
       <section
