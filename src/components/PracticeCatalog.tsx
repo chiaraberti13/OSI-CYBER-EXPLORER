@@ -22,9 +22,11 @@ export default function PracticeCatalog() {
       <div className="eco-stat"><strong>{labs.length}</strong><span>{tr('Laboratori','Labs')}</span></div>
       <div className="eco-stat"><strong>{LAB_CATEGORIES.length}</strong><span>{tr('Categorie','Categories')}</span></div>
     </div>
-    <div className="eco-controls eco-pills">
+    <div className="eco-controls">
       <label className="w-full font-medium">{tr('Cerca laboratorio','Search labs')}<input className="ds-input w-full mt-2" type="search" value={query} onChange={e => setQuery(e.target.value)} /></label>
-      {[{id:'all',it:'Tutti',en:'All'},...LAB_CATEGORIES].map(c => <button key={c.id} type="button" className="ds-btn" aria-pressed={category === c.id} onClick={() => setCategory(c.id)}>{c[language]}</button>)}
+      <div className="eco-pills">
+        {[{id:'all',it:'Tutti',en:'All'},...LAB_CATEGORIES].map(c => <button key={c.id} type="button" className="ds-btn" aria-pressed={category === c.id} onClick={() => setCategory(c.id)}>{c[language]}</button>)}
+      </div>
       <span role="status">{matching.length}/{labs.length} {tr('laboratori','labs')}</span>
     </div>
     {matching.length === 0 && <p>{tr('Nessuna corrispondenza','No matches')}</p>}
