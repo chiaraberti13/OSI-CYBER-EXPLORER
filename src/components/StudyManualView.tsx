@@ -371,9 +371,11 @@ export default function StudyManualView() {
             )}
             {entryDomain ? (
               <span
-                className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold tabular-nums text-slate-700"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-slate-700"
+                title={`${t.examWeight}: ${entryDomain.weight}%`}
                 aria-label={`${t.examWeight}: ${entryDomain.weight}%`}
               >
+                <Scale className="h-3.5 w-3.5" aria-hidden="true" />
                 {entryDomain.weight}%
               </span>
             ) : null}
