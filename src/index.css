@@ -138,7 +138,7 @@
 
 body {
   background-color: var(--color-canvas);
-  color: var(--color-ink-secondary);
+  color: var(--color-ink-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
