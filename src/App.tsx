@@ -92,7 +92,7 @@ export default function App() {
       {/* IA-13: a single fixed top bar carries the primary navigation (inline on desktop,
           a drawer on mobile) and the global utilities. The content below takes the full
           width — no persistent vertical menu competes with a view's own navigation. */}
-      <Topbar />
+      <Topbar onHelp={() => setShowOnboarding(true)} />
 
       <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl p-4 md:p-6">
         {/*

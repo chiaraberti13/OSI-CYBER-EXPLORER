@@ -17,7 +17,7 @@ import { DrawerNav, LabsList } from './primaryNav';
  * scrolling tab strip of the old layout and a second vertical menu beside a view's own
  * in-page navigation (e.g. the manual's chapter tree).
  */
-export default function Topbar() {
+export default function Topbar({ onHelp }: { onHelp?: () => void }) {
   const { language, activeView, setActiveView, setIsGuideOpen, setLanguage } = useStore(
     useShallow((state) => ({
       language: state.language,
@@ -226,6 +226,18 @@ export default function Topbar() {
         <Icon icon={linkCopied ? ICONS.check : ICONS.link} />
       </button>
 
+      {onHelp ? (
+        <button
+          type="button"
+          onClick={onHelp}
+          aria-label={language === 'it' ? 'Aiuto' : 'Help'}
+          title={language === 'it' ? 'Aiuto' : 'Help'}
+          className="ds-btn ds-btn--icon max-sm:hidden"
+        >
+          <Icon icon={ICONS.info} />
+        </button>
+      ) : null}
+
       <button
         type="button"
         onClick={() => setIsGuideOpen(true)}
@@ -372,6 +384,19 @@ export default function Topbar() {
             <Icon icon={ICONS.help} />
             {header.guide}
           </button>
+          {onHelp ? (
+            <button
+              type="button"
+              className="ds-drawer-link"
+              onClick={() => {
+                close();
+                onHelp();
+              }}
+            >
+              <Icon icon={ICONS.info} />
+              {language === 'it' ? 'Aiuto' : 'Help'}
+            </button>
+          ) : null}
         </div>
       )}
       collapse="lg"
