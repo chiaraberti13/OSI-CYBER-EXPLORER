@@ -1094,7 +1094,7 @@ export default function StudyManualView() {
                       {groupCompletion.completed}/{groupCompletion.total}
                     </span>
                   </div>
-                  <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                  <ul className="eco-grid">
                     {group.chapters.map(renderChapterCard)}
                   </ul>
                 </section>
