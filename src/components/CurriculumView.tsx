@@ -81,20 +81,43 @@ export default function CurriculumView() {
 
   return (
     <div className="space-y-8">
-      <header className="ds-hero eco-dashboard-hero"><div>
-        <p className="ds-eyebrow">CCNA 200-301 v1.1</p>
-        <h1 className="ds-hero-title">
-          {language === 'it' ? 'Mappa didattica integrata' : 'Integrated learning map'}
-        </h1>
-        <p className="ds-hero-lead">
-          {language === 'it'
-            ? 'Ogni dominio collega funzionamento della rete, configurazione, verifica, attacchi osservabili e difese. La piattaforma è un laboratorio esplorativo: non assegna voti e non simula l’esame.'
-            : 'Each domain connects network operation, configuration, verification, observable attacks, and defenses. The platform is an exploratory lab: it does not assign scores or simulate the exam.'}
-        </p>
-        <div className="eco-actions"><ViewLink className="ds-btn ds-btn-primary" view="manual">{language==='it'?'Apri manuale':'Open manual'}</ViewLink><ViewLink className="ds-btn" view="practice">{language==='it'?'Vai alla pratica':'Start practice'}</ViewLink></div></div>
-        <EcosystemFlow lang={language} steps={([{view:'manual',it:'Studia',en:'Study',icon:<BookOpen/>},{view:'practice',it:'Esplora',en:'Explore',icon:<Network/>},{view:'assessment',it:'Verifica',en:'Review',icon:<ListChecks/>}] as const).map(x=>({title:x[language],description:language==='it'?VIEW_REGISTRY[x.view].hintIt:VIEW_REGISTRY[x.view].hintEn,icon:x.icon}))}/>
+      <header className="ds-hero eco-dashboard-hero">
+        <div>
+          <p className="ds-eyebrow">CCNA 200-301 v1.1</p>
+          <h1 className="ds-hero-title">
+            {language === 'it' ? 'Mappa didattica integrata' : 'Integrated learning map'}
+          </h1>
+          <p className="ds-hero-lead">
+            {language === 'it'
+              ? 'Ogni dominio collega funzionamento della rete, configurazione, verifica, attacchi osservabili e difese. La piattaforma è un laboratorio esplorativo: non assegna voti e non simula l’esame.'
+              : 'Each domain connects network operation, configuration, verification, observable attacks, and defenses. The platform is an exploratory lab: it does not assign scores or simulate the exam.'}
+          </p>
+          <div className="eco-actions">
+            <ViewLink className="ds-btn ds-btn-primary" view="manual">
+              {language === 'it' ? 'Apri manuale' : 'Open manual'}
+            </ViewLink>
+            <ViewLink className="ds-btn" view="practice">
+              {language === 'it' ? 'Vai alla pratica' : 'Start practice'}
+            </ViewLink>
+          </div>
+        </div>
+        <EcosystemFlow
+          lang={language}
+          steps={(
+            [
+              { view: 'manual', it: 'Studia', en: 'Study', icon: <BookOpen /> },
+              { view: 'practice', it: 'Esplora', en: 'Explore', icon: <Network /> },
+              { view: 'assessment', it: 'Verifica', en: 'Review', icon: <ListChecks /> }
+            ] as const
+          ).map((x) => ({
+            title: x[language],
+            description: language === 'it' ? VIEW_REGISTRY[x.view].hintIt : VIEW_REGISTRY[x.view].hintEn,
+            icon: x.icon
+          }))}
+        />
       </header>
-      <details className="eco-controls"><summary>{language==='it'?'Nota sul materiale didattico':'Study material note'}</summary>
+      <details className="eco-controls">
+        <summary>{language === 'it' ? 'Nota sul materiale didattico' : 'Study material note'}</summary>
         <p className="ds-hero-note osi-hero-disclaimer">
           {language === 'it'
             ? 'Materiale di studio originale e non ufficiale, non affiliato né approvato da Cisco Systems. I contenuti sono note di studio personali: non contengono domande d’esame reali né materiale coperto da copyright Cisco. Obiettivi, pesi, costi, date e policy d’esame vanno sempre verificati sulle fonti ufficiali (Cisco Learning Network e learningnetwork.cisco.com), che prevalgono su questa mappa.'
@@ -103,10 +126,40 @@ export default function CurriculumView() {
       </details>
 
       <div className="osi-kpis">
-        {[[manualStats().chapters, 'Capitoli', 'Chapters'], [manualStats().topics, 'Argomenti', 'Topics'], [manualStats().guidedLabs, 'Esercitazioni guidate', 'Guided exercises'], [Object.values(VIEW_REGISTRY).filter(v => v.group === 'labs').length, 'Laboratori', 'Labs']].map(([value,it,en]) => <div key={it}><strong>{value}</strong><span>{language === 'it' ? it : en}</span></div>)}
+        {[
+          [manualStats().chapters, 'Capitoli', 'Chapters'],
+          [manualStats().topics, 'Argomenti', 'Topics'],
+          [manualStats().guidedLabs, 'Esercitazioni guidate', 'Guided exercises'],
+          [Object.values(VIEW_REGISTRY).filter((v) => v.group === 'labs').length, 'Laboratori', 'Labs']
+        ].map(([value, it, en]) => (
+          <div key={it}>
+            <strong>{value}</strong>
+            <span>{language === 'it' ? it : en}</span>
+          </div>
+        ))}
       </div>
       <nav className="osi-catalog-grid" aria-label={language === 'it' ? 'Scegli cosa fare' : 'Choose an activity'}>
-        {([{view:'manual',it:'Manuale',en:'Manual'},{view:'practice',it:'Pratica',en:'Practice'},{view:'assessment',it:'Verifica',en:'Assessment'},{view:'glossary',it:'Glossario',en:'Glossary'}] as const).map(item => { const Icon = VIEW_REGISTRY[item.view].icon; return <ViewLink key={item.view} className="osi-catalog-card" view={item.view}><Icon size={24} aria-hidden="true"/><strong>{item[language]}</strong><span>{language === 'it' ? VIEW_REGISTRY[item.view].hintIt : VIEW_REGISTRY[item.view].hintEn}</span><span className="flex items-center gap-1">{language === 'it' ? 'Apri' : 'Open'}<ArrowRight size={16} aria-hidden="true"/></span></ViewLink>; })}
+        {(
+          [
+            { view: 'manual', it: 'Manuale', en: 'Manual' },
+            { view: 'practice', it: 'Pratica', en: 'Practice' },
+            { view: 'assessment', it: 'Verifica', en: 'Assessment' },
+            { view: 'glossary', it: 'Glossario', en: 'Glossary' }
+          ] as const
+        ).map((item) => {
+          const Icon = VIEW_REGISTRY[item.view].icon;
+          return (
+            <ViewLink key={item.view} className="osi-catalog-card" view={item.view}>
+              <Icon size={24} aria-hidden="true" />
+              <strong>{item[language]}</strong>
+              <span>{language === 'it' ? VIEW_REGISTRY[item.view].hintIt : VIEW_REGISTRY[item.view].hintEn}</span>
+              <span className="flex items-center gap-1">
+                {language === 'it' ? 'Apri' : 'Open'}
+                <ArrowRight size={16} aria-hidden="true" />
+              </span>
+            </ViewLink>
+          );
+        })}
       </nav>
 
       <section
@@ -427,9 +480,7 @@ export default function CurriculumView() {
 
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <h4 className="text-sm font-semibold text-slate-600">
-                    {language === 'it' ? 'Contenuti' : 'Topics'}
-                  </h4>
+                  <h4 className="text-sm font-semibold text-slate-600">{language === 'it' ? 'Contenuti' : 'Topics'}</h4>
                   <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-slate-600">
                     {domain.topics.map((topic) => (
                       <li key={topic.en}>• {topic[language]}</li>

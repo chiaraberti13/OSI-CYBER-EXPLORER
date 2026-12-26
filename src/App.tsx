@@ -45,10 +45,18 @@ export default function App() {
   }, [activeView, language]);
 
   const [showOnboarding, setShowOnboarding] = useState(() => {
-    try { return !localStorage.getItem('osi-onboarded'); } catch { return false; }
+    try {
+      return !localStorage.getItem('osi-onboarded');
+    } catch {
+      return false;
+    }
   });
   const dismissOnboarding = () => {
-    try { localStorage.setItem('osi-onboarded', '1'); } catch { /* ignore */ }
+    try {
+      localStorage.setItem('osi-onboarded', '1');
+    } catch {
+      /* ignore */
+    }
     setShowOnboarding(false);
   };
 
@@ -102,7 +110,11 @@ export default function App() {
           nothing. It sits outside the lazy boundary so the theory link survives a chunk error.
         */}
         <div className="mb-4 empty:hidden">
-          {activeDefinition.group === 'labs' && activeView !== 'glossary' && <ViewLink view="practice" className="ds-btn mb-3">{language === 'it' ? 'Tutti i laboratori' : 'All labs'}</ViewLink>}
+          {activeDefinition.group === 'labs' && activeView !== 'glossary' && (
+            <ViewLink view="practice" className="ds-btn mb-3">
+              {language === 'it' ? 'Tutti i laboratori' : 'All labs'}
+            </ViewLink>
+          )}
           <LabManualLink lab={activeView} />
         </div>
         {/*
@@ -131,12 +143,28 @@ export default function App() {
 
       {/* Footer */}
       <footer className="eco-footer">
-        <p className="eco-footer-note">{language === 'it'
-          ? 'Strumento didattico · Dati sintetici · Nessuna azione reale o di rete · I progressi restano in questo browser · Non è una certificazione.'
-          : 'Educational tool · Synthetic data · No real or network actions · Progress stays in this browser · Not a certification.'}</p>
+        <p className="eco-footer-note">
+          {language === 'it'
+            ? 'Strumento didattico · Dati sintetici · Nessuna azione reale o di rete · I progressi restano in questo browser · Non è una certificazione.'
+            : 'Educational tool · Synthetic data · No real or network actions · Progress stays in this browser · Not a certification.'}
+        </p>
         <div className="eco-footer-meta">
-          <span>{language === 'it' ? 'Costruito da Chiara Berti © 2026' : 'Built by Chiara Berti © 2026'} · <a href="https://github.com/chiaraberti13/OSI-CYBER-EXPLORER" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-          <span><a href="https://github.com/chiaraberti13/OSI-CYBER-EXPLORER/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a> · {language === 'it' ? 'Progressi salvati nel browser' : 'Progress stays in this browser'}</span>
+          <span>
+            {language === 'it' ? 'Costruito da Chiara Berti © 2026' : 'Built by Chiara Berti © 2026'} ·{' '}
+            <a href="https://github.com/chiaraberti13/OSI-CYBER-EXPLORER" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+          </span>
+          <span>
+            <a
+              href="https://github.com/chiaraberti13/OSI-CYBER-EXPLORER/blob/main/PRIVACY.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Privacy
+            </a>{' '}
+            · {language === 'it' ? 'Progressi salvati nel browser' : 'Progress stays in this browser'}
+          </span>
         </div>
       </footer>
 

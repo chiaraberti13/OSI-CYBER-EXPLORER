@@ -144,10 +144,32 @@ export default function StudyManualView() {
   // links, Back/Forward and the open chapter are untouched. The linear previous/next
   // flow and overall progress stay over the full chapter set.
   const [manualQuery, setManualQuery] = useState('');
-  const normalizeSearch = (str: string) => str.toLocaleLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
-  const searchResults = manualQuery.trim() ? chapters.flatMap(c => c.topics.filter(topic =>
-    normalizeSearch([c.title[language], topic.title[language], ...topic.theory.map(p => p[language]), ...topic.objectives.map(p => p[language]), ...topic.prerequisites.map(p => p[language]), topic.example?.[language] ?? "", ...topic.commonMistakes.map(p => p[language]), ...(topic.guidedLabs ?? []).map(lab => lab.title[language]), ...(topic.references ?? []).map(ref => ref.id)].join(' ')).includes(normalizeSearch(manualQuery.trim()))
-  ).map(topic => ({ c, topic }))) : [];
+  const normalizeSearch = (str: string) =>
+    str
+      .toLocaleLowerCase()
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '');
+  const searchResults = manualQuery.trim()
+    ? chapters.flatMap((c) =>
+        c.topics
+          .filter((topic) =>
+            normalizeSearch(
+              [
+                c.title[language],
+                topic.title[language],
+                ...topic.theory.map((p) => p[language]),
+                ...topic.objectives.map((p) => p[language]),
+                ...topic.prerequisites.map((p) => p[language]),
+                topic.example?.[language] ?? '',
+                ...topic.commonMistakes.map((p) => p[language]),
+                ...(topic.guidedLabs ?? []).map((lab) => lab.title[language]),
+                ...(topic.references ?? []).map((ref) => ref.id)
+              ].join(' ')
+            ).includes(normalizeSearch(manualQuery.trim()))
+          )
+          .map((topic) => ({ c, topic }))
+      )
+    : [];
   const [trackFilter, setTrackFilter] = useState<ManualCertificationTrack | 'all'>('all');
   // The index is grouped by the two study routes (Percorso CCNA, eJPT); the filter narrows
   // to one route. Grouping and filtering share the same binary model, so there is no third
@@ -528,7 +550,19 @@ export default function StudyManualView() {
         </div>
       </header>
 
-      <div className="eco-stats mb-6">{[[stats.chapters,t.chapters],[stats.topics,t.topics],[stats.guidedLabs,t.guidedLabs],[overallCompletion.completed,t.chapterProgress]].map(([n,label])=><div className="eco-stat" key={label}><strong>{n}</strong><span>{label}</span></div>)}</div>
+      <div className="eco-stats mb-6">
+        {[
+          [stats.chapters, t.chapters],
+          [stats.topics, t.topics],
+          [stats.guidedLabs, t.guidedLabs],
+          [overallCompletion.completed, t.chapterProgress]
+        ].map(([n, label]) => (
+          <div className="eco-stat" key={label}>
+            <strong>{n}</strong>
+            <span>{label}</span>
+          </div>
+        ))}
+      </div>
       {activeChapterId ? (
         <div className="min-w-0">
           {/* The reader is full width — no chapter tree. The card index (the default
@@ -656,7 +690,8 @@ export default function StudyManualView() {
             {/* Keep the desktop topic navigation before the article in DOM/focus order.
             Explicit grid coordinates retain the visual content-left/rail-right layout. */}
             {chapter.topics.length > 1 ? (
-              <details className="eco-controls hidden lg:block"><summary>{t.onThisPage}</summary>
+              <details className="eco-controls hidden lg:block">
+                <summary>{t.onThisPage}</summary>
                 <nav aria-label={t.onThisPage} className="mt-3">
                   <p className="flex items-center gap-1.5 eyebrow text-slate-400">
                     <ListChecks aria-hidden="true" className="h-3.5 w-3.5" />
@@ -957,9 +992,33 @@ export default function StudyManualView() {
       ) : (
         <div className="min-w-0">
           <section className="space-y-2 mb-6">
-            <label className="font-semibold" htmlFor="manual-content-search">{language === 'it' ? 'Cerca nel manuale completo' : 'Search the complete manual'}</label>
-            <input id="manual-content-search" type="search" className="ds-input w-full" value={manualQuery} onChange={event => setManualQuery(event.target.value)} />
-            {manualQuery.trim() && <><p role="status">{searchResults.length} {language === 'it' ? 'argomenti trovati' : 'topics found'}</p><ul className="osi-search-results">{searchResults.map(({c,topic}) => <li key={c.id + topic.id}><a className="osi-catalog-card" href={manualTopicHash(c.id,topic.id)}><strong>{topic.title[language]}</strong><span>{c.title[language]}</span></a></li>)}</ul></>}
+            <label className="font-semibold" htmlFor="manual-content-search">
+              {language === 'it' ? 'Cerca nel manuale completo' : 'Search the complete manual'}
+            </label>
+            <input
+              id="manual-content-search"
+              type="search"
+              className="ds-input w-full"
+              value={manualQuery}
+              onChange={(event) => setManualQuery(event.target.value)}
+            />
+            {manualQuery.trim() && (
+              <>
+                <p role="status">
+                  {searchResults.length} {language === 'it' ? 'argomenti trovati' : 'topics found'}
+                </p>
+                <ul className="osi-search-results">
+                  {searchResults.map(({ c, topic }) => (
+                    <li key={c.id + topic.id}>
+                      <a className="osi-catalog-card" href={manualTopicHash(c.id, topic.id)}>
+                        <strong>{topic.title[language]}</strong>
+                        <span>{c.title[language]}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </section>
           {chapters.length > 1 ? (
             <div className="mb-6">

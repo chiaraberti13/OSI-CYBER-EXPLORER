@@ -106,8 +106,12 @@ describe('ViewLink', () => {
       [
         ...Object.values(DOMAIN_LAB_VIEWS).map((view) => `#/${view}`),
         '#/coverage',
-        '#/manual', '#/practice', // dashboard CTAs (the learning-flow panel has no per-step link, matching the shared document's two-button layout)
-        '#/manual', '#/practice', '#/assessment', '#/glossary',
+        '#/manual',
+        '#/practice', // dashboard CTAs (the learning-flow panel has no per-step link, matching the shared document's two-button layout)
+        '#/manual',
+        '#/practice',
+        '#/assessment',
+        '#/glossary',
         '#/manual',
         '#/manual',
         '#/osi',

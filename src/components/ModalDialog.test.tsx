@@ -174,8 +174,9 @@ describe('Glossary', () => {
     useStore.setState({ language: 'it' });
     render(<GlossaryModal inline />);
     expect(screen.queryByRole('dialog')).toBeNull();
-    const region=screen.getByRole('region', { name: 'Glossario' });
+    const region = screen.getByRole('region', { name: 'Glossario' });
     expect(region.querySelectorAll('.eco-card')).toHaveLength(GLOSSARY_TERMS.length);
-    for (const term of GLOSSARY_TERMS) expect(document.getElementById(term.term)?.textContent).toContain(term.definition.it);
+    for (const term of GLOSSARY_TERMS)
+      expect(document.getElementById(term.term)?.textContent).toContain(term.definition.it);
   });
 });

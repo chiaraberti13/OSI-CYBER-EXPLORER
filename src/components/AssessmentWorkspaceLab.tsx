@@ -179,11 +179,31 @@ export default function AssessmentWorkspaceLab() {
       </header>
 
       <div className="eco-stats">
-        <div className="eco-stat"><strong>{completedPhases.length}/{ASSESSMENT_PHASES.length}</strong><span>{copy.stageCount}</span></div>
-        <div className="eco-stat"><strong>{evidence.length}</strong><span>{copy.evidenceCount}</span></div>
+        <div className="eco-stat">
+          <strong>
+            {completedPhases.length}/{ASSESSMENT_PHASES.length}
+          </strong>
+          <span>{copy.stageCount}</span>
+        </div>
+        <div className="eco-stat">
+          <strong>{evidence.length}</strong>
+          <span>{copy.evidenceCount}</span>
+        </div>
       </div>
       <nav className="eco-question-nav" aria-label={language === 'it' ? 'Fasi di lavoro' : 'Work phases'}>
-        <div className="eco-actions">{ASSESSMENT_PHASES.map((phase,i) => <button key={phase.id} type="button" className="ds-btn" onClick={() => document.getElementById('eco-phase-'+phase.id)?.scrollIntoView?.({block:'start'})}>{i+1} · {phase.title[language]}{completedPhases.includes(phase.id) ? ' ✓' : ''}</button>)}</div>
+        <div className="eco-actions">
+          {ASSESSMENT_PHASES.map((phase, i) => (
+            <button
+              key={phase.id}
+              type="button"
+              className="ds-btn"
+              onClick={() => document.getElementById('eco-phase-' + phase.id)?.scrollIntoView?.({ block: 'start' })}
+            >
+              {i + 1} · {phase.title[language]}
+              {completedPhases.includes(phase.id) ? ' ✓' : ''}
+            </button>
+          ))}
+        </div>
       </nav>
       <section aria-label={copy.title} className="grid gap-4">
         {ASSESSMENT_PHASES.map((phase, index) => {
@@ -191,7 +211,11 @@ export default function AssessmentWorkspaceLab() {
           const unlocked = scopeConfirmed && (index === 0 || completedPhases.includes(ASSESSMENT_PHASES[index - 1].id));
           const entries = evidence.filter((item) => item.phase === phase.id);
           return (
-            <article key={phase.id} id={'eco-phase-'+phase.id} className="eco-question-card rounded-xl border border-slate-200 bg-white p-4 md:p-5">
+            <article
+              key={phase.id}
+              id={'eco-phase-' + phase.id}
+              className="eco-question-card rounded-xl border border-slate-200 bg-white p-4 md:p-5"
+            >
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="flex min-w-0 items-start gap-3">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-semibold text-slate-800">

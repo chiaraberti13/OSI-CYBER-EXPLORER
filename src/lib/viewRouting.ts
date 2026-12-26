@@ -15,7 +15,7 @@ export function viewHash(view: AppView): string {
 
 /** Match exact registered routes only; URL input never becomes a module path. */
 export function resolveViewHash(hash: string): AppView {
-  return hash === '' || hash === '#/' ? 'curriculum' : VIEW_BY_HASH.get(hash) ?? DEFAULT_VIEW;
+  return hash === '' || hash === '#/' ? 'curriculum' : (VIEW_BY_HASH.get(hash) ?? DEFAULT_VIEW);
 }
 
 /** Canonical deep link to a single manual chapter (EDU-STRUCT-04). */

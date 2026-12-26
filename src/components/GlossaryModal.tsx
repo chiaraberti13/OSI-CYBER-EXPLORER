@@ -12,14 +12,46 @@ import SearchHighlight from './SearchHighlight';
 // and its definition. Buckets follow the CCNA 200-301 / eJPT areas; the first
 // matching bucket wins, and anything unmatched falls into "Altro / Other".
 const OSI_AREA_BUCKETS: { it: string; en: string; test: RegExp }[] = [
-  { it: 'Switching e VLAN', en: 'Switching & VLANs', test: /\b(vlan|trunk|stp|spanning[- ]tree|mac(?:[- ]address| table)?|access port|802\.1q|switchport|cam table|etherchannel|native vlan)\b/i },
-  { it: 'Instradamento', en: 'Routing', test: /\b(routing|route|ospf|eigrp|bgp|rip|administrative distance|gateway|next[- ]hop|autonomous system|default route|static route)\b/i },
-  { it: 'Indirizzamento IP', en: 'IP addressing', test: /\b(subnet|cidr|nat|pat|dhcp|ipv6|ipv4|ip address|indirizz|netmask|broadcast|wildcard|supernet)\b/i },
-  { it: 'Sicurezza', en: 'Security', test: /\b(tls|ssl|encrypt|cifrat|certificat|firewall|vpn|acl|aaa|authenticat|autentic|attack|attacc|exploit|malware|phishing|hashing|\bids\b|\bips\b|security|sicurezza|802\.1x|pnac|radius|tacacs)\b/i },
-  { it: 'Wireless', en: 'Wireless', test: /\b(wireless|wi[- ]?fi|access point|\bap\b|ssid|wpa|802\.11|roaming|wlan)\b/i },
-  { it: 'Servizi e applicazioni', en: 'Services & applications', test: /\b(dns|https?|ftp|smtp|snmp|ntp|tftp|syslog|telnet|ssh|voip)\b/i },
-  { it: 'Trasporto', en: 'Transport', test: /\b(tcp|udp|port|porta|handshake|three[- ]way|sequence number|acknowledg|window size|socket)\b/i },
-  { it: 'Livelli OSI e PDU', en: 'OSI layers & PDUs', test: /\b(layer|livello|pdu|frame|packet|segment|datagram|encapsulat|incapsul|osi model|modello osi|header|bit)\b/i },
+  {
+    it: 'Switching e VLAN',
+    en: 'Switching & VLANs',
+    test: /\b(vlan|trunk|stp|spanning[- ]tree|mac(?:[- ]address| table)?|access port|802\.1q|switchport|cam table|etherchannel|native vlan)\b/i
+  },
+  {
+    it: 'Instradamento',
+    en: 'Routing',
+    test: /\b(routing|route|ospf|eigrp|bgp|rip|administrative distance|gateway|next[- ]hop|autonomous system|default route|static route)\b/i
+  },
+  {
+    it: 'Indirizzamento IP',
+    en: 'IP addressing',
+    test: /\b(subnet|cidr|nat|pat|dhcp|ipv6|ipv4|ip address|indirizz|netmask|broadcast|wildcard|supernet)\b/i
+  },
+  {
+    it: 'Sicurezza',
+    en: 'Security',
+    test: /\b(tls|ssl|encrypt|cifrat|certificat|firewall|vpn|acl|aaa|authenticat|autentic|attack|attacc|exploit|malware|phishing|hashing|\bids\b|\bips\b|security|sicurezza|802\.1x|pnac|radius|tacacs)\b/i
+  },
+  {
+    it: 'Wireless',
+    en: 'Wireless',
+    test: /\b(wireless|wi[- ]?fi|access point|\bap\b|ssid|wpa|802\.11|roaming|wlan)\b/i
+  },
+  {
+    it: 'Servizi e applicazioni',
+    en: 'Services & applications',
+    test: /\b(dns|https?|ftp|smtp|snmp|ntp|tftp|syslog|telnet|ssh|voip)\b/i
+  },
+  {
+    it: 'Trasporto',
+    en: 'Transport',
+    test: /\b(tcp|udp|port|porta|handshake|three[- ]way|sequence number|acknowledg|window size|socket)\b/i
+  },
+  {
+    it: 'Livelli OSI e PDU',
+    en: 'OSI layers & PDUs',
+    test: /\b(layer|livello|pdu|frame|packet|segment|datagram|encapsulat|incapsul|osi model|modello osi|header|bit)\b/i
+  }
 ];
 function osiArea(term: string, defEn: string, lang: 'it' | 'en'): string {
   const hay = (term + ' ' + defEn).toLowerCase();
@@ -116,7 +148,29 @@ export default function GlossaryModal({
     );
   };
 
-  if (inline) return <EcosystemGlossary lang={language} project="osi" description={language==='en'?'Network and security concepts, CCNA 200-301 and eJPT.':'Concetti di rete e sicurezza, CCNA 200-301 ed eJPT.'} entries={GLOSSARY_TERMS.map(e=>({id:e.term,term:e.term,definition:e.definition[language],area:osiArea(e.term,e.definition.en,language),expansion:sourceExpansion(e.term)??(/^[A-Z][A-Z0-9-]{1,14}$/.test(e.term)?e.definition.en.match(/^([A-Z][A-Za-z0-9 ,&-]{3,80}?) (?:-|—|–) /)?.[1]:undefined)}))}/>;
+  if (inline)
+    return (
+      <EcosystemGlossary
+        lang={language}
+        project="osi"
+        description={
+          language === 'en'
+            ? 'Network and security concepts, CCNA 200-301 and eJPT.'
+            : 'Concetti di rete e sicurezza, CCNA 200-301 ed eJPT.'
+        }
+        entries={GLOSSARY_TERMS.map((e) => ({
+          id: e.term,
+          term: e.term,
+          definition: e.definition[language],
+          area: osiArea(e.term, e.definition.en, language),
+          expansion:
+            sourceExpansion(e.term) ??
+            (/^[A-Z][A-Z0-9-]{1,14}$/.test(e.term)
+              ? e.definition.en.match(/^([A-Z][A-Za-z0-9 ,&-]{3,80}?) (?:-|—|–) /)?.[1]
+              : undefined)
+        }))}
+      />
+    );
   return renderWrapper(
     <>
       {/* Header */}
@@ -139,7 +193,10 @@ export default function GlossaryModal({
             >
               {language === 'en' ? 'Network Glossary' : 'Glossario di Rete'}
             </Title>
-            <p id={descriptionId} className={inline ? 'mt-1 text-base text-slate-600' : 'text-sm font-medium text-slate-500'}>
+            <p
+              id={descriptionId}
+              className={inline ? 'mt-1 text-base text-slate-600' : 'text-sm font-medium text-slate-500'}
+            >
               {language === 'en' ? 'Key concepts of the OSI world' : 'Concetti chiave del mondo OSI'}
             </p>
           </div>

@@ -22,17 +22,11 @@ export function EcosystemFlow({
   const step = steps[active]!;
   useEffect(() => {
     if (!playing) return;
-    const id = window.setInterval(
-      () => setActive((a) => (a + 1) % steps.length),
-      2600
-    );
+    const id = window.setInterval(() => setActive((a) => (a + 1) % steps.length), 2600);
     return () => window.clearInterval(id);
   }, [playing, steps.length]);
   return (
-    <section
-      className="eco-flow"
-      aria-label={lang === 'it' ? 'Flusso di apprendimento' : 'Learning flow'}
-    >
+    <section className="eco-flow" aria-label={lang === 'it' ? 'Flusso di apprendimento' : 'Learning flow'}>
       <div className="eco-flow-top">
         <span>{lang === 'it' ? 'Flusso di apprendimento' : 'Learning flow'}</span>
         <span className="eco-flow-status">
@@ -64,12 +58,7 @@ export function EcosystemFlow({
         <span style={{ width: ((active + 1) / steps.length) * 100 + '%' }} />
       </div>
       <div className="eco-flow-bottom">
-        <button
-          type="button"
-          className="ds-btn"
-          aria-pressed={playing}
-          onClick={() => setPlaying((p) => !p)}
-        >
+        <button type="button" className="ds-btn" aria-pressed={playing} onClick={() => setPlaying((p) => !p)}>
           {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
           {playing ? (lang === 'it' ? 'Pausa' : 'Pause') : lang === 'it' ? 'Riproduci' : 'Play'}
         </button>

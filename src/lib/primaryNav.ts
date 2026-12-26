@@ -25,10 +25,24 @@ export interface PrimaryItem {
 }
 
 export const PRIMARY: PrimaryItem[] = [
-  { view: 'curriculum', it: 'Dashboard', en: 'Dashboard', shortIt: 'Dashboard', shortEn: 'Dashboard', icon: LayoutGrid },
+  {
+    view: 'curriculum',
+    it: 'Dashboard',
+    en: 'Dashboard',
+    shortIt: 'Dashboard',
+    shortEn: 'Dashboard',
+    icon: LayoutGrid
+  },
   { view: 'manual', it: 'Manuale', en: 'Manual', shortIt: 'Manuale', shortEn: 'Manual', icon: BookOpen },
   { view: 'practice', it: 'Pratica', en: 'Practice', shortIt: 'Pratica', shortEn: 'Practice', icon: FlaskConical },
-  { view: 'assessment', it: 'Verifica', en: 'Assessment', shortIt: 'Verifica', shortEn: 'Assessment', icon: ClipboardCheck },
+  {
+    view: 'assessment',
+    it: 'Verifica',
+    en: 'Assessment',
+    shortIt: 'Verifica',
+    shortEn: 'Assessment',
+    icon: ClipboardCheck
+  },
   { view: 'glossary', it: 'Glossario', en: 'Glossary', shortIt: 'Glossario', shortEn: 'Glossary', icon: Library }
 ];
 

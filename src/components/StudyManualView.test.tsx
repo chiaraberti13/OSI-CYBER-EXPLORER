@@ -285,7 +285,9 @@ describe('StudyManualView reader (EDU-01)', () => {
 
   it('reveals the commented solution when the disclosure is opened', () => {
     const { container } = renderReader();
-    const details = [...container.querySelectorAll('details')].find(el=>el.textContent?.includes('Soluzione commentata'));
+    const details = [...container.querySelectorAll('details')].find((el) =>
+      el.textContent?.includes('Soluzione commentata')
+    );
     expect(details).not.toBeNull();
     expect((details as HTMLDetailsElement).open).toBe(false);
     const solutionHeading = within(details as HTMLElement).getByText('Soluzione commentata');

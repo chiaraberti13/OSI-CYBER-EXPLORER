@@ -48,7 +48,7 @@ describe('Topbar primary navigation', () => {
   it('renders every destination in English when the language changes', () => {
     useStore.setState({ language: 'en' });
     render(<Topbar />);
-    for (const name of ['Dashboard','Manual','Practice','Assessment','Glossary']) {
+    for (const name of ['Dashboard', 'Manual', 'Practice', 'Assessment', 'Glossary']) {
       expect(screen.getByRole('link', { name })).toBeTruthy();
     }
   });

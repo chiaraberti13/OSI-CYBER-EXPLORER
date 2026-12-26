@@ -17,3 +17,9 @@ docs/DESIGN_SYSTEM.md
 AGENTS.md
 CLAUDE.md
 docs/COMPETENZE.md
+
+# Hand-curated prose (roadmap, audits, docs) — Prettier must not fight the authors
+*.md
+# Shared, byte-identical layout artifacts (formatted canonically, checksummed)
+src/ecosystem-layout.css
+src/studio.css
