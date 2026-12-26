@@ -231,7 +231,7 @@ export default function AssessmentWorkspaceLab() {
                   </div>
                 </div>
                 {phase.id === 'os-hypothesis' && unlocked && !complete ? (
-                  <label className="min-w-52 text-xs font-semibold text-slate-700">
+                  <label className="min-w-52 text-sm font-semibold text-slate-700">
                     {copy.osChoice}
                     <select
                       value={hypothesis}
@@ -286,7 +286,7 @@ export default function AssessmentWorkspaceLab() {
                         </span>
                       </div>
                       <p className="mt-2 text-sm leading-relaxed text-slate-800">{item.statement[language]}</p>
-                      <dl className="mt-3 grid gap-x-4 gap-y-1 text-xs sm:grid-cols-2">
+                      <dl className="mt-3 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2">
                         <div className="min-w-0">
                           <dt className="font-semibold text-slate-600">{copy.source}</dt>
                           <dd className="break-all font-mono text-slate-800">{item.source}</dd>
@@ -328,7 +328,7 @@ export default function AssessmentWorkspaceLab() {
                               </span>
                             </div>
                             <p className="mt-2 text-sm leading-relaxed text-slate-700">{finding.rationale[language]}</p>
-                            <dl className="mt-3 grid grid-cols-3 gap-2 text-xs">
+                            <dl className="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-3">
                               <Metric label={copy.exposure} value={finding.exposure} />
                               <Metric label={copy.impact} value={finding.impact} />
                               <Metric label={copy.confidence} value={finding.confidence} />
