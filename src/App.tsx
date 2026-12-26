@@ -130,9 +130,14 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="mx-4 flex max-w-[77rem] flex-col items-center justify-between gap-2 border-t border-slate-200/60 py-8 text-xs text-slate-400 sm:flex-row md:mx-6 xl:mx-auto">
-        <span className="font-mono font-medium tracking-tight text-slate-500">osi·cyber·explorer</span>
-        <span>{copy.footer}</span>
+      <footer className="eco-footer">
+        <p className="eco-footer-note">{language === 'it'
+          ? 'Strumento didattico · Dati sintetici · Nessuna azione reale o di rete · I progressi restano in questo browser · Non è una certificazione.'
+          : 'Educational tool · Synthetic data · No real or network actions · Progress stays in this browser · Not a certification.'}</p>
+        <div className="eco-footer-meta">
+          <span>{language === 'it' ? 'Costruito da Chiara Berti © 2026 · ' : 'Built by Chiara Berti © 2026 · '}<a href="https://github.com/chiaraberti13/OSI-CYBER-EXPLORER" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+          <span>{language === 'it' ? 'Licenza GPL-3.0' : 'GPL-3.0 license'} · <a href="https://github.com/chiaraberti13/OSI-CYBER-EXPLORER/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a></span>
+        </div>
       </footer>
 
       {/* Global Modals */}
