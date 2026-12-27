@@ -25,7 +25,7 @@ describe('UX-04 glossary search accessibility', () => {
   it('names the search field beyond its placeholder and describes it with the live count', () => {
     render(<GlossaryModal inline />);
 
-    const input = screen.getByRole('textbox', { name: 'Cerca termini o definizioni del glossario' });
+    const input = screen.getByRole('textbox', { name: 'Cerca un termine' });
     const status = screen.getByRole('status');
     // The input is described by the live region, so the count is part of its a11y name/description.
     expect(input.getAttribute('aria-describedby')).toBe(status.id);
@@ -36,7 +36,7 @@ describe('UX-04 glossary search accessibility', () => {
     const user = userEvent.setup();
     render(<GlossaryModal inline />);
 
-    const input = screen.getByRole('textbox', { name: 'Cerca termini o definizioni del glossario' });
+    const input = screen.getByRole('textbox', { name: 'Cerca un termine' });
     const status = screen.getByRole('status');
     const before = Number(status.textContent!.match(/(\d+)/)![1]);
 
@@ -51,7 +51,7 @@ describe('UX-04 glossary search accessibility', () => {
     const user = userEvent.setup();
     render(<GlossaryModal inline />);
 
-    const input = screen.getByRole('textbox', { name: 'Cerca termini o definizioni del glossario' });
+    const input = screen.getByRole('textbox', { name: 'Cerca un termine' });
     await user.type(input, 'zzzznotathing');
 
     expect(screen.getByRole('status').textContent).toBe('Nessun termine trovato.');
@@ -63,7 +63,7 @@ describe('UX-04 glossary search accessibility', () => {
     const user = userEvent.setup();
     render(<GlossaryModal inline />);
 
-    const input = screen.getByRole('textbox', { name: 'Cerca termini o definizioni del glossario' });
+    const input = screen.getByRole('textbox', { name: 'Cerca un termine' });
     // No reset until there is something to clear.
     expect(screen.queryByRole('button', { name: 'Cancella la ricerca' })).toBeNull();
 
@@ -78,7 +78,7 @@ describe('UX-04 glossary search accessibility', () => {
   it('localises the accessible name to English', () => {
     useStore.setState({ language: 'en' });
     render(<GlossaryModal inline />);
-    const input = screen.getByRole('textbox', { name: 'Search glossary terms or definitions' });
+    const input = screen.getByRole('textbox', { name: 'Search a term' });
     expect(input).toBeTruthy();
     expect(screen.getByRole('status').textContent).toMatch(/\d+ of \d+ terms?/);
   });
@@ -87,7 +87,7 @@ describe('UX-04 glossary search accessibility', () => {
     const user = userEvent.setup();
     render(<GlossaryModal inline />);
 
-    const input = screen.getByRole('textbox', { name: 'Cerca termini o definizioni del glossario' });
+    const input = screen.getByRole('textbox', { name: 'Cerca un termine' });
     expect(screen.queryByRole('button', { name: 'Azzera filtri' })).toBeNull();
 
     await user.type(input, 'ipsec');
