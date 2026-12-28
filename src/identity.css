@@ -204,13 +204,13 @@
 .osi-catalog-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 0.8rem;
+  gap: 1rem;
 }
 .osi-kpis > div,
 .osi-catalog-card {
   border: 1px solid var(--ds-stroke);
   border-radius: var(--ds-radius-card);
-  padding: 1rem;
+  padding: 1.25rem;
   background: var(--ds-surface);
   display: flex;
   flex-direction: column;
@@ -220,7 +220,7 @@
   min-width: 0;
 }
 .osi-kpis strong {
-  font-size: 1.75rem;
+  font-size: clamp(1.6rem, 2.5vw, 1.95rem);
   font-variant-numeric: tabular-nums;
   color: var(--ds-accent);
 }
