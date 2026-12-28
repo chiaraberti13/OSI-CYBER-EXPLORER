@@ -169,7 +169,7 @@ export default function CurriculumView() {
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div className="max-w-2xl space-y-2">
             <p className="eyebrow">{language === 'it' ? 'Percorso consigliato' : 'Recommended path'}</p>
-            <h2 id="start-path-title" className="text-lg font-semibold text-slate-900">
+            <h2 id="start-path-title" className="eco-subhead">
               {language === 'it' ? 'Da dove iniziare' : 'Where to start'}
             </h2>
             <p className="text-sm leading-relaxed text-slate-700">
@@ -246,7 +246,7 @@ export default function CurriculumView() {
       <section aria-labelledby="blueprint-coverage-title" className="space-y-4">
         <div className="flex items-center gap-2">
           <ListChecks className="h-5 w-5 text-indigo-600" />
-          <h2 id="blueprint-coverage-title" className="text-lg font-semibold text-slate-900">
+          <h2 id="blueprint-coverage-title" className="eco-subhead">
             {language === 'it' ? 'Copertura del blueprint' : 'Blueprint coverage'}
           </h2>
         </div>
@@ -419,7 +419,7 @@ export default function CurriculumView() {
       <section aria-labelledby="ccna-domains-title" className="space-y-4">
         <div className="flex items-center gap-2">
           <Network className="h-5 w-5 text-indigo-600" />
-          <h2 id="ccna-domains-title" className="text-lg font-semibold text-slate-900">
+          <h2 id="ccna-domains-title" className="eco-subhead">
             {language === 'it' ? 'Domini CCNA e sicurezza correlata' : 'CCNA domains and related security'}
           </h2>
         </div>
@@ -590,7 +590,7 @@ export default function CurriculumView() {
       <section aria-labelledby="attack-taxonomy-title" className="space-y-4">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-5 w-5 text-emerald-600" />
-          <h2 id="attack-taxonomy-title" className="text-lg font-semibold text-slate-900">
+          <h2 id="attack-taxonomy-title" className="eco-subhead">
             {language === 'it' ? 'Tassonomia Attacco & Difesa' : 'Attack & Defense taxonomy'}
           </h2>
         </div>
