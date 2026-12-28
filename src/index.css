@@ -617,3 +617,16 @@ input:focus-visible,
     scroll-behavior: auto !important;
   }
 }
+
+/* Manual page head: align title + eyebrow to the ecosystem inner-page scale (eco-manual/assessment heads) */
+[data-manual-root] .ds-page-head h1 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 750;
+}
+[data-manual-root] .ds-page-head .ds-eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ds-accent);
+}
