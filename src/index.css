@@ -455,11 +455,20 @@ body {
    the hierarchy and matches SOC, HEXSMITH, CRACKLAB and BITERADAR. */
 .eyebrow {
   font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: none;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--ds-accent);
+}
+/* Canonical ecosystem eyebrow on the dashboard hero (CrackLab scale: 12px / 800 /
+   uppercase). Scoped to the dashboard so other .ds-eyebrow page heads are untouched. */
+.eco-dashboard-hero .ds-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 /* UX-23: long-form manual copy follows a deliberate reading rhythm rather than
