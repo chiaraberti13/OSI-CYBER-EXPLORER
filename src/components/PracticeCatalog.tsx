@@ -78,7 +78,7 @@ export default function PracticeCatalog() {
         if (!entries.length) return null;
         return (
           <section key={c.id} className="space-y-3">
-            <h2 className="ds-h2">
+            <h2 className="ds-h2 eco-subhead">
               {c[language]} · {entries.length}
             </h2>
             <div className="eco-grid osi-catalog-grid">

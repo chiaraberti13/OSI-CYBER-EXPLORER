@@ -226,7 +226,7 @@ export default function AssessmentWorkspaceLab() {
                     )}
                   </span>
                   <div className="min-w-0">
-                    <h2 className="font-semibold text-slate-900">{phase.title[language]}</h2>
+                    <h2 className="eco-subhead font-semibold text-slate-900">{phase.title[language]}</h2>
                     <p className="mt-1 text-sm leading-relaxed text-slate-600">{phase.objective[language]}</p>
                   </div>
                 </div>
