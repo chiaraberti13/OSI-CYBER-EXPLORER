@@ -502,7 +502,7 @@ export default function StudyManualView() {
   );
 
   return (
-    <div data-manual-root className="mx-auto max-w-7xl">
+    <div data-manual-root className={`mx-auto ${activeChapterId ? 'max-w-[96rem]' : 'max-w-7xl'}`}>
       <header className="ds-page-head osi-page-head">
         <p className="ds-eyebrow">OSI Cyber Explorer</p>
         <h1 id={headingId}>{t.heading}</h1>
@@ -686,17 +686,60 @@ export default function StudyManualView() {
             </nav>
           </div>
 
-          {/* The reader is a two-column grid from xl up: a reading pane capped at the
-          reading measure plus an always-visible "on this page" rail that fills what
-          used to be an empty right gutter, so a long chapter's topics stay one click
-          away while scrolling. Below xl the rail stacks above the article (and the
-          sticky toolbar's per-topic select covers navigation on phones). */}
-          <div className="space-y-5 xl:grid xl:grid-cols-[minmax(0,var(--manual-column-measure))_minmax(14rem,1fr)] xl:items-start xl:gap-8 xl:space-y-0">
+          {/* The reader adapts to width (PROMPT-CLAUDE-MANUALI §2): from xl up a reading
+          pane (capped at the reading measure) plus an always-visible "on this page" rail
+          in the former empty right gutter; from 2xl up a third column is added on the LEFT
+          — the general chapter index — so cross-chapter jumps stay one click away without
+          leaving the reader. Below xl everything stacks (the sticky toolbar's chapter and
+          per-topic selects cover navigation on phones). */}
+          <div className="space-y-5 xl:grid xl:grid-cols-[minmax(0,var(--manual-column-measure))_minmax(14rem,1fr)] xl:items-start xl:gap-8 xl:space-y-0 2xl:grid-cols-[16rem_minmax(0,var(--manual-column-measure))_minmax(14rem,1fr)]">
+            {/* General chapter index (left column, 2xl only). Hidden below 2xl, where the
+            sticky toolbar's chapter select and the landing catalog already cover it. */}
+            {/* Plain wrapper owns visibility + grid placement so Tailwind's `hidden`
+            is not overridden by `.eco-controls { display: grid }`; the inner nav keeps
+            the panel styling. Shown only from 2xl up. */}
+            <div className="hidden 2xl:col-start-1 2xl:row-start-1 2xl:block 2xl:max-h-[calc(100vh-8rem)] 2xl:self-start 2xl:overflow-auto 2xl:sticky 2xl:top-28">
+              <nav aria-label={t.chapterNav} className="eco-controls">
+                <p className="flex items-center gap-1.5 eyebrow text-slate-400">
+                  <Route aria-hidden="true" className="h-3.5 w-3.5" />
+                  {t.chapterNav}
+                </p>
+                <div className="mt-2 space-y-3">
+                  {chapterGroups.map((group) => (
+                    <div key={`idx-${group.key}`}>
+                      <p className="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                        {group.title[language]}
+                      </p>
+                      <ol className="mt-1 space-y-0.5 border-l border-slate-200">
+                        {group.chapters.map((entry) => {
+                          const isCurrent = entry.id === chapter.id;
+                          return (
+                            <li key={`idx-${entry.id}`}>
+                              <button
+                                type="button"
+                                onClick={() => selectChapter(entry.id)}
+                                aria-current={isCurrent ? 'location' : undefined}
+                                className="ds-btn ds-btn--sm block w-full text-left"
+                              >
+                                {completedChapterIds.includes(entry.id) ? '✓ ' : ''}
+                                {entry.order}. {entry.title[language]}
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ol>
+                    </div>
+                  ))}
+                </div>
+              </nav>
+            </div>
             {/* Keep the desktop topic navigation before the article in DOM/focus order.
-            Explicit grid coordinates retain the visual content-left/rail-right layout. */}
+            Explicit grid coordinates retain the visual content-left/rail-right layout.
+            Visibility + placement live on this plain wrapper (not on `.eco-controls`,
+            whose `display:grid` would defeat `hidden`). */}
             {chapter.topics.length > 1 ? (
-              <div className="eco-controls hidden lg:block xl:col-start-2 xl:row-start-1 xl:sticky xl:top-28 xl:self-start xl:max-h-[calc(100vh-8rem)] xl:overflow-auto">
-                <nav aria-label={t.onThisPage}>
+              <div className="hidden lg:block xl:col-start-2 xl:row-start-1 2xl:col-start-3 xl:sticky xl:top-28 xl:self-start xl:max-h-[calc(100vh-8rem)] xl:overflow-auto">
+                <nav aria-label={t.onThisPage} className="eco-controls">
                   <p className="flex items-center gap-1.5 eyebrow text-slate-400">
                     <ListChecks aria-hidden="true" className="h-3.5 w-3.5" />
                     {t.onThisPage}
@@ -726,7 +769,7 @@ export default function StudyManualView() {
             <article
               aria-labelledby={chapterTitleId}
               data-testid="manual-reading-column"
-              className="manual-reading-column min-w-0 space-y-6 xl:col-start-1 xl:row-start-1"
+              className="manual-reading-column min-w-0 space-y-6 xl:col-start-1 xl:row-start-1 2xl:col-start-2"
             >
               {/* Chapter overview card: alignment, title, summary and an in-chapter table of contents. */}
               <div className="rounded-xl border border-slate-200/70 bg-white p-5 md:p-6">
