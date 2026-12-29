@@ -550,19 +550,23 @@ export default function StudyManualView() {
         </div>
       </header>
 
-      <div className="eco-stats mb-6">
-        {[
-          [stats.chapters, t.chapters],
-          [stats.topics, t.topics],
-          [stats.guidedLabs, t.guidedLabs],
-          [overallCompletion.completed, t.chapterProgress]
-        ].map(([n, label]) => (
-          <div className="eco-stat" key={label}>
-            <strong>{n}</strong>
-            <span>{label}</span>
-          </div>
-        ))}
-      </div>
+      {/* The stats band belongs to the index/landing; in the reader it is redundant
+          chrome that pushes the chapter down, so it is dropped while a chapter is open. */}
+      {activeChapterId ? null : (
+        <div className="eco-stats mb-6">
+          {[
+            [stats.chapters, t.chapters],
+            [stats.topics, t.topics],
+            [stats.guidedLabs, t.guidedLabs],
+            [overallCompletion.completed, t.chapterProgress]
+          ].map(([n, label]) => (
+            <div className="eco-stat" key={label}>
+              <strong>{n}</strong>
+              <span>{label}</span>
+            </div>
+          ))}
+        </div>
+      )}
       {activeChapterId ? (
         <div className="min-w-0">
           {/* The reader is full width — no chapter tree. The card index (the default
@@ -682,17 +686,17 @@ export default function StudyManualView() {
             </nav>
           </div>
 
-          {/* The "on this page" rail is a third column, so it only appears from xl up.
-          Between lg and xl the sidebar + reading pane already fill the width, and a
-          third 13rem column would squeeze the reading measure; there the reading pane
-          spans the full main area and the persistent topic index covers navigation. */}
-          <div className="space-y-5">
+          {/* The reader is a two-column grid from xl up: a reading pane capped at the
+          reading measure plus an always-visible "on this page" rail that fills what
+          used to be an empty right gutter, so a long chapter's topics stay one click
+          away while scrolling. Below xl the rail stacks above the article (and the
+          sticky toolbar's per-topic select covers navigation on phones). */}
+          <div className="space-y-5 xl:grid xl:grid-cols-[minmax(0,var(--manual-column-measure))_minmax(14rem,1fr)] xl:items-start xl:gap-8 xl:space-y-0">
             {/* Keep the desktop topic navigation before the article in DOM/focus order.
             Explicit grid coordinates retain the visual content-left/rail-right layout. */}
             {chapter.topics.length > 1 ? (
-              <details className="eco-controls hidden lg:block">
-                <summary>{t.onThisPage}</summary>
-                <nav aria-label={t.onThisPage} className="mt-3">
+              <div className="eco-controls hidden lg:block xl:col-start-2 xl:row-start-1 xl:sticky xl:top-28 xl:self-start xl:max-h-[calc(100vh-8rem)] xl:overflow-auto">
+                <nav aria-label={t.onThisPage}>
                   <p className="flex items-center gap-1.5 eyebrow text-slate-400">
                     <ListChecks aria-hidden="true" className="h-3.5 w-3.5" />
                     {t.onThisPage}
@@ -716,13 +720,13 @@ export default function StudyManualView() {
                     })}
                   </ol>
                 </nav>
-              </details>
+              </div>
             ) : null}
 
             <article
               aria-labelledby={chapterTitleId}
               data-testid="manual-reading-column"
-              className="manual-reading-column min-w-0 space-y-6"
+              className="manual-reading-column min-w-0 space-y-6 xl:col-start-1 xl:row-start-1"
             >
               {/* Chapter overview card: alignment, title, summary and an in-chapter table of contents. */}
               <div className="rounded-xl border border-slate-200/70 bg-white p-5 md:p-6">
@@ -1094,9 +1098,7 @@ export default function StudyManualView() {
                       {groupCompletion.completed}/{groupCompletion.total}
                     </span>
                   </div>
-                  <ul className="eco-grid">
-                    {group.chapters.map(renderChapterCard)}
-                  </ul>
+                  <ul className="eco-grid">{group.chapters.map(renderChapterCard)}</ul>
                 </section>
               );
             })}
