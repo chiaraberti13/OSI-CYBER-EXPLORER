@@ -154,8 +154,8 @@ export default function CurriculumView() {
           [
             { view: 'manual', it: 'Manuale', en: 'Manual' },
             { view: 'practice', it: 'Pratica', en: 'Practice' },
-            { view: 'glossary', it: 'Glossario', en: 'Glossary' },
-            { view: 'assessment', it: 'Verifica', en: 'Assessment' }
+            { view: 'assessment', it: 'Verifica', en: 'Assessment' },
+            { view: 'glossary', it: 'Glossario', en: 'Glossary' }
           ] as const
         ).map((item) => {
           const Icon = VIEW_REGISTRY[item.view].icon;
