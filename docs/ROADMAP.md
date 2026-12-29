@@ -175,3 +175,9 @@ Difetto rilevato dallo screenshot dell'utente sul sito live: a larghezze ampie (
 **READY_TO_CLOSE — priorità alta.** Verifica con layout comune, indice delle fasi e contatori reali; scope, evidenze, dipendenze e report originali mantenuti. Test mirati PASS (2).
 - Build Vite e typecheck PASS. Nessuna modifica agli archivi didattici, identificativi o schema dei progressi.
 - Criterio di chiusura: pubblicazione su main, deploy confermato e audit responsive visuale; quest’ultimo resta da verificare su tutte le larghezze.
+
+### DS-ALIGN-2026-12-29 — Manuale, Dashboard, Pratica
+
+**FEATURE_DONE — priorità alta.** Dipendenza: kit DS v2.1.1 e CSS canonico; mantenuti dati, percorsi CCNA/eJPT, motori dei 39 laboratori, progressi e profondità delle rotte. Dashboard: quattro porte canoniche (Manuale, Pratica, Glossario, Verifica), KPI condivisi, capitoli/argomenti completati dalla persistenza reale; CTA alla prima unità da studiare. Manuale: mantenuta architettura catalogo/lettore, ricerca e rail, resa comune la scheda di ripresa e la CTA. Pratica: contatori reali (laboratori, categorie, esercitazioni guidate, risultati), attività consigliata Pila OSI, ricerca/filtro esistenti con reset, card e accessi diretti. Test E2E aggiornati ai selettori canonici e aggiunto percorso integrato.
+
+Evidenze: 16/16 test mirati PracticeCatalog/Topbar/TopbarDrawer, typecheck, lint file modificati, build Vite e kit DS (9 file) PASS. Rendering Chromium reale: 8/8 combinazioni desktop 1440/mobile 390 × IT/EN × light/dark, quattro porte, ricerca/reset/zero risultati, apertura Pila OSI, ritorno/manuale e apertura capitolo, nessun overflow a livello documento o page error. Suite completa tentata contemporaneamente agli altri repo, interrotta per saturazione risorse: non dichiarata verde. Residuo di consolidamento: suite completa in ambiente non conteso, esecuzione E2E integrale, Firefox/WebKit e verifica Vercel.

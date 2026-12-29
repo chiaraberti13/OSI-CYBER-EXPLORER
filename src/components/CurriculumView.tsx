@@ -12,7 +12,13 @@ import {
 import { DOMAIN_CHECKLISTS } from '../content/domainChecklists';
 import { ATTACK_FAMILIES } from '../content/securityTaxonomy';
 import { VIEW_REGISTRY } from '../content/viewRegistry';
-import { chaptersByDomain, manualStats } from '../lib/studyManual';
+import {
+  chaptersByDomain,
+  manualStats,
+  orderedChapters,
+  nextChapterToStudy,
+  overallTopicCompletion
+} from '../lib/studyManual';
 import { useStore } from '../store';
 import ViewLink from './ViewLink';
 
@@ -46,6 +52,11 @@ const COVERAGE_BADGE: Record<CoverageLevel, string> = {
 
 export default function CurriculumView() {
   const language = useStore((state) => state.language);
+  const completedChapterIds = useStore((state) => state.completedChapterIds);
+  const completedTopicIds = useStore((state) => state.completedTopicIds);
+  const chapters = orderedChapters();
+  const resumeChapter = nextChapterToStudy(chapters, completedChapterIds);
+  const topicProgress = overallTopicCompletion(chapters, completedTopicIds);
   const coverageLabels =
     language === 'it'
       ? {
@@ -93,8 +104,8 @@ export default function CurriculumView() {
               : 'Each domain connects network operation, configuration, verification, observable attacks, and defenses. The platform is an exploratory lab: it does not assign scores or simulate the exam.'}
           </p>
           <div className="eco-actions">
-            <ViewLink className="ds-btn ds-btn-primary" view="manual">
-              {language === 'it' ? 'Apri manuale' : 'Open manual'}
+            <ViewLink className="ds-btn ds-btn-primary" view="manual" chapterId={resumeChapter?.id}>
+              {language === 'it' ? 'Continua manuale' : 'Continue manual'}
             </ViewLink>
             <ViewLink className="ds-btn" view="practice">
               {language === 'it' ? 'Vai alla pratica' : 'Start practice'}
@@ -125,35 +136,37 @@ export default function CurriculumView() {
         </p>
       </details>
 
-      <div className="osi-kpis">
+      <div className="eco-stats">
         {[
           [manualStats().chapters, 'Capitoli', 'Chapters'],
           [manualStats().topics, 'Argomenti', 'Topics'],
           [manualStats().guidedLabs, 'Esercitazioni guidate', 'Guided exercises'],
           [Object.values(VIEW_REGISTRY).filter((v) => v.group === 'labs').length, 'Laboratori', 'Labs']
         ].map(([value, it, en]) => (
-          <div key={it}>
+          <div className="eco-stat" key={it}>
             <strong>{value}</strong>
             <span>{language === 'it' ? it : en}</span>
           </div>
         ))}
       </div>
-      <nav className="osi-catalog-grid" aria-label={language === 'it' ? 'Scegli cosa fare' : 'Choose an activity'}>
+      <nav className="eco-dashboard-grid" aria-label={language === 'it' ? 'Scegli cosa fare' : 'Choose an activity'}>
         {(
           [
             { view: 'manual', it: 'Manuale', en: 'Manual' },
             { view: 'practice', it: 'Pratica', en: 'Practice' },
-            { view: 'assessment', it: 'Verifica', en: 'Assessment' },
-            { view: 'glossary', it: 'Glossario', en: 'Glossary' }
+            { view: 'glossary', it: 'Glossario', en: 'Glossary' },
+            { view: 'assessment', it: 'Verifica', en: 'Assessment' }
           ] as const
         ).map((item) => {
           const Icon = VIEW_REGISTRY[item.view].icon;
           return (
-            <ViewLink key={item.view} className="osi-catalog-card" view={item.view}>
-              <Icon size={24} aria-hidden="true" />
-              <strong>{item[language]}</strong>
-              <span>{language === 'it' ? VIEW_REGISTRY[item.view].hintIt : VIEW_REGISTRY[item.view].hintEn}</span>
-              <span className="flex items-center gap-1">
+            <ViewLink key={item.view} className="eco-card eco-dashboard-card" view={item.view}>
+              <span className="eco-tile">
+                <Icon aria-hidden="true" />
+              </span>
+              <h3>{item[language]}</h3>
+              <p>{language === 'it' ? VIEW_REGISTRY[item.view].hintIt : VIEW_REGISTRY[item.view].hintEn}</p>
+              <span className="eco-actions items-center">
                 {language === 'it' ? 'Apri' : 'Open'}
                 <ArrowRight size={16} aria-hidden="true" />
               </span>
@@ -162,10 +175,32 @@ export default function CurriculumView() {
         })}
       </nav>
 
-      <section
-        aria-labelledby="start-path-title"
-        className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-5 md:p-6"
-      >
+      <section className="eco-controls space-y-3" aria-labelledby="dashboard-progress">
+        <h2 className="eco-subhead" id="dashboard-progress">
+          {language === 'it' ? 'I tuoi progressi' : 'Your progress'}
+        </h2>
+        <div className="eco-stats">
+          <div className="eco-stat">
+            <strong>
+              {chapters.filter((c) => completedChapterIds.includes(c.id)).length}/{chapters.length}
+            </strong>
+            <span>{language === 'it' ? 'Capitoli completati' : 'Completed chapters'}</span>
+          </div>
+          <div className="eco-stat">
+            <strong>
+              {topicProgress.completed}/{topicProgress.total}
+            </strong>
+            <span>{language === 'it' ? 'Argomenti studiati' : 'Studied topics'}</span>
+          </div>
+        </div>
+        {resumeChapter && (
+          <ViewLink view="manual" chapterId={resumeChapter.id} className="ds-btn ds-btn-primary">
+            {language === 'it' ? 'Riprendi da' : 'Resume from'}: {resumeChapter.title[language]}
+          </ViewLink>
+        )}
+      </section>
+
+      <section aria-labelledby="start-path-title" className="eco-controls">
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div className="max-w-2xl space-y-2">
             <p className="eyebrow">{language === 'it' ? 'Percorso consigliato' : 'Recommended path'}</p>
@@ -178,10 +213,7 @@ export default function CurriculumView() {
                 : 'If you are new to the topic, follow these three steps: build the foundations, see how data moves, then try a guided lab.'}
             </p>
           </div>
-          <ViewLink
-            view="manual"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
-          >
+          <ViewLink view="manual" className="ds-btn ds-btn-primary">
             {language === 'it' ? 'Continua con il Manuale di studio' : 'Continue with the Study Manual'}
           </ViewLink>
         </div>

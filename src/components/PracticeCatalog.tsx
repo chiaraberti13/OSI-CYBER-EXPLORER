@@ -2,6 +2,7 @@ import '../ecosystem-layout.css';
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { LAB_CATEGORIES, VIEW_REGISTRY, VIEW_ORDER } from '../content/viewRegistry';
+import { manualStats } from '../lib/studyManual';
 import { useStore } from '../store';
 import ViewLink from './ViewLink';
 
@@ -44,7 +45,29 @@ export default function PracticeCatalog() {
           <strong>{LAB_CATEGORIES.length}</strong>
           <span>{tr('Categorie', 'Categories')}</span>
         </div>
+        <div className="eco-stat">
+          <strong>{manualStats().guidedLabs}</strong>
+          <span>{tr('Esercitazioni guidate', 'Guided exercises')}</span>
+        </div>
+        <div className="eco-stat">
+          <strong>{matching.length}</strong>
+          <span>{tr('Risultati visibili', 'Visible results')}</span>
+        </div>
       </div>
+      <section className="eco-controls space-y-3" aria-labelledby="practice-recommended">
+        <h2 className="eco-subhead" id="practice-recommended">
+          {tr('Attività consigliata', 'Recommended activity')}
+        </h2>
+        <p>
+          {tr(
+            'Osserva l’incapsulamento dei pacchetti prima di analizzare i protocolli.',
+            'Observe packet encapsulation before analyzing protocols.'
+          )}
+        </p>
+        <ViewLink view="osi" className="ds-btn ds-btn-primary">
+          {VIEW_REGISTRY.osi[language]} <ArrowRight size={16} aria-hidden="true" />
+        </ViewLink>
+      </section>
       <div className="eco-controls">
         <label className="w-full font-medium">
           {tr('Cerca laboratorio', 'Search labs')}
@@ -68,6 +91,16 @@ export default function PracticeCatalog() {
             </button>
           ))}
         </div>
+        <button
+          type="button"
+          className="ds-btn"
+          onClick={() => {
+            setQuery('');
+            setCategory('all');
+          }}
+        >
+          {tr('Azzera filtri', 'Reset filters')}
+        </button>
         <span role="status">
           {matching.length}/{labs.length} {tr('laboratori', 'labs')}
         </span>
@@ -81,16 +114,18 @@ export default function PracticeCatalog() {
             <h2 className="ds-h2 eco-subhead">
               {c[language]} · {entries.length}
             </h2>
-            <div className="eco-grid osi-catalog-grid">
+            <div className="eco-grid">
               {entries.map((id) => {
                 const item = VIEW_REGISTRY[id];
                 const Icon = item.icon;
                 return (
-                  <ViewLink className="eco-card osi-catalog-card" key={id} view={id}>
-                    <Icon aria-hidden="true" size={24} />
-                    <strong>{item[language]}</strong>
-                    <span>{language === 'it' ? item.hintIt : item.hintEn}</span>
-                    <span className="flex items-center gap-1">
+                  <ViewLink className="eco-card" key={id} view={id}>
+                    <span className="flex items-center gap-2">
+                      <Icon aria-hidden="true" size={20} className="shrink-0 text-[var(--ds-accent)]" />
+                      <h3>{item[language]}</h3>
+                    </span>
+                    <p>{language === 'it' ? item.hintIt : item.hintEn}</p>
+                    <span className="eco-actions items-center">
                       {tr('Apri', 'Open')}
                       <ArrowRight size={16} aria-hidden="true" />
                     </span>

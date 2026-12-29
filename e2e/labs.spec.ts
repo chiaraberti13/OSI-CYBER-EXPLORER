@@ -164,7 +164,7 @@ test.describe('interactive labs', () => {
 
     // IA-13: labs open from the "Laboratori" dropdown in the top bar (CCNA area subheading).
     await page.getByRole('link', { name: 'Pratica' }).click();
-    await page.locator('.osi-catalog-card[href="#/routing"]').click();
+    await page.locator('.eco-card[href="#/routing"]').click();
 
     await expect(page).toHaveURL(/#\/routing$/);
     await expect(page).toHaveTitle(/Connettività IP — OSI Cyber Explorer/);

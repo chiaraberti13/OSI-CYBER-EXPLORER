@@ -1083,11 +1083,7 @@ export default function StudyManualView() {
               completed and topics studied and links straight back to the chapter to resume.
               It is a navigation aid over existing progress, not a score or exam simulation. */}
           {hasAnyProgress ? (
-            <section
-              data-testid="resume-summary"
-              aria-label={t.resumeStudying}
-              className="mb-6 rounded-xl border border-indigo-100 bg-indigo-50/50 p-5"
-            >
+            <section data-testid="resume-summary" aria-label={t.resumeStudying} className="eco-controls mb-6">
               <h2 className="flex items-center gap-1.5 text-sm font-semibold text-indigo-800">
                 <History aria-hidden="true" className="h-4 w-4" />
                 {t.resumeStudying}
@@ -1108,7 +1104,7 @@ export default function StudyManualView() {
                   onClick={() => {
                     focusChapterTitleAfterChange.current = true;
                   }}
-                  className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2"
+                  className="ds-btn ds-btn-primary mt-3"
                 >
                   {t.resume}: {resumeChapter.order}. {resumeChapter.title[language]}
                   <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />

@@ -12,9 +12,14 @@ it('exposes every preexisting lab with its original stable route and filters by 
   expect(
     screen
       .getAllByRole('link')
+      .filter((a) => a.classList.contains('eco-card'))
       .map((a) => a.getAttribute('href'))
       .sort()
   ).toEqual(labs.map((id) => '#/' + id).sort());
   fireEvent.change(screen.getByRole('searchbox'), { target: { value: VIEW_REGISTRY.ports.it } });
   expect(screen.getAllByRole('link').some((a) => a.getAttribute('href') === '#/ports')).toBeTruthy();
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'unfindable-text' } });
+  expect(screen.getByText('Nessuna corrispondenza')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Azzera filtri' }));
+  expect(screen.getAllByRole('link').filter((a) => a.classList.contains('eco-card'))).toHaveLength(labs.length);
 });
