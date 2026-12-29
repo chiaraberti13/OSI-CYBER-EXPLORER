@@ -100,13 +100,15 @@ describe('ViewLink', () => {
   });
 
   it('makes every curriculum and blueprint destination a real link', () => {
+    useStore.setState({ completedChapterIds: [] });
     render(<CurriculumView />);
     const hashes = screen.getAllByRole('link').map((link) => link.getAttribute('href'));
     expect(hashes.sort()).toEqual(
       [
         ...Object.values(DOMAIN_LAB_VIEWS).map((view) => `#/${view}`),
         '#/coverage',
-        '#/manual',
+        '#/manual/osi-model',
+        '#/manual/osi-model', // new resume CTA in the progress panel
         '#/practice', // dashboard CTAs (the learning-flow panel has no per-step link, matching the shared document's two-button layout)
         '#/manual',
         '#/practice',
