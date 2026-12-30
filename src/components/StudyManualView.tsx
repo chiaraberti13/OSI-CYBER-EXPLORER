@@ -108,7 +108,7 @@ function TrackFilter({
     { id: 'ejpt', label: trackLabels.ejpt, track: 'ejpt' }
   ];
   return (
-    <div role="group" aria-label={groupLabel} data-testid="manual-track-filter" className="flex flex-wrap gap-1.5">
+    <div role="group" aria-label={groupLabel} data-testid="manual-track-filter" className="eco-pills">
       {options.map((option) => {
         const selected = value === option.id;
         const Icon = option.track ? TRACK_ICON[option.track] : undefined;
@@ -376,38 +376,40 @@ export default function StudyManualView() {
           onClick={() => {
             focusChapterTitleAfterChange.current = true;
           }}
-          className="group flex h-full min-h-11 flex-col gap-3 rounded-xl border border-slate-200/80 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          className="eco-manual-card h-full min-h-11"
         >
-          <div className="flex min-h-6 items-start justify-between gap-2">
-            {/* The chapter number lives in the title only; the tile shows completion. */}
-            {isCompleted ? (
-              <span
-                aria-hidden="true"
-                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white"
-              >
-                <Check className="h-3.5 w-3.5" />
-              </span>
-            ) : (
-              <span aria-hidden="true" />
-            )}
-            {entryDomain ? (
-              <span
-                className="inline-flex shrink-0 items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-slate-700"
-                title={`${t.examWeight}: ${entryDomain.weight}%`}
-                aria-label={`${t.examWeight}: ${entryDomain.weight}%`}
-              >
-                <Scale className="h-3.5 w-3.5" aria-hidden="true" />
-                {entryDomain.weight}%
-              </span>
-            ) : null}
-          </div>
-          <div className="min-w-0 flex-1">
-            <h3 className="text-base font-semibold leading-snug tracking-tight text-slate-900 group-hover:text-indigo-800">
+          {(isCompleted || entryDomain) && (
+            <div className="flex min-h-6 items-start justify-between gap-2">
+              {/* The chapter number lives in the title only; the tile shows completion. */}
+              {isCompleted ? (
+                <span
+                  aria-hidden="true"
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white"
+                >
+                  <Check className="h-3.5 w-3.5" />
+                </span>
+              ) : (
+                <span aria-hidden="true" />
+              )}
+              {entryDomain ? (
+                <span
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-slate-700"
+                  title={`${t.examWeight}: ${entryDomain.weight}%`}
+                  aria-label={`${t.examWeight}: ${entryDomain.weight}%`}
+                >
+                  <Scale className="h-3.5 w-3.5" aria-hidden="true" />
+                  {entryDomain.weight}%
+                </span>
+              ) : null}
+            </div>
+          )}
+          <div className="min-w-0 flex-1 space-y-2">
+            <h3>
               {entry.order}. {entry.title[language]}
             </h3>
-            <p className="mt-1.5 text-sm leading-snug text-slate-500">{entry.summary[language]}</p>
+            <p>{entry.summary[language]}</p>
           </div>
-          <div className="flex items-center gap-1.5 text-[12px] font-medium text-slate-400">
+          <div className="eco-count flex flex-wrap items-center gap-1.5">
             <BookOpen aria-hidden="true" className="h-3.5 w-3.5" />
             {entry.topics.length} {t.topics}
             {showTopicTally ? (
@@ -718,7 +720,7 @@ export default function StudyManualView() {
                                 type="button"
                                 onClick={() => selectChapter(entry.id)}
                                 aria-current={isCurrent ? 'location' : undefined}
-                                className="ds-btn ds-btn--sm block w-full text-left"
+                                className="eco-manual-jump"
                               >
                                 {completedChapterIds.includes(entry.id) ? '✓ ' : ''}
                                 {entry.order}. {entry.title[language]}
@@ -753,7 +755,7 @@ export default function StudyManualView() {
                             type="button"
                             onClick={() => jumpToTopic(topic.id)}
                             aria-current={isActive ? 'location' : undefined}
-                            className="ds-btn ds-btn--sm block text-left"
+                            className="eco-manual-jump"
                           >
                             {i + 1}. {topic.title[language]}
                           </button>
@@ -771,7 +773,7 @@ export default function StudyManualView() {
               className="manual-reading-column min-w-0 space-y-6 xl:col-start-1 xl:row-start-1 2xl:col-start-2"
             >
               {/* Chapter overview card: alignment, title, summary and an in-chapter table of contents. */}
-              <div className="rounded-xl border border-slate-200/70 bg-white p-5 md:p-6">
+              <div className="eco-manual-panel">
                 <div className="flex flex-col items-start justify-between gap-4 sm:flex-row">
                   <div className="min-w-0">
                     <span className="flex items-center gap-1.5">
@@ -853,7 +855,7 @@ export default function StudyManualView() {
                   id={`topic-${topic.id}`}
                   aria-labelledby={`topic-h-${topic.id}`}
                   data-manual-topic={topic.id}
-                  className="scroll-mt-[13.5rem] rounded-xl border border-slate-200/70 bg-white p-5 md:p-6 lg:scroll-mt-40"
+                  className="eco-manual-panel scroll-mt-[13.5rem] lg:scroll-mt-40"
                 >
                   <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between">
                     <h3 id={`topic-h-${topic.id}`} className="min-w-0 text-lg font-semibold leading-7 text-slate-900">
@@ -1037,28 +1039,44 @@ export default function StudyManualView() {
         </div>
       ) : (
         <div className="min-w-0">
-          <section className="space-y-2 mb-6">
-            <label className="font-semibold" htmlFor="manual-content-search">
-              {language === 'it' ? 'Cerca nel manuale completo' : 'Search the complete manual'}
-            </label>
-            <input
-              id="manual-content-search"
-              type="search"
-              className="ds-input w-full"
-              value={manualQuery}
-              onChange={(event) => setManualQuery(event.target.value)}
-            />
+          <section
+            className="eco-controls mb-6"
+            aria-label={language === 'it' ? 'Ricerca nel manuale' : 'Search the manual'}
+          >
+            <div className="eco-searchrow">
+              <label htmlFor="manual-content-search">
+                {language === 'it' ? 'Cerca nel manuale completo' : 'Search the complete manual'}
+                <input
+                  id="manual-content-search"
+                  type="search"
+                  value={manualQuery}
+                  onChange={(event) => setManualQuery(event.target.value)}
+                />
+              </label>
+              {manualQuery.trim() && (
+                <button
+                  className="ds-btn ds-btn--sm"
+                  type="button"
+                  onClick={() => {
+                    setManualQuery('');
+                    document.getElementById('manual-content-search')?.focus();
+                  }}
+                >
+                  {language === 'it' ? 'Azzera filtri' : 'Reset filters'}
+                </button>
+              )}
+            </div>
             {manualQuery.trim() && (
               <>
-                <p role="status">
+                <p className="eco-count" role="status">
                   {searchResults.length} {language === 'it' ? 'argomenti trovati' : 'topics found'}
                 </p>
-                <ul className="osi-search-results">
+                <ul className="eco-manual-grid">
                   {searchResults.map(({ c, topic }) => (
                     <li key={c.id + topic.id}>
-                      <a className="osi-catalog-card" href={manualTopicHash(c.id, topic.id)}>
-                        <strong>{topic.title[language]}</strong>
-                        <span>{c.title[language]}</span>
+                      <a className="eco-manual-card h-full" href={manualTopicHash(c.id, topic.id)}>
+                        <h3>{topic.title[language]}</h3>
+                        <p>{c.title[language]}</p>
                       </a>
                     </li>
                   ))}
@@ -1136,7 +1154,7 @@ export default function StudyManualView() {
                       {groupCompletion.completed}/{groupCompletion.total}
                     </span>
                   </div>
-                  <ul className="eco-grid">{group.chapters.map(renderChapterCard)}</ul>
+                  <ul className="eco-manual-grid">{group.chapters.map(renderChapterCard)}</ul>
                 </section>
               );
             })}

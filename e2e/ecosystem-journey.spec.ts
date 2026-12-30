@@ -26,8 +26,14 @@ for (const width of [390, 1440]) {
     await expect(page).toHaveURL(/#\/osi$/);
     await page.goto('/#/manual');
     await expect(page.locator('[data-manual-root]')).toBeVisible();
-    await page.locator('a[href^="#/manual/"]').first().click();
+    const chapter = page.locator('a.eco-manual-card[href^="#/manual/"]').first();
+    await expect(chapter).toHaveCSS('border-radius', '14px');
+    await chapter.click();
     await expect(page).toHaveURL(/#\/manual\/.+$/);
+    const panel = page.locator('.eco-manual-panel').first();
+    await expect(panel).toBeVisible();
+    await expect(panel).toHaveCSS('border-radius', '14px');
+    await expect(panel).toHaveCSS('padding-top', width < 768 ? '17px' : '22px');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 }

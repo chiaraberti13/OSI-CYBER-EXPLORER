@@ -44,6 +44,20 @@ function renderReader(chapterId = 'osi-model') {
   return render(<StudyManualView />);
 }
 
+describe('Canonical manual catalog', () => {
+  it('uses the shared card and grid for every chapter without replacing real links', () => {
+    useStore.setState({ activeChapterId: null });
+    render(<StudyManualView />);
+    const cards = screen.getAllByTestId('manual-chapter-link');
+    expect(cards).toHaveLength(TOTAL_CHAPTERS);
+    for (const card of cards) {
+      expect(card.classList.contains('eco-manual-card')).toBe(true);
+      expect(card.closest('.eco-manual-grid')).not.toBeNull();
+      expect(card.tagName).toBe('A');
+      expect(card.querySelector('h3')).not.toBeNull();
+    }
+  });
+});
 describe('StudyManualView reader (EDU-01)', () => {
   it('renders the manual heading, the OSI chapter and a topic', () => {
     const { container } = renderReader();
@@ -52,7 +66,7 @@ describe('StudyManualView reader (EDU-01)', () => {
     expect(screen.getByRole('heading', { level: 3, name: /sette livelli/ })).toBeTruthy();
     expect(screen.getByTestId('manual-reading-column').classList.contains('manual-reading-column')).toBe(true);
     expect(container.querySelectorAll('[data-manual-copy="theory"]')).toHaveLength(4);
-    expect(container.querySelectorAll('[data-manual-topic]')).toHaveLength(4);
+    expect(container.querySelectorAll('[data-manual-topic].eco-manual-panel')).toHaveLength(4);
   });
 
   it('uses the same reading hierarchy and tile rhythm across chapters', async () => {
