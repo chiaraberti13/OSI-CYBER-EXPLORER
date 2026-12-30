@@ -35,6 +35,7 @@ export const PRIMARY: PrimaryItem[] = [
   },
   { view: 'manual', it: 'Manuale', en: 'Manual', shortIt: 'Manuale', shortEn: 'Manual', icon: BookOpen },
   { view: 'practice', it: 'Pratica', en: 'Practice', shortIt: 'Pratica', shortEn: 'Practice', icon: FlaskConical },
+  { view: 'glossary', it: 'Glossario', en: 'Glossary', shortIt: 'Glossario', shortEn: 'Glossary', icon: Library },
   {
     view: 'assessment',
     it: 'Verifica',
@@ -42,8 +43,7 @@ export const PRIMARY: PrimaryItem[] = [
     shortIt: 'Verifica',
     shortEn: 'Assessment',
     icon: ClipboardCheck
-  },
-  { view: 'glossary', it: 'Glossario', en: 'Glossary', shortIt: 'Glossario', shortEn: 'Glossary', icon: Library }
+  }
 ];
 
 export const RAIL_VIEWS = new Set<AppView>(['glossary', 'assessment']);

@@ -45,12 +45,18 @@ describe('Topbar primary navigation', () => {
     expect(screen.getByRole('link', { name: 'Pratica' }).getAttribute('aria-current')).toBe('page');
   });
 
-  it('renders every destination in English when the language changes', () => {
-    useStore.setState({ language: 'en' });
+  it.each([
+    ['it', ['Dashboard', 'Manuale', 'Pratica', 'Glossario', 'Verifica']],
+    ['en', ['Dashboard', 'Manual', 'Practice', 'Glossary', 'Assessment']]
+  ] as const)('renders canonical primary order in %s', (language, names) => {
+    useStore.setState({ language });
     render(<Topbar />);
-    for (const name of ['Dashboard', 'Manual', 'Practice', 'Assessment', 'Glossary']) {
-      expect(screen.getByRole('link', { name })).toBeTruthy();
-    }
+    const navigation = screen.getByRole('navigation');
+    expect(
+      within(navigation)
+        .getAllByRole('link')
+        .map((link) => link.textContent?.trim())
+    ).toEqual(names);
   });
 
   it('opens the guide and toggles the language from the top bar', async () => {
@@ -71,7 +77,12 @@ describe('Topbar primary navigation', () => {
     expect(menu.getAttribute('aria-expanded')).toBe('false');
     await user.click(menu);
     expect(menu.getAttribute('aria-expanded')).toBe('true');
-    expect(screen.getByRole('dialog', { name: 'Menu' })).toBeTruthy();
+    const drawer = screen.getByRole('dialog', { name: 'Menu' });
+    expect(
+      within(drawer)
+        .getAllByRole('link')
+        .map((link) => link.textContent?.trim())
+    ).toEqual(['Dashboard', 'Manuale', 'Pratica', 'Glossario', 'Verifica']);
   });
 });
 
