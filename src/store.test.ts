@@ -39,7 +39,8 @@ describe('persisted preference rehydration', () => {
         ...previousPreferences,
         hasDismissedManualHelp: false,
         completedChapterIds: [],
-        completedTopicIds: []
+        completedTopicIds: [],
+        glossarySaved: []
       },
       version: PREFERENCES_STORAGE_VERSION
     });
@@ -152,6 +153,19 @@ describe('persisted preference rehydration', () => {
 
     store.getState().resetChapterProgress();
     expect(store.getState().completedChapterIds).toEqual([]);
+  });
+
+  it('keeps glossary bookmarks in the versioned store and moves the legacy key once', async () => {
+    localStorage.clear();
+    localStorage.setItem('osi.glossary.saved', JSON.stringify(['ARP', 'ARP', 7]));
+    const store = await loadFreshStore();
+    expect(store.getState().glossarySaved).toEqual(['ARP']);
+    expect(localStorage.getItem('osi.glossary.saved')).toBeNull();
+    store.getState().setGlossarySaved(['ARP', 'Three-way handshake']);
+    expect(JSON.parse(localStorage.getItem(PREFERENCES_STORAGE_KEY) ?? '{}').state.glossarySaved).toEqual([
+      'ARP',
+      'Three-way handshake'
+    ]);
   });
 
   it('persists per-topic progress, rejects unknown topics, and resets alongside chapters', async () => {

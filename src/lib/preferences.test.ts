@@ -5,7 +5,8 @@ import {
   SIMULATION_SPEEDS,
   isSimulationSpeed,
   migratePreferences,
-  sanitizePreferences
+  sanitizePreferences,
+  sanitizeGlossarySaved
 } from './preferences';
 
 describe('preference schema', () => {
@@ -27,7 +28,8 @@ describe('preference schema', () => {
       hasSeenGuide: true,
       hasDismissedManualHelp: true,
       completedChapterIds: ['osi-model'],
-      completedTopicIds: ['osi-why-layers']
+      completedTopicIds: ['osi-why-layers'],
+      glossarySaved: []
     });
   });
 
@@ -67,7 +69,8 @@ describe('preference schema', () => {
       hasSeenGuide: false,
       hasDismissedManualHelp: false,
       completedChapterIds: ['ethernet-switching'],
-      completedTopicIds: ['ethernet-frame-mac']
+      completedTopicIds: ['ethernet-frame-mac'],
+      glossarySaved: []
     });
   });
 
@@ -100,7 +103,8 @@ describe('preference schema', () => {
       hasSeenGuide: true,
       hasDismissedManualHelp: false,
       completedChapterIds: [],
-      completedTopicIds: []
+      completedTopicIds: [],
+      glossarySaved: []
     });
   });
 
@@ -122,7 +126,8 @@ describe('preference schema', () => {
       hasSeenGuide: false,
       hasDismissedManualHelp: false,
       completedChapterIds: [],
-      completedTopicIds: []
+      completedTopicIds: [],
+      glossarySaved: []
     });
   });
 
@@ -145,7 +150,8 @@ describe('preference schema', () => {
       hasSeenGuide: true,
       hasDismissedManualHelp: false,
       completedChapterIds: ['osi-model'],
-      completedTopicIds: []
+      completedTopicIds: [],
+      glossarySaved: []
     });
   });
 
@@ -169,7 +175,8 @@ describe('preference schema', () => {
       hasSeenGuide: true,
       hasDismissedManualHelp: true,
       completedChapterIds: ['osi-model'],
-      completedTopicIds: []
+      completedTopicIds: [],
+      glossarySaved: []
     });
   });
 
@@ -212,5 +219,15 @@ describe('preference schema', () => {
     expect(SIMULATION_SPEEDS.every(isSimulationSpeed)).toBe(true);
     expect(isSimulationSpeed(Number.NaN)).toBe(false);
     expect(isSimulationSpeed('1')).toBe(false);
+  });
+
+  it('keeps only well-formed, unique glossary bookmarks', () => {
+    const ok = 'Three-way handshake';
+    expect(sanitizeGlossarySaved([ok, ok, 'ARP', 42, '', ' padded', 'bad\u0001', 'x'.repeat(121)])).toEqual([
+      ok,
+      'ARP'
+    ]);
+    expect(sanitizeGlossarySaved('ARP')).toEqual([]);
+    expect(sanitizeGlossarySaved(Array.from({ length: 600 }, (_, i) => 'T' + i))).toHaveLength(500);
   });
 });

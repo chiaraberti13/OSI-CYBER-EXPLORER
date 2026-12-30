@@ -8,6 +8,7 @@ import {
   PREFERENCES_STORAGE_VERSION,
   isSimulationSpeed,
   migratePreferences,
+  sanitizeGlossarySaved,
   sanitizePreferences
 } from './lib/preferences';
 import type { SimulationSpeed } from './lib/preferences';
@@ -78,6 +79,8 @@ export interface ProgressSlice {
   toggleTopicCompleted: (id: string) => void;
   /** Clears both chapter and topic progress in one action for the single reset control. */
   resetChapterProgress: () => void;
+  glossarySaved: string[];
+  setGlossarySaved: (ids: string[]) => void;
 }
 
 export interface NavigationSlice {
@@ -201,7 +204,9 @@ const createProgressSlice: Slice<ProgressSlice> = (set) => ({
         : [...state.completedTopicIds, id]
     }));
   },
-  resetChapterProgress: () => set({ completedChapterIds: [], completedTopicIds: [] })
+  resetChapterProgress: () => set({ completedChapterIds: [], completedTopicIds: [] }),
+  glossarySaved: DEFAULT_PREFERENCES.glossarySaved,
+  setGlossarySaved: (ids) => set({ glossarySaved: sanitizeGlossarySaved(ids) })
 });
 
 const createSimulationSlice: Slice<SimulationSlice> = (set) => ({
@@ -287,10 +292,12 @@ export const useStore = create<AppState>()(
       storage: createJSONStorage(() => safePreferenceStorage),
       version: PREFERENCES_STORAGE_VERSION,
       migrate: migratePreferences,
-      merge: (persistedState, currentState) => ({
-        ...currentState,
-        ...sanitizePreferences(persistedState)
-      }),
+      merge: (persistedState, currentState) => {
+        const preferences = sanitizePreferences(persistedState);
+        // Bookmarks used to live under their own key; carry them over once.
+        if (!preferences.glossarySaved.length) preferences.glossarySaved = takeLegacyGlossarySaved();
+        return { ...currentState, ...preferences };
+      },
       // These non-secret preferences intentionally remain inspectable in localStorage.
       // Never persist transient session state (logs, simulation status, active attack),
       // so a reload always starts clean.
@@ -301,11 +308,42 @@ export const useStore = create<AppState>()(
         hasSeenGuide: state.hasSeenGuide,
         hasDismissedManualHelp: state.hasDismissedManualHelp,
         completedChapterIds: state.completedChapterIds,
-        completedTopicIds: state.completedTopicIds
+        completedTopicIds: state.completedTopicIds,
+        glossarySaved: state.glossarySaved
       })
     }
   )
 );
+
+const ONBOARDING_KEY = 'osi-onboarded';
+/** Whether the first-visit welcome has been seen (its own non-sensitive key, read on start). */
+export function hasSeenOnboarding(): boolean {
+  try {
+    return localStorage.getItem(ONBOARDING_KEY) !== null;
+  } catch {
+    return true;
+  }
+}
+export function markOnboardingSeen(): void {
+  try {
+    localStorage.setItem(ONBOARDING_KEY, '1');
+  } catch {
+    /* storage unavailable: the welcome simply shows again next time */
+  }
+}
+
+/** One-time move of the bookmarks the glossary stored under its own key before they joined the store. */
+function takeLegacyGlossarySaved(): string[] {
+  try {
+    const key = 'osi.glossary.saved';
+    const raw = localStorage.getItem(key);
+    if (raw === null) return [];
+    localStorage.removeItem(key);
+    return sanitizeGlossarySaved(JSON.parse(raw));
+  } catch {
+    return [];
+  }
+}
 
 /** One-time read of the theme the previous release stored here, so returning visitors keep their choice. */
 export function readLegacyTheme(): 'light' | 'dark' | null {

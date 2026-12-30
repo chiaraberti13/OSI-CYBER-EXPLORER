@@ -69,6 +69,8 @@ export default function GlossaryModal({
   inline?: boolean;
 }) {
   const language = useStore((state) => state.language);
+  const glossarySaved = useStore((state) => state.glossarySaved);
+  const setGlossarySaved = useStore((state) => state.setGlossarySaved);
   const [searchTerm, setSearchTerm] = useState('');
   const [searchScope, setSearchScope] = useState<GlossarySearchScope>('all');
   const titleId = useId();
@@ -153,6 +155,8 @@ export default function GlossaryModal({
       <EcosystemGlossary
         lang={language}
         project="osi"
+        saved={glossarySaved}
+        onSavedChange={setGlossarySaved}
         description={
           language === 'en'
             ? 'Network and security concepts, CCNA 200-301 and eJPT.'

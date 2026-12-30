@@ -15,6 +15,8 @@ export interface PersistedPreferences {
   hasDismissedManualHelp: boolean;
   completedChapterIds: string[];
   completedTopicIds: string[];
+  /** Glossary bookmarks (term ids): non-sensitive, bounded and validated. */
+  glossarySaved: string[];
 }
 
 export const DEFAULT_PREFERENCES: Readonly<PersistedPreferences> = Object.freeze({
@@ -24,7 +26,8 @@ export const DEFAULT_PREFERENCES: Readonly<PersistedPreferences> = Object.freeze
   hasSeenGuide: false,
   hasDismissedManualHelp: false,
   completedChapterIds: [],
-  completedTopicIds: []
+  completedTopicIds: [],
+  glossarySaved: []
 });
 
 const MANUAL_CHAPTER_IDS = new Set(MANUAL_ROUTE_INDEX.map((chapter) => chapter.id));
@@ -51,6 +54,20 @@ function sanitizeCompletedTopicIds(value: unknown): string[] {
  * Rebuilds persisted preferences from an explicit allowlist. Missing, malformed,
  * out-of-domain and unexpected values never enter the application state.
  */
+/** Bookmarked glossary term ids: strings of a safe shape, de-duplicated and bounded. */
+export function sanitizeGlossarySaved(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  const ids = value.filter(
+    (x): x is string =>
+      typeof x === 'string' &&
+      x.length > 0 &&
+      x.length <= 120 &&
+      x.trim() === x &&
+      ![...x].some((c) => c.charCodeAt(0) < 32)
+  );
+  return [...new Set(ids)].slice(0, 500);
+}
+
 export function sanitizePreferences(value: unknown): PersistedPreferences {
   if (!isRecord(value)) {
     return { ...DEFAULT_PREFERENCES };
@@ -66,7 +83,8 @@ export function sanitizePreferences(value: unknown): PersistedPreferences {
         ? value.hasDismissedManualHelp
         : DEFAULT_PREFERENCES.hasDismissedManualHelp,
     completedChapterIds: sanitizeCompletedChapterIds(value.completedChapterIds),
-    completedTopicIds: sanitizeCompletedTopicIds(value.completedTopicIds)
+    completedTopicIds: sanitizeCompletedTopicIds(value.completedTopicIds),
+    glossarySaved: sanitizeGlossarySaved(value.glossarySaved)
   };
 }
 
