@@ -170,31 +170,36 @@ export default function CurriculumView() {
           </div>
         ))}
       </div>
-      <nav className="eco-dashboard-grid" aria-label={language === 'it' ? 'Scegli cosa fare' : 'Choose an activity'}>
-        {(
-          [
-            { view: 'manual', it: 'Manuale', en: 'Manual' },
-            { view: 'practice', it: 'Pratica', en: 'Practice' },
-            { view: 'assessment', it: 'Verifica', en: 'Assessment' },
-            { view: 'glossary', it: 'Glossario', en: 'Glossary' }
-          ] as const
-        ).map((item) => {
-          const Icon = VIEW_REGISTRY[item.view].icon;
-          return (
-            <ViewLink key={item.view} className="eco-card eco-dashboard-card" view={item.view}>
-              <span className="eco-tile">
-                <Icon aria-hidden="true" />
-              </span>
-              <h3>{item[language]}</h3>
-              <p>{language === 'it' ? VIEW_REGISTRY[item.view].hintIt : VIEW_REGISTRY[item.view].hintEn}</p>
-              <span className="eco-actions items-center">
-                {language === 'it' ? 'Apri' : 'Open'}
-                <ArrowRight size={16} aria-hidden="true" />
-              </span>
-            </ViewLink>
-          );
-        })}
-      </nav>
+      <section className="space-y-3" aria-labelledby="dashboard-sections">
+        <h2 className="eco-subhead" id="dashboard-sections">
+          {language === 'it' ? 'Scegli cosa fare' : 'Choose an activity'}
+        </h2>
+        <nav className="eco-dashboard-grid" aria-labelledby="dashboard-sections">
+          {(
+            [
+              { view: 'manual', it: 'Manuale', en: 'Manual' },
+              { view: 'practice', it: 'Pratica', en: 'Practice' },
+              { view: 'glossary', it: 'Glossario', en: 'Glossary' },
+              { view: 'assessment', it: 'Verifica', en: 'Assessment' }
+            ] as const
+          ).map((item) => {
+            const Icon = VIEW_REGISTRY[item.view].icon;
+            return (
+              <ViewLink key={item.view} className="eco-card eco-dashboard-card" view={item.view}>
+                <span className="eco-tile">
+                  <Icon aria-hidden="true" />
+                </span>
+                <h3>{item[language]}</h3>
+                <p>{language === 'it' ? VIEW_REGISTRY[item.view].hintIt : VIEW_REGISTRY[item.view].hintEn}</p>
+                <span className="eco-actions items-center">
+                  {language === 'it' ? 'Apri' : 'Open'}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </span>
+              </ViewLink>
+            );
+          })}
+        </nav>
+      </section>
 
       <section className="eco-controls space-y-3" aria-labelledby="dashboard-progress">
         <h2 className="eco-subhead" id="dashboard-progress">

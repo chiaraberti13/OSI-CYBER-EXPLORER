@@ -1,4 +1,3 @@
-import '../ecosystem-layout.css';
 import { useMemo, useState } from 'react';
 import { AlertTriangle, CheckCircle2, ClipboardCheck, FileText, LockKeyhole } from 'lucide-react';
 import {

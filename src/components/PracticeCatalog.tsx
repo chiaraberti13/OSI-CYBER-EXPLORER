@@ -1,4 +1,3 @@
-import '../ecosystem-layout.css';
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { LAB_CATEGORIES, VIEW_REGISTRY, VIEW_ORDER } from '../content/viewRegistry';

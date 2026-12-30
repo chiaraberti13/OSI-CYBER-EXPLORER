@@ -15,6 +15,8 @@ for (const width of [390, 1440]) {
     });
     await page.goto('/#/curriculum');
     await expect(page.locator('.eco-dashboard-card')).toHaveCount(4);
+    // The styles must be present on a direct dashboard visit, before any lazy view is opened.
+    await expect(page.locator('.eco-dashboard-card').first()).toHaveCSS('border-radius', '14px');
     await page.locator('.eco-dashboard-card[href="#/practice"]').click();
     const search = page.getByRole('searchbox');
     await search.fill('unfindable-text');

@@ -6,6 +6,8 @@ import { initTheme } from './ds';
 import { connectViewRouting } from './lib/viewRouting';
 import './index.css';
 import './identity.css';
+// The dashboard is a lazy route too; the canonical layout must be loaded at first paint.
+import './ecosystem-layout.css';
 
 initTheme(readLegacyTheme);
 

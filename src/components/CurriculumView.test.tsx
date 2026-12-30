@@ -5,7 +5,7 @@
  */
 
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import CurriculumView from './CurriculumView';
 import { useStore } from '../store';
 
@@ -28,6 +28,24 @@ describe('CurriculumView — theory defers to the study manual (EDU-STRUCT-03)',
     rerender(<CurriculumView />);
     expect(screen.getByText('Host and Network Penetration Testing')).toBeTruthy();
     expect(screen.getByText('Identify and modify exploits')).toBeTruthy();
+  });
+
+  it('presents the four real routes in the canonical prototype order in both languages', () => {
+    const { rerender } = render(<CurriculumView />);
+    for (const [language, heading] of [
+      ['it', 'Scegli cosa fare'],
+      ['en', 'Choose an activity']
+    ] as const) {
+      useStore.setState({ language });
+      rerender(<CurriculumView />);
+      expect(screen.getByRole('heading', { name: heading })).toBeTruthy();
+      const nav = screen.getByRole('navigation', { name: heading });
+      expect(
+        within(nav)
+          .getAllByRole('link')
+          .map((link) => link.getAttribute('href'))
+      ).toEqual(['#/manual', '#/practice', '#/glossary', '#/assessment']);
+    }
   });
 
   it('shows a "theory in the manual" pointer on every CCNA domain card', () => {
