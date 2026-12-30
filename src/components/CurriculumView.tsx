@@ -1,4 +1,3 @@
-import { EcosystemFlow } from './EcosystemFlow';
 import { ArrowRight, BookOpen, ListChecks, Network, ShieldCheck } from 'lucide-react';
 import { CCNA_DOMAINS } from '../content/ccna';
 import { CCNA_BLUEPRINT, CCNA_BLUEPRINT_DOMAINS, CCNA_BLUEPRINT_TOPICS } from '../content/ccnaBlueprint';
@@ -112,20 +111,42 @@ export default function CurriculumView() {
             </ViewLink>
           </div>
         </div>
-        <EcosystemFlow
-          lang={language}
-          steps={(
-            [
-              { view: 'manual', it: 'Studia', en: 'Study', icon: <BookOpen /> },
-              { view: 'practice', it: 'Esplora', en: 'Explore', icon: <Network /> },
-              { view: 'assessment', it: 'Verifica', en: 'Review', icon: <ListChecks /> }
-            ] as const
-          ).map((x) => ({
-            title: x[language],
-            description: language === 'it' ? VIEW_REGISTRY[x.view].hintIt : VIEW_REGISTRY[x.view].hintEn,
-            icon: x.icon
-          }))}
-        />
+        <div className="eco-flow prac-preview">
+          <div className="eco-flow-top">
+            <span>{language === 'it' ? 'Anteprima pratica' : 'Practice preview'}</span>
+            <span className="prac-tag">{language === 'it' ? 'Scenario sintetico' : 'Synthetic scenario'}</span>
+          </div>
+          <div className="prac-tiles">
+            <div className="prac-tile active">
+              <span>{language === 'it' ? 'Capitolo' : 'Chapter'}</span>
+              <strong>{resumeChapter ? resumeChapter.title[language] : '—'}</strong>
+            </div>
+            <div className="prac-tile">
+              <span>{language === 'it' ? 'Argomenti' : 'Topics'}</span>
+              <strong>{resumeChapter ? String(resumeChapter.topics.length) : '—'}</strong>
+            </div>
+            <div className="prac-tile">
+              <span>{language === 'it' ? 'Traccia' : 'Track'}</span>
+              <strong>
+                {resumeChapter
+                  ? resumeChapter.track === 'ccna'
+                    ? 'CCNA'
+                    : language === 'it'
+                      ? 'Estensione'
+                      : 'Extension'
+                  : '—'}
+              </strong>
+            </div>
+          </div>
+          <p className="prac-cap">
+            {language === 'it'
+              ? 'Osserva la rete, configura e verifica, poi riconosci attacchi e difese.'
+              : 'Observe the network, configure and verify, then recognize attacks and defenses.'}
+          </p>
+          <ViewLink className="ds-btn ds-btn-primary prac-cta" view="manual" chapterId={resumeChapter?.id}>
+            {language === 'it' ? 'Apri il capitolo' : 'Open the chapter'}
+          </ViewLink>
+        </div>
       </header>
       <details className="eco-controls">
         <summary>{language === 'it' ? 'Nota sul materiale didattico' : 'Study material note'}</summary>

@@ -109,7 +109,8 @@ describe('ViewLink', () => {
         '#/coverage',
         '#/manual/osi-model',
         '#/manual/osi-model', // new resume CTA in the progress panel
-        '#/practice', // dashboard CTAs (the learning-flow panel has no per-step link, matching the shared document's two-button layout)
+        '#/manual/osi-model', // practice-preview panel CTA (opens the recommended chapter)
+        '#/practice', // dashboard CTAs
         '#/manual',
         '#/practice',
         '#/assessment',
