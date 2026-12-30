@@ -8,3 +8,7 @@ Cerca e analizza le roadmap preesistenti prima di modificarle. Se non esistono, 
 A ogni sessione riesamina tutte le attività residue, applica i criteri di chiusura e continua con le attività indipendenti in caso di blocco. Non creare una roadmap vuota prima dell’analisi. Non dichiarare concluso il progetto prima della validazione finale.
 
 **Vincolo di pubblicazione (obbligatorio — deciso dal proprietario del repository):** ogni tranche verificata va pubblicata SEMPRE e direttamente su `main` (`git push origin HEAD:main`), mai solo su un branch di lavoro o in una pull request. Nessun force push: se il push su `main` è rifiutato da una protezione o da una regola del repository, riportare l'impedimento senza dichiarare la pubblicazione riuscita (la rimozione delle protezioni spetta al proprietario). Dopo ogni push verificare lo SHA su `origin/main`.
+
+@./docs/DESIGN_SYSTEM_CANONICO.md
+
+**Obbligatorio:** consultare il prototipo HTML canonico indicato nel mandato prima di modificare UI/UX.

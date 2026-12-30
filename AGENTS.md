@@ -59,3 +59,7 @@ La fase finale deve verificare anche installazione da checkout pulito, assenza d
 - Durante lo sviluppo intensivo i controlli CI possono essere eseguiti in modo non bloccante; non attendere approvazioni o merge intermedi. Nella fase finale pubblica le correzioni e verifica il commit candidato prima di attivare i gate definitivi, senza lasciare modifiche necessarie fuori da main. Se permessi o regole superiori impediscono una modifica, documenta il blocco e prosegui con il resto.
 - La qualità linguistica richiede revisione contestuale di italiano e inglese, non solo presenza delle traduzioni. Verifica anche formati locali e contenuti formativi, ove applicabili.
 - Non alterare una release stabile già pubblicata né rimuovere protezioni di un ambiente produttivo senza valutare l’impatto e disporre dell’autorizzazione necessaria.
+
+## Mandato vincolante — Design System canonico approvato (30 dicembre 2026)
+
+Il team multidisciplinare completo deve leggere e applicare [docs/DESIGN_SYSTEM_CANONICO.md](docs/DESIGN_SYSTEM_CANONICO.md) e il prototipo [docs/CYBERSECURITY-ECOSYSTEM-PROTOTIPO-COMPLETO.html](docs/CYBERSECURITY-ECOSYSTEM-PROTOTIPO-COMPLETO.html) **prima di ogni intervento UI/UX**. Sono riferimento visivo obbligatorio per tutti i sei repository; preservare integralmente contenuti e funzionalità reali, applicare una sola implementazione canonica, collaudare iterativamente tutti gli elementi e pubblicare tranche verificate su main. Le divergenze non autorizzate sono difetti da correggere, non varianti estetiche.
