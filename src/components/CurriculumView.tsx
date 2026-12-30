@@ -90,7 +90,7 @@ export default function CurriculumView() {
         };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <header className="ds-hero eco-dashboard-hero">
         <div>
           <p className="ds-eyebrow">CCNA 200-301 v1.1</p>
