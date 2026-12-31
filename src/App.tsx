@@ -92,7 +92,7 @@ export default function App() {
           width — no persistent vertical menu competes with a view's own navigation. */}
       <Topbar onHelp={() => setShowOnboarding(true)} />
 
-      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[var(--ds-content-max)] p-4 md:p-6">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[var(--ds-content-max)] px-4 pb-8 pt-5 md:px-6 md:pb-12 md:pt-8">
         {/*
           EDU-STRUCT-05: a lab defers its theory to the manual. Rendered from the registry
           view id (not per lab) so every lab a chapter cites carries the same back-link to
