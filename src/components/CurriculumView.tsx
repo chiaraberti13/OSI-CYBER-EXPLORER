@@ -90,7 +90,7 @@ export default function CurriculumView() {
         };
 
   return (
-    <div className="space-y-6">
+    <div className="eco-dashboard-stack">
       <header className="ds-hero eco-dashboard-hero">
         <div>
           <p className="ds-eyebrow">CCNA 200-301 v1.1</p>
@@ -175,7 +175,7 @@ export default function CurriculumView() {
           </div>
         ))}
       </div>
-      <section className="space-y-3" aria-labelledby="dashboard-sections">
+      <section className="eco-dashboard-section" aria-labelledby="dashboard-sections">
         <h2 className="eco-subhead" id="dashboard-sections">
           {language === 'it' ? 'Scegli cosa fare' : 'Choose an activity'}
         </h2>
@@ -206,21 +206,27 @@ export default function CurriculumView() {
         </nav>
       </section>
 
-      <section className="eco-controls space-y-3" aria-labelledby="dashboard-progress">
+      <section className="eco-controls eco-progress-panel" aria-labelledby="dashboard-progress">
         <h2 className="eco-subhead" id="dashboard-progress">
           {language === 'it' ? 'I tuoi progressi' : 'Your progress'}
         </h2>
         <div className="eco-stats">
           <div className="eco-stat">
-            <strong>
-              {chapters.filter((c) => completedChapterIds.includes(c.id)).length}/{chapters.length}
-            </strong>
+            <div className="eco-stat-top">
+              <strong>
+                {chapters.filter((c) => completedChapterIds.includes(c.id)).length}/{chapters.length}
+              </strong>
+              <BookOpen className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{language === 'it' ? 'Capitoli completati' : 'Completed chapters'}</span>
           </div>
           <div className="eco-stat">
-            <strong>
-              {topicProgress.completed}/{topicProgress.total}
-            </strong>
+            <div className="eco-stat-top">
+              <strong>
+                {topicProgress.completed}/{topicProgress.total}
+              </strong>
+              <ListChecks className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{language === 'it' ? 'Argomenti studiati' : 'Studied topics'}</span>
           </div>
         </div>

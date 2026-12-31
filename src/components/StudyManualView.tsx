@@ -378,9 +378,11 @@ export default function StudyManualView() {
           }}
           className="eco-manual-card h-full min-h-11"
         >
-          {(isCompleted || entryDomain) && (
-            <div className="flex min-h-6 items-start justify-between gap-2">
-              {/* The chapter number lives in the title only; the tile shows completion. */}
+          <div className="eco-cardhead">
+            <span className="eco-tile">
+              <BookOpen aria-hidden="true" />
+            </span>
+            <div className="eco-pills justify-end">
               {isCompleted ? (
                 <span
                   aria-hidden="true"
@@ -388,12 +390,10 @@ export default function StudyManualView() {
                 >
                   <Check className="h-3.5 w-3.5" />
                 </span>
-              ) : (
-                <span aria-hidden="true" />
-              )}
+              ) : null}
               {entryDomain ? (
                 <span
-                  className="inline-flex shrink-0 items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-slate-700"
+                  className="eco-tag inline-flex items-center gap-1 tabular-nums"
                   title={`${t.examWeight}: ${entryDomain.weight}%`}
                   aria-label={`${t.examWeight}: ${entryDomain.weight}%`}
                 >
@@ -402,7 +402,7 @@ export default function StudyManualView() {
                 </span>
               ) : null}
             </div>
-          )}
+          </div>
           <div className="min-w-0 flex-1 space-y-2">
             <h3>
               {entry.order}. {entry.title[language]}
@@ -425,6 +425,10 @@ export default function StudyManualView() {
             ) : null}
             {isCompleted ? <span className="text-emerald-600"> · {t.completedChapter}</span> : null}
           </div>
+          <span className="eco-actions" aria-hidden="true">
+            {language === 'it' ? 'Leggi capitolo' : 'Read chapter'}
+            <ArrowRight />
+          </span>
         </ViewLink>
       </li>
     );
@@ -503,7 +507,7 @@ export default function StudyManualView() {
   );
 
   return (
-    <div data-manual-root className={`mx-auto ${activeChapterId ? 'max-w-[96rem]' : 'max-w-7xl'}`}>
+    <div data-manual-root className={`mx-auto ${activeChapterId ? 'max-w-[96rem]' : 'eco-page eco-catalog-stack'}`}>
       <header className="ds-page-head osi-page-head">
         <p className="ds-eyebrow">OSI Cyber Explorer</p>
         <h1 id={headingId}>{t.heading}</h1>
@@ -554,15 +558,20 @@ export default function StudyManualView() {
       {/* The stats band belongs to the index/landing; in the reader it is redundant
           chrome that pushes the chapter down, so it is dropped while a chapter is open. */}
       {activeChapterId ? null : (
-        <div className="eco-stats mb-6">
-          {[
-            [stats.chapters, t.chapters],
-            [stats.topics, t.topics],
-            [stats.guidedLabs, t.guidedLabs],
-            [overallCompletion.completed, t.chapterProgress]
-          ].map(([n, label]) => (
+        <div className="eco-stats">
+          {(
+            [
+              [stats.chapters, t.chapters, BookOpen],
+              [stats.topics, t.topics, ListChecks],
+              [stats.guidedLabs, t.guidedLabs, FlaskConical],
+              [overallCompletion.completed, t.chapterProgress, CircleCheck]
+            ] as const
+          ).map(([n, label, Icon]) => (
             <div className="eco-stat" key={label}>
-              <strong>{n}</strong>
+              <div className="eco-stat-top">
+                <strong>{n}</strong>
+                <Icon className="eco-stat-icon" aria-hidden="true" />
+              </div>
               <span>{label}</span>
             </div>
           ))}
@@ -1038,9 +1047,9 @@ export default function StudyManualView() {
           </div>
         </div>
       ) : (
-        <div className="min-w-0">
+        <div className="eco-catalog-stack">
           <section
-            className="eco-controls mb-6"
+            className="eco-controls"
             aria-label={language === 'it' ? 'Ricerca nel manuale' : 'Search the manual'}
           >
             <div className="eco-searchrow">
@@ -1075,8 +1084,15 @@ export default function StudyManualView() {
                   {searchResults.map(({ c, topic }) => (
                     <li key={c.id + topic.id}>
                       <a className="eco-manual-card h-full" href={manualTopicHash(c.id, topic.id)}>
+                        <span className="eco-tile">
+                          <BookOpen aria-hidden="true" />
+                        </span>
                         <h3>{topic.title[language]}</h3>
                         <p>{c.title[language]}</p>
+                        <span className="eco-actions" aria-hidden="true">
+                          {language === 'it' ? 'Leggi argomento' : 'Read topic'}
+                          <ArrowRight />
+                        </span>
                       </a>
                     </li>
                   ))}
@@ -1085,7 +1101,7 @@ export default function StudyManualView() {
             )}
           </section>
           {chapters.length > 1 ? (
-            <div className="mb-6">
+            <div>
               <TrackFilter
                 value={trackFilter}
                 onChange={setTrackFilter}
@@ -1100,7 +1116,7 @@ export default function StudyManualView() {
               completed and topics studied and links straight back to the chapter to resume.
               It is a navigation aid over existing progress, not a score or exam simulation. */}
           {hasAnyProgress ? (
-            <section data-testid="resume-summary" aria-label={t.resumeStudying} className="eco-controls mb-6">
+            <section data-testid="resume-summary" aria-label={t.resumeStudying} className="eco-controls">
               <h2 className="flex items-center gap-1.5 text-sm font-semibold text-indigo-800">
                 <History aria-hidden="true" className="h-4 w-4" />
                 {t.resumeStudying}
@@ -1134,7 +1150,7 @@ export default function StudyManualView() {
               )}
             </section>
           ) : null}
-          <nav aria-label={t.chapterNav} className="space-y-10">
+          <nav aria-label={t.chapterNav} className="eco-catalog-stack">
             {chapterGroups.map((group) => {
               const groupLabel = group.title[language];
               const groupCompletion = chapterCompletion(group.chapters, completedChapterIds);
@@ -1143,12 +1159,10 @@ export default function StudyManualView() {
                   <div className="mb-4 flex items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-2">
                       <TrackMark track={group.key} className="h-5 w-5" />
-                      <h2 className="min-w-0 break-words text-xl font-semibold tracking-tight text-slate-900">
-                        {groupLabel}
-                      </h2>
+                      <h2 className="eco-subhead min-w-0 break-words">{groupLabel}</h2>
                     </div>
                     <span
-                      className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-500"
+                      className="eco-tag shrink-0"
                       aria-label={`${groupLabel} · ${t.chapterProgress}: ${groupCompletion.completed}/${groupCompletion.total}`}
                     >
                       {groupCompletion.completed}/{groupCompletion.total}

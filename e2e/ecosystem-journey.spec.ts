@@ -18,6 +18,8 @@ for (const width of [390, 1440]) {
     // The styles must be present on a direct dashboard visit, before any lazy view is opened.
     await expect(page.locator('.eco-dashboard-card').first()).toHaveCSS('border-radius', '14px');
     await page.locator('.eco-dashboard-card[href="#/practice"]').click();
+    await expect(page.locator('.eco-stat-top .eco-stat-icon')).toHaveCount(4);
+    await expect(page.locator('.eco-card[href="#/osi"] .eco-tile')).toHaveCSS('width', '46px');
     const search = page.getByRole('searchbox');
     await search.fill('unfindable-text');
     await expect(page.getByText('Nessuna corrispondenza')).toBeVisible();
@@ -28,6 +30,10 @@ for (const width of [390, 1440]) {
     await expect(page.locator('[data-manual-root]')).toBeVisible();
     const chapter = page.locator('a.eco-manual-card[href^="#/manual/"]').first();
     await expect(chapter).toHaveCSS('border-radius', '14px');
+    await expect(chapter.locator('.eco-tile')).toHaveCSS('width', '46px');
+    await expect(chapter.locator('.eco-actions')).toHaveCSS('justify-content', 'space-between');
+    await expect(chapter.locator('.eco-actions')).toHaveCSS('border-top-width', '1px');
+    await expect(page.locator('.eco-stat-top .eco-stat-icon')).toHaveCount(4);
     await chapter.click();
     await expect(page).toHaveURL(/#\/manual\/.+$/);
     const panel = page.locator('.eco-manual-panel').first();
@@ -35,5 +41,8 @@ for (const width of [390, 1440]) {
     await expect(panel).toHaveCSS('border-radius', '14px');
     await expect(panel).toHaveCSS('padding-top', width < 768 ? '17px' : '22px');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await page.goto('/#/glossary');
+    await expect(page.locator('.eco-glossary .eco-stat-top .eco-stat-icon')).toHaveCount(4);
+    await expect(page.locator('.eco-glossary .eco-card').first()).toHaveCSS('border-radius', '14px');
   });
 }

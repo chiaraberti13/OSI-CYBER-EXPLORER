@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, FlaskConical, Layers, ListChecks, Search } from 'lucide-react';
 import { LAB_CATEGORIES, VIEW_REGISTRY, VIEW_ORDER } from '../content/viewRegistry';
 import { manualStats } from '../lib/studyManual';
 import { useStore } from '../store';
@@ -24,7 +24,7 @@ export default function PracticeCatalog() {
     );
   });
   return (
-    <div className="space-y-6">
+    <div className="eco-page eco-catalog-stack">
       <header className="ds-page-head">
         <p className="ds-eyebrow">OSI Cyber Explorer</p>
         <h1 className="ds-h1">{tr('Pratica', 'Practice')}</h1>
@@ -37,23 +37,35 @@ export default function PracticeCatalog() {
       </header>
       <div className="eco-stats">
         <div className="eco-stat">
-          <strong>{labs.length}</strong>
+          <div className="eco-stat-top">
+            <strong>{labs.length}</strong>
+            <FlaskConical className="eco-stat-icon" aria-hidden="true" />
+          </div>
           <span>{tr('Laboratori', 'Labs')}</span>
         </div>
         <div className="eco-stat">
-          <strong>{LAB_CATEGORIES.length}</strong>
+          <div className="eco-stat-top">
+            <strong>{LAB_CATEGORIES.length}</strong>
+            <Layers className="eco-stat-icon" aria-hidden="true" />
+          </div>
           <span>{tr('Categorie', 'Categories')}</span>
         </div>
         <div className="eco-stat">
-          <strong>{manualStats().guidedLabs}</strong>
+          <div className="eco-stat-top">
+            <strong>{manualStats().guidedLabs}</strong>
+            <ListChecks className="eco-stat-icon" aria-hidden="true" />
+          </div>
           <span>{tr('Esercitazioni guidate', 'Guided exercises')}</span>
         </div>
         <div className="eco-stat">
-          <strong>{matching.length}</strong>
+          <div className="eco-stat-top">
+            <strong>{matching.length}</strong>
+            <Search className="eco-stat-icon" aria-hidden="true" />
+          </div>
           <span>{tr('Risultati visibili', 'Visible results')}</span>
         </div>
       </div>
-      <section className="eco-controls space-y-3" aria-labelledby="practice-recommended">
+      <section className="eco-controls" aria-labelledby="practice-recommended">
         <h2 className="eco-subhead" id="practice-recommended">
           {tr('Attività consigliata', 'Recommended activity')}
         </h2>
@@ -63,20 +75,19 @@ export default function PracticeCatalog() {
             'Observe packet encapsulation before analyzing protocols.'
           )}
         </p>
-        <ViewLink view="osi" className="ds-btn ds-btn-primary">
-          {VIEW_REGISTRY.osi[language]} <ArrowRight size={16} aria-hidden="true" />
-        </ViewLink>
+        <div className="eco-actions">
+          <ViewLink view="osi" className="ds-btn ds-btn-primary">
+            {VIEW_REGISTRY.osi[language]} <ArrowRight size={16} aria-hidden="true" />
+          </ViewLink>
+        </div>
       </section>
       <div className="eco-controls">
-        <label className="w-full font-medium">
-          {tr('Cerca laboratorio', 'Search labs')}
-          <input
-            className="ds-input w-full mt-2"
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </label>
+        <div className="eco-searchrow">
+          <label>
+            {tr('Cerca laboratorio', 'Search labs')}
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
+          </label>
+        </div>
         <div className="eco-pills">
           {[{ id: 'all', it: 'Tutti', en: 'All' }, ...LAB_CATEGORIES].map((c) => (
             <button
@@ -90,19 +101,21 @@ export default function PracticeCatalog() {
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          className="ds-btn"
-          onClick={() => {
-            setQuery('');
-            setCategory('all');
-          }}
-        >
-          {tr('Azzera filtri', 'Reset filters')}
-        </button>
-        <span role="status">
-          {matching.length}/{labs.length} {tr('laboratori', 'labs')}
-        </span>
+        <div className="eco-searchmeta">
+          <span className="eco-count" role="status">
+            {matching.length}/{labs.length} {tr('laboratori', 'labs')}
+          </span>
+          <button
+            type="button"
+            className="ds-btn"
+            onClick={() => {
+              setQuery('');
+              setCategory('all');
+            }}
+          >
+            {tr('Azzera filtri', 'Reset filters')}
+          </button>
+        </div>
       </div>
       {matching.length === 0 && <p>{tr('Nessuna corrispondenza', 'No matches')}</p>}
       {LAB_CATEGORIES.map((c) => {
@@ -119,10 +132,10 @@ export default function PracticeCatalog() {
                 const Icon = item.icon;
                 return (
                   <ViewLink className="eco-card" key={id} view={id}>
-                    <span className="flex items-center gap-2">
-                      <Icon aria-hidden="true" size={20} className="shrink-0 text-[var(--ds-accent)]" />
-                      <h3>{item[language]}</h3>
+                    <span className="eco-tile">
+                      <Icon aria-hidden="true" />
                     </span>
+                    <h3>{item[language]}</h3>
                     <p>{language === 'it' ? item.hintIt : item.hintEn}</p>
                     <span className="eco-actions items-center">
                       {tr('Apri', 'Open')}

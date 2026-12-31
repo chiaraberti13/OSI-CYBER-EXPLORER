@@ -1,3 +1,4 @@
+import { BookOpen, Bookmark, Lightbulb, LibraryBig, TextCursorInput } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 
 export interface EcoTerm {
@@ -143,10 +144,10 @@ export function EcosystemGlossary({
     document.getElementById(searchId)?.focus();
   };
   const stats = [
-    [entries.length, tr('Termini', 'Terms')],
-    [acronyms.length, tr('Acronimi', 'Acronyms')],
-    [entries.filter((e) => e.tip).length, tr('Esempi e suggerimenti', 'Examples & tips')],
-    [saved.filter((id) => entries.some((e) => e.id === id)).length, tr('Preferiti', 'Bookmarks')]
+    [entries.length, tr('Termini', 'Terms'), LibraryBig],
+    [acronyms.length, tr('Acronimi', 'Acronyms'), TextCursorInput],
+    [entries.filter((e) => e.tip).length, tr('Esempi e suggerimenti', 'Examples & tips'), Lightbulb],
+    [saved.filter((id) => entries.some((e) => e.id === id)).length, tr('Preferiti', 'Bookmarks'), Bookmark]
   ] as const;
   return (
     <section className="eco-glossary" aria-label={tr('Glossario', 'Glossary')}>
@@ -204,16 +205,7 @@ export function EcosystemGlossary({
       </div>
       <header className="eco-hero">
         <span className="eco-tile" aria-hidden="true">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M12 6c-3-3-7-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2v15" />
-          </svg>
+          <BookOpen aria-hidden="true" />
         </span>
         <div>
           <h1>{tr('Glossario', 'Glossary')}</h1>
@@ -221,9 +213,12 @@ export function EcosystemGlossary({
         </div>
       </header>
       <div className="eco-stats">
-        {stats.map(([n, label]) => (
+        {stats.map(([n, label, Icon]) => (
           <div className="eco-stat" key={label}>
-            <strong>{n}</strong>
+            <div className="eco-stat-top">
+              <strong>{n}</strong>
+              <Icon className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{label}</span>
           </div>
         ))}
@@ -369,17 +364,11 @@ export function EcosystemGlossary({
                         onSavedChange(saved.includes(e.id) ? saved.filter((id) => id !== e.id) : [...saved, e.id])
                       }
                     >
-                      <svg
-                        width="16"
-                        height="18"
-                        viewBox="0 0 24 24"
+                      <Bookmark
+                        className="w-4 h-4"
                         fill={saved.includes(e.id) ? 'currentColor' : 'none'}
-                        stroke="currentColor"
-                        strokeWidth="1.8"
                         aria-hidden="true"
-                      >
-                        <path d="M6 3h12v18l-6-4-6 4z" />
-                      </svg>
+                      />
                     </button>
                   </div>
                   <h2>

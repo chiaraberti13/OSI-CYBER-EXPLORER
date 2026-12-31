@@ -179,13 +179,19 @@ export default function AssessmentWorkspaceLab() {
 
       <div className="eco-stats">
         <div className="eco-stat">
-          <strong>
-            {completedPhases.length}/{ASSESSMENT_PHASES.length}
-          </strong>
+          <div className="eco-stat-top">
+            <strong>
+              {completedPhases.length}/{ASSESSMENT_PHASES.length}
+            </strong>
+            <ClipboardCheck className="eco-stat-icon" aria-hidden="true" />
+          </div>
           <span>{copy.stageCount}</span>
         </div>
         <div className="eco-stat">
-          <strong>{evidence.length}</strong>
+          <div className="eco-stat-top">
+            <strong>{evidence.length}</strong>
+            <FileText className="eco-stat-icon" aria-hidden="true" />
+          </div>
           <span>{copy.evidenceCount}</span>
         </div>
       </div>
