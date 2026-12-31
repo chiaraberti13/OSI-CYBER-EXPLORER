@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, ListChecks, Network, ShieldCheck } from 'lucide-react';
+import { ArrowRight, BookOpen, FlaskConical, ListChecks, Network, ShieldCheck } from 'lucide-react';
 import { CCNA_DOMAINS } from '../content/ccna';
 import { CCNA_BLUEPRINT, CCNA_BLUEPRINT_DOMAINS, CCNA_BLUEPRINT_TOPICS } from '../content/ccnaBlueprint';
 import {
@@ -158,14 +158,19 @@ export default function CurriculumView() {
       </details>
 
       <div className="eco-stats">
-        {[
-          [manualStats().chapters, 'Capitoli', 'Chapters'],
-          [manualStats().topics, 'Argomenti', 'Topics'],
-          [manualStats().guidedLabs, 'Esercitazioni guidate', 'Guided exercises'],
-          [Object.values(VIEW_REGISTRY).filter((v) => v.group === 'labs').length, 'Laboratori', 'Labs']
-        ].map(([value, it, en]) => (
+        {(
+          [
+            [manualStats().chapters, 'Capitoli', 'Chapters', BookOpen],
+            [manualStats().topics, 'Argomenti', 'Topics', ListChecks],
+            [manualStats().guidedLabs, 'Esercitazioni guidate', 'Guided exercises', FlaskConical],
+            [Object.values(VIEW_REGISTRY).filter((v) => v.group === 'labs').length, 'Laboratori', 'Labs', Network]
+          ] as const
+        ).map(([value, it, en, Icon]) => (
           <div className="eco-stat" key={it}>
-            <strong>{value}</strong>
+            <div className="eco-stat-top">
+              <strong>{value}</strong>
+              <Icon className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{language === 'it' ? it : en}</span>
           </div>
         ))}
