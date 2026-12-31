@@ -23,6 +23,8 @@ for (const theme of ['dark', 'light'] as const) {
         await page.addInitScript(
           ([t, l]) => {
             localStorage.setItem('ds-theme', t);
+            // Skip the first-visit welcome tour: the baseline is the page, not the dialog.
+            localStorage.setItem('osi-onboarded', '1');
             localStorage.setItem(
               'osi-lab-preferences',
               JSON.stringify({ state: { language: l, hasSeenGuide: true }, version: 4 })
