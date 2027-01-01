@@ -21,6 +21,7 @@ import {
   Scale,
   Target
 } from 'lucide-react';
+import { chapterIcon } from '../content/chapterIcons';
 import { useStore } from '../store';
 import { uiMessages } from '../i18n';
 import {
@@ -380,7 +381,10 @@ export default function StudyManualView() {
         >
           <div className="eco-cardhead">
             <span className="eco-tile">
-              <BookOpen aria-hidden="true" />
+              {(() => {
+                const Icon = chapterIcon(entry.id);
+                return <Icon aria-hidden="true" />;
+              })()}
             </span>
             <div className="eco-pills justify-end">
               {isCompleted ? (
@@ -1085,7 +1089,10 @@ export default function StudyManualView() {
                     <li key={c.id + topic.id}>
                       <a className="eco-manual-card h-full" href={manualTopicHash(c.id, topic.id)}>
                         <span className="eco-tile">
-                          <BookOpen aria-hidden="true" />
+                          {(() => {
+                            const Icon = chapterIcon(c.id);
+                            return <Icon aria-hidden="true" />;
+                          })()}
                         </span>
                         <h3>{topic.title[language]}</h3>
                         <p>{c.title[language]}</p>
