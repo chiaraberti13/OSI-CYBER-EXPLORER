@@ -12,7 +12,7 @@ const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
  * 320 CSS px with no horizontal page overflow and 44 px touch targets.
  */
 test.describe('manual mobile navigation (UX-25)', () => {
-  test.use({ viewport: { width: 320, height: 800 } });
+  test.use({ viewport: { width: 320, height: 800 }, hasTouch: true, isMobile: true });
 
   test('collapses the chapter navigation into a compact selector without overflow', async ({ page }) => {
     await page.goto('/#/manual/osi-model');

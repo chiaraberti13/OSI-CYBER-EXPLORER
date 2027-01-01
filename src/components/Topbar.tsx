@@ -263,7 +263,7 @@ export default function Topbar({ onHelp }: { onHelp?: () => void }) {
           aria-label={labels.search}
           className="nav-panel-enter ds-menu absolute inset-x-4 top-full z-50 mt-2 !p-0 sm:inset-x-6 sm:left-auto sm:right-6 sm:w-[28rem]"
         >
-          <div className="flex min-h-11 items-center gap-2 border-b border-stroke px-3">
+          <div className="flex min-h-[var(--ds-control-min)] items-center gap-2 border-b border-stroke px-3">
             <Icon icon={ICONS.search} size="sm" className="text-slate-500" />
             <input
               ref={searchInputRef}
@@ -281,7 +281,7 @@ export default function Topbar({ onHelp }: { onHelp?: () => void }) {
               aria-controls={results.length > 0 ? SEARCH_LISTBOX_ID : undefined}
               aria-activedescendant={activeOptionId}
               spellCheck={false}
-              className="min-h-11 min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-500"
+              className="min-h-[var(--ds-control-min)] min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-500"
             />
             <button
               type="button"
@@ -319,7 +319,7 @@ export default function Topbar({ onHelp }: { onHelp?: () => void }) {
                       onClick={() => setIsSearchOpen(false)}
                       onMouseEnter={() => setHighlighted(index)}
                       aria-current={activeView === item.entry.view ? 'page' : undefined}
-                      className={`flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors ${
+                      className={`flex min-h-[var(--ds-control-min)] w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors ${
                         isHighlighted ? 'bg-slate-100' : ''
                       }`}
                     >

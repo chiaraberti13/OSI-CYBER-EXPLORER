@@ -377,7 +377,7 @@ export default function StudyManualView() {
           onClick={() => {
             focusChapterTitleAfterChange.current = true;
           }}
-          className="eco-manual-card h-full min-h-11"
+          className="eco-manual-card h-full min-h-[var(--ds-control-min)]"
         >
           <div className="eco-cardhead">
             <span className="eco-tile">
@@ -475,7 +475,7 @@ export default function StudyManualView() {
       </p>
 
       <details className="mt-3 rounded-lg border border-slate-200 bg-white p-3">
-        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium leading-6 text-indigo-700">
+        <summary className="flex min-h-[var(--ds-control-min)] cursor-pointer items-center text-sm font-medium leading-6 text-indigo-700">
           {t.showSolution}
         </summary>
         <p className="mt-2 eyebrow">{t.solution}</p>
@@ -501,7 +501,7 @@ export default function StudyManualView() {
       <ViewLink
         view={lab.lab}
         data-manual-action="guided-exercise"
-        className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2"
+        className="mt-4 inline-flex min-h-[var(--ds-control-min)] items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2"
       >
         <FlaskConical aria-hidden="true" className="h-4 w-4 shrink-0" />
         {t.doGuidedExercise}
@@ -588,7 +588,7 @@ export default function StudyManualView() {
           <div className="mb-5">
             <ViewLink
               view="manual"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-indigo-700 transition-colors hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+              className="inline-flex min-h-[var(--ds-control-min)] items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-indigo-700 transition-colors hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
             >
               <ArrowLeft aria-hidden="true" className="h-4 w-4" />
               {t.backToIndex}
@@ -630,7 +630,7 @@ export default function StudyManualView() {
                   id={mobileChapterSelectId}
                   value={chapter.id}
                   onChange={(event) => selectChapter(event.target.value)}
-                  className="min-h-11 min-w-0 flex-1 min-w-0 break-words rounded-lg border border-slate-300 bg-white px-3 pr-8 text-sm font-semibold text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                  className="min-h-[var(--ds-control-min)] min-w-0 flex-1 min-w-0 break-words rounded-lg border border-slate-300 bg-white px-3 pr-8 text-sm font-semibold text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
                 >
                   {/* UX-32: when a filter hides the open chapter, keep a matching (hidden)
                     option so the controlled select stays valid and routing is preserved. */}
@@ -680,7 +680,7 @@ export default function StudyManualView() {
                     data-testid="mobile-topic-index"
                     value={activeTopic ?? ''}
                     onChange={(event) => jumpToTopic(event.target.value)}
-                    className="min-h-11 w-full min-w-0 break-words rounded-lg border border-slate-300 bg-white px-3 pr-8 text-sm font-medium text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                    className="min-h-[var(--ds-control-min)] w-full min-w-0 break-words rounded-lg border border-slate-300 bg-white px-3 pr-8 text-sm font-medium text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
                   >
                     {/* Until a topic is anchored the field shows the table-of-contents label
                       as a disabled placeholder, so the control reads as "jump to a topic". */}
@@ -990,7 +990,7 @@ export default function StudyManualView() {
                     <ViewLink
                       view={topic.lab}
                       data-manual-action="study-lab"
-                      className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                      className="mt-4 inline-flex min-h-[var(--ds-control-min)] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
                     >
                       {t.studyInLab}
                       <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />

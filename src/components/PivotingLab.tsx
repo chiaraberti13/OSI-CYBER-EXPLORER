@@ -163,7 +163,7 @@ export default function PivotingLab() {
             {PIVOTING_TOPOLOGY.target.address}/32 · TCP/443 · ≤ 10 min
           </p>
           <p className="mt-2 text-sm leading-relaxed text-indigo-950">{model.authorization}</p>
-          <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-indigo-200 bg-white px-3 py-2 text-sm text-slate-800">
+          <label className="mt-3 flex min-h-[var(--ds-control-min)] cursor-pointer items-center gap-3 rounded-lg border border-indigo-200 bg-white px-3 py-2 text-sm text-slate-800">
             <input
               type="checkbox"
               checked={scopeConfirmed}
@@ -221,7 +221,7 @@ export default function PivotingLab() {
               value={mode}
               disabled={active}
               onChange={(event) => setMode(event.target.value as PivotMode)}
-              className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:bg-slate-100"
+              className="mt-1 block min-h-[var(--ds-control-min)] w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:bg-slate-100"
             >
               <option value="route">{model.modeRoute}</option>
               <option value="port-forward">{model.modeForward}</option>
@@ -234,13 +234,13 @@ export default function PivotingLab() {
               value={leaseMinutes}
               disabled={active}
               onChange={(event) => setLeaseMinutes(Number(event.target.value) as PivotLeaseMinutes)}
-              className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:bg-slate-100"
+              className="mt-1 block min-h-[var(--ds-control-min)] w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:bg-slate-100"
             >
               <option value={5}>{copy.five}</option>
               <option value={10}>{copy.ten}</option>
             </select>
           </label>
-          <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800">
+          <label className="mt-3 flex min-h-[var(--ds-control-min)] cursor-pointer items-center gap-3 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800">
             <input
               type="checkbox"
               checked={forwardingEnabled}
@@ -250,7 +250,7 @@ export default function PivotingLab() {
             />
             <span>{model.forwarding}</span>
           </label>
-          <label className="mt-2 flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800">
+          <label className="mt-2 flex min-h-[var(--ds-control-min)] cursor-pointer items-center gap-3 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800">
             <input
               type="checkbox"
               checked={firewallAllows}
@@ -266,7 +266,7 @@ export default function PivotingLab() {
               value={servicePort}
               disabled={active}
               onChange={(event) => setServicePort(Number(event.target.value) as PivotServicePort)}
-              className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:bg-slate-100"
+              className="mt-1 block min-h-[var(--ds-control-min)] w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:bg-slate-100"
             >
               <option value={443}>{copy.https}</option>
               <option value={22}>{copy.ssh}</option>

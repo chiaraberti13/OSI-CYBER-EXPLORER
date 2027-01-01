@@ -531,7 +531,7 @@ export default function CurriculumView() {
                         <ViewLink
                           view="manual"
                           chapterId={chapters[0].id}
-                          className="mt-2 inline-flex min-h-11 items-center gap-1 font-medium text-indigo-700 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                          className="mt-2 inline-flex min-h-[var(--ds-control-min)] items-center gap-1 font-medium text-indigo-700 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
                         >
                           {language === 'it' ? 'Apri i capitoli nel Manuale' : 'Open the chapters in the Manual'}
                         </ViewLink>
@@ -574,7 +574,7 @@ export default function CurriculumView() {
 
               {CHECKLIST_BY_DOMAIN.has(domain.id) ? (
                 <details className="mt-4 block w-fit rounded-lg border border-slate-200 bg-slate-50/60">
-                  <summary className="flex min-h-11 cursor-pointer items-center gap-2 px-3 py-2 text-xs font-semibold text-slate-700">
+                  <summary className="flex min-h-[var(--ds-control-min)] cursor-pointer items-center gap-2 px-3 py-2 text-xs font-semibold text-slate-700">
                     <ListChecks className="h-4 w-4 shrink-0 text-indigo-600" aria-hidden="true" />
                     {checklistLabels.title}
                     <span className="ml-auto font-normal text-slate-400">
@@ -604,7 +604,7 @@ export default function CurriculumView() {
               {domain.id === 'network-fundamentals' ? (
                 <ViewLink
                   view="fundamentals"
-                  className="mt-3 flex w-fit min-h-11 items-center rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                  className="mt-3 flex w-fit min-h-[var(--ds-control-min)] items-center rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
                 >
                   {language === 'it' ? 'Apri il laboratorio IPv4' : 'Open the IPv4 lab'}
                 </ViewLink>
@@ -612,7 +612,7 @@ export default function CurriculumView() {
               {domain.id === 'network-access' ? (
                 <ViewLink
                   view="access"
-                  className="mt-3 flex w-fit min-h-11 items-center rounded-lg border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-semibold text-violet-700 transition-colors hover:bg-violet-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                  className="mt-3 flex w-fit min-h-[var(--ds-control-min)] items-center rounded-lg border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-semibold text-violet-700 transition-colors hover:bg-violet-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
                 >
                   {language === 'it' ? 'Apri il laboratorio Network Access' : 'Open the Network Access lab'}
                 </ViewLink>
@@ -620,7 +620,7 @@ export default function CurriculumView() {
               {domain.id === 'ip-connectivity' ? (
                 <ViewLink
                   view="routing"
-                  className="mt-3 flex w-fit min-h-11 items-center rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800 transition-colors hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  className="mt-3 flex w-fit min-h-[var(--ds-control-min)] items-center rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800 transition-colors hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                 >
                   {language === 'it' ? 'Apri il laboratorio IP Connectivity' : 'Open the IP Connectivity lab'}
                 </ViewLink>
@@ -628,7 +628,7 @@ export default function CurriculumView() {
               {domain.id === 'ip-services' ? (
                 <ViewLink
                   view="services"
-                  className="mt-3 flex w-fit min-h-11 items-center rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                  className="mt-3 flex w-fit min-h-[var(--ds-control-min)] items-center rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                 >
                   {language === 'it' ? 'Apri il laboratorio IP Services' : 'Open the IP Services lab'}
                 </ViewLink>
@@ -636,7 +636,7 @@ export default function CurriculumView() {
               {domain.id === 'security-fundamentals' ? (
                 <ViewLink
                   view="securitycore"
-                  className="mt-3 flex w-fit min-h-11 items-center rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800 transition-colors hover:bg-rose-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+                  className="mt-3 flex w-fit min-h-[var(--ds-control-min)] items-center rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800 transition-colors hover:bg-rose-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
                 >
                   {language === 'it'
                     ? 'Apri il laboratorio Security Fundamentals'
@@ -646,7 +646,7 @@ export default function CurriculumView() {
               {domain.id === 'automation-programmability' ? (
                 <ViewLink
                   view="automation"
-                  className="mt-3 flex w-fit min-h-11 items-center rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-800 transition-colors hover:bg-sky-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                  className="mt-3 flex w-fit min-h-[var(--ds-control-min)] items-center rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-800 transition-colors hover:bg-sky-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
                 >
                   {language === 'it' ? 'Apri il laboratorio Automation' : 'Open the Automation lab'}
                 </ViewLink>

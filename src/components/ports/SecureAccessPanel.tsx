@@ -113,7 +113,7 @@ export default function SecureAccessPanel({
                       aria-pressed={selectedEap === id}
                       aria-controls="eap-detail-card"
                       onClick={() => setSelectedEap(id)}
-                      className={`w-full min-h-11 text-left p-3 rounded-xl border text-sm ${selectedEap === id ? 'bg-blue-700 text-white border-blue-800' : 'bg-white text-slate-700 border-slate-300'}`}
+                      className={`w-full min-h-[var(--ds-control-min)] text-left p-3 rounded-xl border text-sm ${selectedEap === id ? 'bg-blue-700 text-white border-blue-800' : 'bg-white text-slate-700 border-slate-300'}`}
                     >
                       <span className="block font-bold">{EAP_CONTENT.methods[id].name}</span>
                       <span className="block">{EAP_CONTENT.methods[id].label[language]}</span>
@@ -230,7 +230,7 @@ export default function SecureAccessPanel({
                       aria-pressed={selectedVpnMode === id}
                       aria-controls="vpn-detail-card"
                       onClick={() => setSelectedVpnMode(id)}
-                      className={`w-full min-h-11 text-left p-3 rounded-xl border text-sm font-bold ${selectedVpnMode === id ? 'bg-blue-700 text-white border-blue-800' : 'bg-white text-slate-700 border-slate-300'}`}
+                      className={`w-full min-h-[var(--ds-control-min)] text-left p-3 rounded-xl border text-sm font-bold ${selectedVpnMode === id ? 'bg-blue-700 text-white border-blue-800' : 'bg-white text-slate-700 border-slate-300'}`}
                     >
                       {VPN_CONTENT.modes[id].title[language]}
                     </button>

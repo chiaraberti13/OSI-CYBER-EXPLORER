@@ -30,7 +30,7 @@ export default function LabManualLink({ lab }: { lab: AppView }) {
             <ViewLink
               view="manual"
               chapterId={chapter.id}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-indigo-300 bg-white px-3 py-2 text-xs font-semibold text-indigo-700 shadow-sm transition-colors hover:bg-indigo-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2"
+              className="inline-flex min-h-[var(--ds-control-min)] items-center gap-1.5 rounded-lg border border-indigo-300 bg-white px-3 py-2 text-xs font-semibold text-indigo-700 shadow-sm transition-colors hover:bg-indigo-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2"
             >
               <span className="sr-only">{chapters.length > 1 ? copy.openMany : copy.openOne}: </span>
               {chapter.title[language]}

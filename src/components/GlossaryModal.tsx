@@ -254,7 +254,7 @@ export default function GlossaryModal({
             <select
               value={searchScope}
               onChange={(event) => setSearchScope(event.target.value as GlossarySearchScope)}
-              className="min-h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-50"
+              className="min-h-[var(--ds-control-min)] rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-50"
             >
               <option value="all">{language === 'en' ? 'Terms and definitions' : 'Termini e definizioni'}</option>
               <option value="term">{language === 'en' ? 'Terms only' : 'Solo termini'}</option>

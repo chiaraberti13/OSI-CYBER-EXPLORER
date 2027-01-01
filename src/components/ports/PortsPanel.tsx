@@ -190,7 +190,7 @@ export default function PortsPanel({
           <select
             value={securityFilter}
             onChange={(event) => setSecurityFilter(event.target.value as PortSecurityFilter)}
-            className="min-h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100/50"
+            className="min-h-[var(--ds-control-min)] rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100/50"
           >
             <option value="all">{language === 'en' ? 'All services' : 'Tutti i servizi'}</option>
             <option value="secure">

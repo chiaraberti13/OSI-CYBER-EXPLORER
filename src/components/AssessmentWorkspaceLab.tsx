@@ -166,7 +166,7 @@ export default function AssessmentWorkspaceLab() {
             </div>
           </aside>
         </div>
-        <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800">
+        <label className="mt-4 flex min-h-[var(--ds-control-min)] cursor-pointer items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800">
           <input
             type="checkbox"
             checked={scopeConfirmed}
@@ -237,7 +237,7 @@ export default function AssessmentWorkspaceLab() {
                     <select
                       value={hypothesis}
                       onChange={(event) => setHypothesis(event.target.value as OsHypothesis)}
-                      className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                      className="mt-1 block min-h-[var(--ds-control-min)] w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                     >
                       {(['linux-like', 'windows-like', 'unknown'] as const).map((choice) => (
                         <option key={choice} value={choice}>

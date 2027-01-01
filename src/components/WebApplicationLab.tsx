@@ -152,7 +152,7 @@ export default function WebApplicationLab() {
             </div>
           </aside>
         </div>
-        <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800">
+        <label className="mt-4 flex min-h-[var(--ds-control-min)] cursor-pointer items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800">
           <input
             type="checkbox"
             checked={state.authorized}

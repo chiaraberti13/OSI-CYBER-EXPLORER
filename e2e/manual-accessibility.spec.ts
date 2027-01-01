@@ -55,7 +55,7 @@ test.describe('manual accessibility (UX-24)', () => {
 });
 
 test.describe('manual accessibility on mobile (UX-24)', () => {
-  test.use({ viewport: { width: 320, height: 800 } });
+  test.use({ viewport: { width: 320, height: 800 }, hasTouch: true, isMobile: true });
 
   test('keeps current location, touch targets and colored tiles accessible', async ({ page }) => {
     await page.goto('/#/manual/osi-model');

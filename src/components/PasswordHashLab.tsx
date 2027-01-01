@@ -171,7 +171,7 @@ export default function PasswordHashLab() {
             <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
             {model.scope}
           </p>
-          <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm text-slate-800">
+          <label className="mt-3 flex min-h-[var(--ds-control-min)] cursor-pointer items-center gap-3 rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm text-slate-800">
             <input
               type="checkbox"
               checked={scopeConfirmed}
@@ -198,7 +198,7 @@ export default function PasswordHashLab() {
                 aria-label={copy.strategy}
                 value={strategy}
                 onChange={(event) => setStrategy(event.target.value as OnlineStrategy)}
-                className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                className="mt-1 block min-h-[var(--ds-control-min)] w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
               >
                 <option value="brute-force">{copy.bruteForce}</option>
                 <option value="password-spray">{copy.spray}</option>
@@ -211,7 +211,7 @@ export default function PasswordHashLab() {
                   aria-label={copy.attempts}
                   value={attempts}
                   onChange={(event) => setAttempts(Number(event.target.value))}
-                  className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  className="mt-1 block min-h-[var(--ds-control-min)] w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 >
                   {[1, 3, 5, 8].map((count) => (
                     <option key={count} value={count}>
@@ -227,7 +227,7 @@ export default function PasswordHashLab() {
                   aria-label={copy.accounts}
                   value={accounts}
                   onChange={(event) => setAccounts(Number(event.target.value))}
-                  className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  className="mt-1 block min-h-[var(--ds-control-min)] w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 >
                   {[2, 3, 4, 5, 6].map((count) => (
                     <option key={count} value={count}>
@@ -290,7 +290,7 @@ export default function PasswordHashLab() {
               aria-label={copy.budget}
               value={budget}
               onChange={(event) => setBudget(Number(event.target.value) as GuessBudget)}
-              className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              className="mt-1 block min-h-[var(--ds-control-min)] w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
               {[10, 100, 1000].map((count) => (
                 <option key={count} value={count}>
@@ -328,7 +328,7 @@ export default function PasswordHashLab() {
 
 function Toggle({ checked, label, onChange }: { checked: boolean; label: string; onChange: (value: boolean) => void }) {
   return (
-    <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800">
+    <label className="flex min-h-[var(--ds-control-min)] cursor-pointer items-center gap-3 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800">
       <input
         type="checkbox"
         checked={checked}

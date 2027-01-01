@@ -281,7 +281,7 @@ test.describe('navigation at phone width', () => {
 });
 
 test.describe('WCAG reflow and touch targets', () => {
-  test.use({ viewport: { width: 320, height: 800 } });
+  test.use({ viewport: { width: 320, height: 800 }, hasTouch: true, isMobile: true });
 
   test('keeps primary controls at least 44 px and avoids page overflow (UX-08)', async ({ page }) => {
     await openApp(page);

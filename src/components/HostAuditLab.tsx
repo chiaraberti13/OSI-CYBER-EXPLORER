@@ -124,7 +124,7 @@ export default function HostAuditLab() {
           <div className="rounded-lg border border-indigo-200 bg-indigo-50 p-4">
             <h2 className="text-sm font-semibold text-indigo-950">{copy.scopeTitle}</h2>
             <p className="mt-1 text-sm leading-relaxed text-indigo-950">{copy.scope}</p>
-            <label className="mt-3 flex min-h-11 cursor-pointer items-start gap-3 rounded-md border border-indigo-200 bg-white px-3 py-2 text-sm text-slate-800">
+            <label className="mt-3 flex min-h-[var(--ds-control-min)] cursor-pointer items-start gap-3 rounded-md border border-indigo-200 bg-white px-3 py-2 text-sm text-slate-800">
               <input
                 type="checkbox"
                 checked={authorized}
@@ -161,7 +161,7 @@ export default function HostAuditLab() {
                 setSession(createEmptyAuditSession(next));
                 setMessage('');
               }}
-              className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              className="mt-1 block min-h-[var(--ds-control-min)] w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
               <option value="linux">{copy.linux}</option>
               <option value="windows">{copy.windows}</option>
@@ -172,7 +172,7 @@ export default function HostAuditLab() {
             {CATEGORY_ORDER.map((category) => (
               <label
                 key={category}
-                className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800"
+                className="flex min-h-[var(--ds-control-min)] cursor-pointer items-center gap-3 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800"
               >
                 <input
                   type="checkbox"
@@ -227,7 +227,7 @@ export default function HostAuditLab() {
               aria-label={copy.direction}
               value={direction}
               onChange={(event) => setDirection(event.target.value as AuditTransferDirection)}
-              className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              className="mt-1 block min-h-[var(--ds-control-min)] w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
               <option value="host-to-analyst">{copy.toAnalyst}</option>
               <option value="analyst-to-host">{copy.toHost}</option>

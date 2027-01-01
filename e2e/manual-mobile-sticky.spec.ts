@@ -13,7 +13,7 @@ const CCNA_CHAPTERS = chaptersForCertificationTrack('ccna').length;
 const ONE_OF_ALL_PERCENT = Math.round((1 / TOTAL_CHAPTERS) * 100);
 
 test.describe('manual mobile navigation (UX-25)', () => {
-  test.use({ viewport: { width: 320, height: 800 } });
+  test.use({ viewport: { width: 320, height: 800 }, hasTouch: true, isMobile: true });
   test.beforeEach(async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
   });
