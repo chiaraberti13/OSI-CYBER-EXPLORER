@@ -23,7 +23,6 @@ import {
   KeyRound,
   Laptop,
   Layers,
-  Layers3,
   LockKeyhole,
   Map,
   MailWarning,
@@ -38,6 +37,15 @@ import {
   Split,
   Swords,
   Workflow,
+  EthernetPort,
+  Footprints,
+  MonitorCog,
+  RectangleEllipsis,
+  Bug,
+  ScanSearch,
+  AppWindow,
+  ShieldCheck,
+  Fence,
   type LucideIcon
 } from 'lucide-react';
 import type { AppView } from '../store';
@@ -318,7 +326,7 @@ export const VIEW_REGISTRY: Record<AppView, ViewDefinition> = {
   exploitlab: {
     group: 'labs',
     category: 'ejpt',
-    icon: Swords,
+    icon: Bug,
     component: view(() => import('../components/ExploitWorkbenchLab')),
     it: 'Exploit workbench',
     en: 'Exploit workbench',
@@ -330,7 +338,7 @@ export const VIEW_REGISTRY: Record<AppView, ViewDefinition> = {
   pivotlab: {
     group: 'labs',
     category: 'ejpt',
-    icon: Route,
+    icon: Footprints,
     component: view(() => import('../components/PivotingLab')),
     it: 'Pivoting: route e port forwarding',
     en: 'Pivoting: routes and port forwarding',
@@ -342,7 +350,7 @@ export const VIEW_REGISTRY: Record<AppView, ViewDefinition> = {
   passwordlab: {
     group: 'labs',
     category: 'ejpt',
-    icon: LockKeyhole,
+    icon: RectangleEllipsis,
     component: view(() => import('../components/PasswordHashLab')),
     it: 'Password & hash workbench',
     en: 'Password & hash workbench',
@@ -421,7 +429,7 @@ export const VIEW_REGISTRY: Record<AppView, ViewDefinition> = {
   layer2security: {
     group: 'labs',
     category: 'area',
-    icon: Cable,
+    icon: EthernetPort,
     component: view(() => import('../components/Layer2SecurityLab')),
     it: 'Layer 2 e first hop',
     en: 'Layer 2 and first hop',
@@ -465,7 +473,7 @@ export const VIEW_REGISTRY: Record<AppView, ViewDefinition> = {
   segmentation: {
     group: 'labs',
     category: 'area',
-    icon: Layers3,
+    icon: Fence,
     component: view(() => import('../components/SegmentationLab')),
     it: 'Segmentazione',
     en: 'Segmentation',
@@ -509,7 +517,7 @@ export const VIEW_REGISTRY: Record<AppView, ViewDefinition> = {
   managementsecurity: {
     group: 'labs',
     category: 'area',
-    icon: ServerCog,
+    icon: MonitorCog,
     component: view(() => import('../components/ManagementTelemetryLab')),
     it: 'Management e telemetria',
     en: 'Management and telemetry',
@@ -531,7 +539,7 @@ export const VIEW_REGISTRY: Record<AppView, ViewDefinition> = {
   applicationsecurity: {
     group: 'labs',
     category: 'area',
-    icon: GlobeLock,
+    icon: AppWindow,
     component: view(() => import('../components/ApplicationSecurityLab')),
     it: 'DNS, web e applicazioni',
     en: 'DNS, web, and applications',
@@ -577,7 +585,7 @@ export const VIEW_REGISTRY: Record<AppView, ViewDefinition> = {
   detection: {
     group: 'labs',
     category: 'operations',
-    icon: Radar,
+    icon: ScanSearch,
     component: view(() => import('../components/DetectionEngineeringLab')),
     it: 'Detection engineering',
     en: 'Detection engineering',
@@ -632,7 +640,7 @@ export const VIEW_REGISTRY: Record<AppView, ViewDefinition> = {
   defense: {
     group: 'labs',
     category: 'operations',
-    icon: Shield,
+    icon: ShieldCheck,
     component: view(() => import('../components/DefenseControlsLab')),
     it: 'Controlli difensivi',
     en: 'Defensive controls',
