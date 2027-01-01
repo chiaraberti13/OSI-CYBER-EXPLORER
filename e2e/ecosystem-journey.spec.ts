@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { assertCatalogCards, assertDashboardRhythm, assertStats } from '../scripts/eco-rendered';
 
-for (const width of [390, 768, 1440]) {
+for (const width of [355, 356, 390, 768, 1440]) {
   test(`dashboard, practice catalogue and manual reader at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.addInitScript(() => {
