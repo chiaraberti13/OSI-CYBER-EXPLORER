@@ -136,7 +136,7 @@ export default function AssessmentWorkspaceLab() {
           </span>
           <div className="min-w-0">
             <p className="eyebrow">{copy.eyebrow}</p>
-            <h1 id="assessment-title" className="mt-1 text-xl font-semibold text-slate-900">
+            <h1 id="assessment-title" className="eco-assessment-title mt-1 text-xl font-semibold text-slate-900">
               {copy.title}
             </h1>
             <p className="mt-2 max-w-4xl text-sm leading-relaxed text-slate-600">{copy.intro}</p>

@@ -47,7 +47,10 @@ describe('AssessmentWorkspaceLab', () => {
   it('renders the phase controls and safety copy in English', () => {
     useStore.setState({ language: 'en' });
     render(<AssessmentWorkspaceLab />);
-    expect(screen.getByRole('heading', { name: 'Assessment workspace' })).toBeTruthy();
+    const heading = screen.getByRole('heading', { name: 'Assessment workspace', level: 1 });
+    expect(heading.classList.contains('eco-assessment-title')).toBe(true);
+    const scope = screen.getByRole('heading', { name: 'Authorized scope', level: 2 });
+    expect(scope.classList.contains('eco-assessment-title')).toBe(false);
     expect(screen.getByText(/No packet, command, scan, or HTTP request is generated/i)).toBeTruthy();
     expect(screen.getByRole('checkbox', { name: /I confirm that I will work exclusively/i })).toBeTruthy();
   });
