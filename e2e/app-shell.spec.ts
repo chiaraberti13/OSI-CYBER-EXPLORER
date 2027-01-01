@@ -15,18 +15,19 @@ const CCNA_CHAPTERS = chaptersForCertificationTrack('ccna').length;
  */
 
 async function openApp(page: Page) {
-  await page.goto('/');
-  // The landing heading proves both the shell and the default lazy route mounted. IA-11
-  // makes the Study Manual the single study path and the default landing.
+  // Most shell checks start from the Study Manual; its heading proves both the shell and
+  // the lazy route mounted. The default landing (the Dashboard) has its own test below.
+  await page.goto('/#/manual');
   await expect(page.getByRole('heading', { level: 1, name: 'Manuale di studio' })).toBeVisible();
 }
 
 test.describe('application shell', () => {
-  test('opens the Study Manual as the default landing (IA-11)', async ({ page }) => {
-    await openApp(page);
+  test('opens the Dashboard as the default landing', async ({ page }) => {
+    await page.goto('/');
 
-    await expect(page).toHaveURL(/#\/manual$/);
-    await expect(page).toHaveTitle(/Manuale di studio — OSI Cyber Explorer/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Mappa didattica integrata' })).toBeVisible();
+    await expect(page).toHaveURL(/#\/curriculum$/);
+    await expect(page).toHaveTitle(/Mappa certificazioni — OSI Cyber Explorer/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'it');
   });
 
@@ -293,9 +294,9 @@ test.describe('WCAG reflow and touch targets', () => {
     // floating-point conversion; normalising to 0.01 CSS px absorbs that transport
     // noise without accepting a genuine 43.99 px target.
     // The shared header keeps one 36 px outer height for every control and the brand mark
-    // (segmented buttons are 32 px inside); WCAG 2.2 AA 2.5.8 requires 24 px. Everything
-    // else keeps the 44 px target.
-    const HEADER_MIN = 32;
+    // (segmented buttons are 28 px inside, like the navigation tabs); WCAG 2.2 AA 2.5.8
+    // requires 24 px. Everything else keeps the 44 px touch target.
+    const HEADER_MIN = 28;
     const meetsTarget = async (control: ReturnType<Page['getByRole']>, min = 44) => {
       await expect(control).toBeVisible();
       const box = await control.boundingBox();
@@ -377,57 +378,31 @@ test.describe('WCAG reflow and touch targets', () => {
 test.describe('glossary on a short landscape viewport', () => {
   test.use({ viewport: { width: 740, height: 320 } });
 
-  test('keeps the glossary bounded and scrolls terms internally (UX-10)', async ({ page }) => {
+  test('keeps the glossary usable without horizontal overflow (UX-10)', async ({ page }) => {
+    // The prototype makes the glossary a normal page (no inner scroll box): on a short
+    // landscape screen the search stays reachable and nothing overflows sideways.
     await page.goto('/#/glossary');
 
-    const glossary = page.getByRole('region', { name: 'Glossario di Rete' });
-    const terms = page.getByTestId('glossary-terms-scroll');
+    const glossary = page.getByRole('region', { name: 'Glossario', exact: true });
     await expect(glossary).toBeVisible();
-    await expect(terms).toBeVisible();
-
-    const layout = await glossary.evaluate((section) => {
-      const scrollRegion = section.querySelector<HTMLElement>('[data-testid="glossary-terms-scroll"]');
-      if (!scrollRegion) throw new Error('Glossary scroll region not found');
-
-      return {
-        sectionHeight: section.getBoundingClientRect().height,
-        sectionOverflow: getComputedStyle(section).overflow,
-        listClientHeight: scrollRegion.clientHeight,
-        listScrollHeight: scrollRegion.scrollHeight,
-        listOverflowY: getComputedStyle(scrollRegion).overflowY,
-        pageClientWidth: document.documentElement.clientWidth,
-        pageScrollWidth: document.documentElement.scrollWidth
-      };
-    });
-
-    // The previous 600 px minimum was almost twice this viewport's height.
-    expect(layout.sectionHeight).toBeLessThan(320);
-    expect(layout.sectionOverflow).toBe('hidden');
-    expect(layout.listOverflowY).toBe('auto');
-    expect(layout.listScrollHeight).toBeGreaterThan(layout.listClientHeight);
-    expect(layout.pageScrollWidth).toBeLessThanOrEqual(layout.pageClientWidth);
-
-    await terms.evaluate((element) => {
-      element.scrollTop = element.scrollHeight;
-    });
-    await expect.poll(() => terms.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+    await expect(glossary.getByRole('textbox', { name: 'Cerca un termine' })).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
   });
 });
 
 test.describe('large collection findability', () => {
   test('filters, counts, highlights, and resets glossary and port results (UX-15)', async ({ page }) => {
     await page.goto('/#/glossary');
-    const glossary = page.getByRole('region', { name: 'Glossario di Rete' });
-    const glossarySearch = glossary.getByRole('textbox', {
-      name: 'Cerca termini o definizioni del glossario'
-    });
+    const glossary = page.getByRole('region', { name: 'Glossario', exact: true });
+    const glossarySearch = glossary.getByRole('textbox', { name: 'Cerca un termine' });
     await glossarySearch.fill('ipsec');
-    await glossary.getByRole('combobox', { name: 'Cerca in' }).selectOption('term');
-    await expect(glossary.getByRole('status')).toContainText(/\d+ di \d+ termin/);
-    await expect(glossary.locator('mark').filter({ hasText: /ipsec/i }).first()).toBeVisible();
+    await expect(glossary.getByRole('status').first()).toContainText(/\d+ di \d+ termin/);
+    await expect(glossary.getByRole('heading', { name: /ipsec/i }).first()).toBeVisible();
     await glossary.getByRole('button', { name: 'Azzera filtri' }).click();
     await expect(glossarySearch).toHaveValue('');
-    await expect(glossary.getByRole('combobox', { name: 'Cerca in' })).toHaveValue('all');
 
     await page.goto('/#/ports');
     const main = page.getByRole('main');

@@ -9,7 +9,7 @@ const representativeViews = [
   { route: 'osi', heading: 'Pila OSI' },
   { route: 'ports', heading: 'Porte & Protocolli' },
   { route: 'services', heading: 'IP Services Lab' },
-  { route: 'glossary', heading: 'Glossario di Rete' },
+  { route: 'glossary', heading: 'Glossario' },
   { route: 'attacklab', heading: 'Laboratorio Attacco & Difesa' },
   { route: 'assessment', heading: 'Workspace di assessment' },
   { route: 'exploitlab', heading: 'Exploit workbench: simulazione controllata' },

@@ -38,6 +38,12 @@ export default defineConfig({
   reporter: isCI ? [['github'], ['html', { open: 'never' }], ['list']] : [['html', { open: 'never' }], ['list']],
   use: {
     baseURL: BASE_URL,
+    // The first-visit welcome tour is a modal dialog; every spec starts as a returning
+    // learner so it tests the page, not the tour. A spec about the tour clears this key.
+    storageState: {
+      cookies: [],
+      origins: [{ origin: BASE_URL, localStorage: [{ name: 'osi-onboarded', value: '1' }] }]
+    },
     trace: 'on-first-retry',
     ...devices['Desktop Chrome'],
     launchOptions: executablePath ? { executablePath } : {}

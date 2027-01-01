@@ -21,7 +21,8 @@ test.describe('certification-route marks (VIS-10, two-route IA)', () => {
 
     // Opening an eJPT chapter shows the eJPT route chip in the header.
     await page.goto('/#/manual/pentest-methodology');
-    await expect(page.getByText('eJPT', { exact: true }).first()).toBeVisible();
+    // The collapsed chapter tree also holds a hidden "eJPT" label, so look in the reader.
+    await expect(page.getByTestId('manual-reading-column').getByText('eJPT', { exact: true }).first()).toBeVisible();
   });
 
   test('keeps the eJPT route chip AA-contrast in the dark manual', async ({ page }) => {
