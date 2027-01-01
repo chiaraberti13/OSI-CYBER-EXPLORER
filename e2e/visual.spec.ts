@@ -49,6 +49,10 @@ for (const theme of ['dark', 'light'] as const) {
             );
             await expect(page).toHaveScreenshot(`${theme}-${language}-${size.width}-${view}.png`, {
               fullPage: true,
+              // The glossary page is tens of thousands of pixels tall; Chromium then
+              // sometimes returns only the viewport, so two captures never match.
+              // Compare its first 8000 px (header, filters and the first terms).
+              ...(view === 'glossary' ? { clip: { x: 0, y: 0, width: size.width, height: 8000 } } : {}),
               maxDiffPixelRatio: 0.002,
               animations: 'disabled'
             });
