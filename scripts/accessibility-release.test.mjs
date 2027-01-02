@@ -30,7 +30,9 @@ test('the browser suite protects every measurable accessibility target', () => {
   assert.match(axe, /traps focus, closes with Escape, and restores the trigger/);
   assert.match(shell, /quick search opens with Ctrl\+K and navigates by keyboard/);
   assert.match(shell, /viewport: \{ width: 320, height: 800 \}/);
-  assert.match(shell, /toBeGreaterThanOrEqual\(44\)/);
+  assert.match(shell, /min = 44\)/);
+  assert.match(shell, /toBeGreaterThanOrEqual\(min\)/);
+  assert.match(shell, /hasTouch: true/);
   assert.match(shell, /reflow\.content.*toBeLessThanOrEqual\(reflow\.viewport\)/s);
 });
 

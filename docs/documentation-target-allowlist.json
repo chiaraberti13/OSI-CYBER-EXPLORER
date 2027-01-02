@@ -46,6 +46,11 @@
       "domain": "ine.com",
       "file": "src/content/certificationCoverage.ts",
       "purpose": "Official INE eJPT syllabus citation; never used as a lab target"
+    },
+    {
+      "domain": "github.com",
+      "file": "src/App.tsx",
+      "purpose": "Footer links to this project's own source repository and privacy notice; never used as a lab target"
     }
   ],
   "ipv4LiteralExceptions": [

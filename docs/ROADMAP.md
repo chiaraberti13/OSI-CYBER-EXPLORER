@@ -70,14 +70,16 @@ IP Address) → `gre over ipsec` 1 (GRE).
 | ASSESS-1 | Baseline reale (build/test/lint/typecheck)                                               | DONE         | —        | —          | Comandi eseguiti e registrati                                                                                                                                                             | Tabella assessment                                                                       |
 | SEARCH-1 | Ricerca glossario: fine over-matching                                                    | FEATURE_DONE | Alta     | —          | Match su confine di parola nelle definizioni; sottostringa consentita solo nei termini brevi; ranking termini-prima; multi-token AND; insensibile ad accenti/maiuscole; test mirati verdi | `src/lib/collectionSearch.test.ts` (+6 test), `GlossaryModal.test.tsx`, smoke Playwright |
 | SEARCH-2 | UI: risultati ordinati per rilevanza quando si cerca; indice alfabetico in navigazione   | FEATURE_DONE | Alta     | SEARCH-1   | Lista piatta ordinata con query attiva, gruppi A–Z senza query                                                                                                                            | `GlossaryModal.tsx`, test componente                                                     |
-| QA-FINAL | Validazione finale estesa (suite E2E completa, axe, audit dipendenze, verifiche release) | TODO         | Media    | SEARCH-1/2 | Eseguire `npm run verify` completo e suite Playwright in fase di consolidamento                                                                                                           | differita                                                                                |
+| QA-FINAL | Validazione finale estesa (suite E2E completa, axe, audit dipendenze, verifiche release) | PARTIAL      | Media    | SEARCH-1/2 | Fatto 2027-01-02: `npm run verify` completo verde; Playwright Chromium 158/158 (126 funzionali + 32 baseline visive con VISUAL=1); `npm audit --omit=dev` 0 vulnerabilità. Residui: Firefox/WebKit solo in CI; vulnerabilità nelle sole dipendenze di sviluppo (cross-spawn, js-yaml, minimatch) con `npm audit fix` che si interrompe per un errore interno di npm | differita                                                                                |
 
 ## Verifiche finali differite
 
-- Suite E2E Playwright completa e controlli di accessibilità axe (QA-FINAL): non eseguite in questa
-  sessione mirata; i test unitari e componente coprono il comportamento di ricerca. Da eseguire nella
-  fase di consolidamento.
-- `npm run verify` (catena completa incl. size-limit, scorecard, content review): differito.
+- QA-FINAL, 2027-01-02: `npm run verify` completo superato dopo due correzioni. Il piè di pagina collega il
+  repository del progetto su github.com, ora dichiarato come eccezione legata a `src/App.tsx`. La guardia di
+  accessibilità cercava il letterale `toBeGreaterThanOrEqual(44)`, mentre il test usa il parametro `min = 44`
+  con tocco emulato; ora verifica quella forma. Playwright su Chromium: 158 prove superate, baseline visive
+  comprese. Dipendenze di produzione senza vulnerabilità. Restano Firefox/WebKit (solo CI) e tre avvisi nelle
+  dipendenze di sviluppo, perché `npm audit fix` si interrompe con un errore interno di npm.
 
 ## Distinzione stato
 
